@@ -38,67 +38,931 @@ st.set_page_config(
     page_title="NiSource BillSense | Proactive Energy Copilot",
     page_icon="⚡",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
-# Custom CSS for Utility Grade UI
+# Custom CSS for Authentic NIPSCO Website / Customer Portal UI
 st.markdown("""
 <style>
-    .main {
-        background-color: #F8FAFC;
+    /* -------------------------------------------------------------
+       THEME & COLOR LOCK: Prevent text from turning white in dark mode
+       ------------------------------------------------------------- */
+    :root, [data-theme="dark"], [data-theme="light"], .stApp {
+        --text-color: #1F2937 !important;
+        --background-color: #F4F6F9 !important;
+        --secondary-background-color: #FFFFFF !important;
     }
+
+    html, body, .stApp, [data-testid="stAppViewContainer"], section.main {
+        background-color: #F4F6F9 !important;
+        color: #1F2937 !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    }
+    
+    .block-container {
+        padding-top: 1rem !important;
+        padding-bottom: 2.5rem !important;
+        max-width: 1380px !important;
+    }
+
+    /* -------------------------------------------------------------
+       DISABLE STREAMLIT HEADER CONTROLS & LOCK LIGHT THEME
+       ------------------------------------------------------------- */
+    #MainMenu {
+        visibility: hidden !important;
+        display: none !important;
+    }
+    header[data-testid="stHeader"] {
+        visibility: hidden !important;
+        height: 0px !important;
+    }
+    [data-testid="stToolbar"] {
+        visibility: hidden !important;
+        display: none !important;
+    }
+    [data-testid="stDecoration"] {
+        visibility: hidden !important;
+        display: none !important;
+    }
+    [data-testid="stStatusWidget"] {
+        display: none !important;
+    }
+    footer {
+        visibility: hidden !important;
+        display: none !important;
+    }
+
+    /* Scoped Markdown Typography (prevents dark custom cards & footer from being corrupted) */
+    .stMarkdown > p,
+    .stMarkdown > ul,
+    .stMarkdown > ol,
+    [data-testid="stMarkdownContainer"] > p,
+    [data-testid="stMarkdownContainer"] > ul,
+    [data-testid="stMarkdownContainer"] > ol {
+        color: #334155 !important;
+    }
+
+    [data-testid="stMarkdownContainer"] > h1,
+    [data-testid="stMarkdownContainer"] > h2,
+    [data-testid="stMarkdownContainer"] > h3,
+    [data-testid="stMarkdownContainer"] > h4,
+    [data-testid="stMarkdownContainer"] > h5,
+    [data-testid="stMarkdownContainer"] > h6 {
+        color: #002D54 !important;
+    }
+
+    /* Widget Labels */
+    label, [data-testid="stWidgetLabel"] label, [data-testid="stWidgetLabel"] p {
+        color: #1E293B !important;
+        font-weight: 600 !important;
+    }
+
+    /* Alerts and notification callouts */
+    [data-testid="stAlert"] * {
+        color: #1F2937 !important;
+    }
+    [data-testid="stAlert"] code {
+        color: #004B87 !important;
+        background-color: #F1F5F9 !important;
+    }
+    
+    /* -------------------------------------------------------------
+       TAB NAVIGATION: Completely remove orange bars & keep ONLY blue line
+       ------------------------------------------------------------- */
+    [data-baseweb="tab-highlight"],
+    .stTabs [data-baseweb="tab-highlight"],
+    div[data-baseweb="tab-highlight"] {
+        display: none !important;
+        background-color: transparent !important;
+        background: transparent !important;
+        height: 0px !important;
+        width: 0px !important;
+        border: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+    }
+
+    [data-baseweb="tab-border"],
+    .stTabs [data-baseweb="tab-border"],
+    div[data-baseweb="tab-border"] {
+        display: none !important;
+        background-color: transparent !important;
+        height: 0px !important;
+    }
+
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 6px !important;
+        border-bottom: 2px solid #E2E8F0 !important;
+        background-color: #FFFFFF !important;
+        padding: 8px 12px 0 12px !important;
+        border-radius: 8px 8px 0 0 !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03) !important;
+    }
+
+    .stTabs button[data-baseweb="tab"] {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        color: #475569 !important;
+        padding: 10px 18px !important;
+        border-radius: 6px 6px 0 0 !important;
+        border: none !important;
+        border-bottom: 3px solid transparent !important;
+        background-color: transparent !important;
+        transition: all 0.15s ease-in-out !important;
+    }
+
+    .stTabs button[data-baseweb="tab"] * {
+        color: #475569 !important;
+    }
+
+    .stTabs button[data-baseweb="tab"]:hover {
+        color: #004B87 !important;
+        background-color: #F8FAFC !important;
+    }
+    .stTabs button[data-baseweb="tab"]:hover * {
+        color: #004B87 !important;
+    }
+
+    /* Active tab gets ONLY clean NIPSCO Blue bottom line */
+    .stTabs button[data-baseweb="tab"][aria-selected="true"] {
+        color: #004B87 !important;
+        background-color: #EFF6FF !important;
+        border-bottom: 3px solid #0072CE !important;
+    }
+
+    .stTabs button[data-baseweb="tab"][aria-selected="true"] * {
+        color: #004B87 !important;
+        font-weight: 700 !important;
+    }
+    
+    /* -------------------------------------------------------------
+       METRIC CARDS: Consistent dark text on white cards
+       ------------------------------------------------------------- */
     .stMetric {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        padding: 12px 16px;
-        border-radius: 8px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        background-color: #FFFFFF !important;
+        border: 1px solid #D8DFE6 !important;
+        border-top: 3px solid #004B87 !important;
+        padding: 14px 18px !important;
+        border-radius: 6px !important;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
     }
+    [data-testid="stMetric"] * {
+        color: #1E293B !important;
+    }
+    [data-testid="stMetricLabel"] *, 
+    [data-testid="stMetricLabel"] p, 
+    [data-testid="stMetricLabel"] label,
+    [data-testid="stMetricLabel"] div {
+        color: #475569 !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stMetricValue"] *, 
+    [data-testid="stMetricValue"] div {
+        color: #0F172A !important;
+        font-weight: 700 !important;
+        font-size: 26px !important;
+    }
+    
+    /* -------------------------------------------------------------
+       ALERT BANNERS: Strict contrast lock
+       ------------------------------------------------------------- */
     .alert-banner-severe {
-        background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
-        border-left: 6px solid #DC2626;
-        padding: 16px 20px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-        box-shadow: 0 2px 4px rgba(220, 38, 38, 0.08);
+        background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%) !important;
+        border-left: 6px solid #DC2626 !important;
+        padding: 16px 20px !important;
+        border-radius: 8px !important;
+        margin-bottom: 20px !important;
+        box-shadow: 0 2px 4px rgba(220, 38, 38, 0.08) !important;
     }
+    .alert-banner-severe, .alert-banner-severe p, .alert-banner-severe span, .alert-banner-severe div {
+        color: #374151 !important;
+    }
+    .alert-banner-severe h3 {
+        color: #991B1B !important;
+    }
+    .alert-banner-severe b, .alert-banner-severe strong {
+        color: #7F1D1D !important;
+    }
+
     .alert-banner-moderate {
-        background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-        border-left: 6px solid #F59E0B;
-        padding: 16px 20px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-        box-shadow: 0 2px 4px rgba(245, 158, 11, 0.08);
+        background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%) !important;
+        border-left: 6px solid #F59E0B !important;
+        padding: 16px 20px !important;
+        border-radius: 8px !important;
+        margin-bottom: 20px !important;
+        box-shadow: 0 2px 4px rgba(245, 158, 11, 0.08) !important;
     }
+    .alert-banner-moderate, .alert-banner-moderate p, .alert-banner-moderate span, .alert-banner-moderate div {
+        color: #374151 !important;
+    }
+    .alert-banner-moderate h3 {
+        color: #92400E !important;
+    }
+    .alert-banner-moderate b, .alert-banner-moderate strong {
+        color: #78350F !important;
+    }
+
     .alert-banner-normal {
-        background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
-        border-left: 6px solid #10B981;
-        padding: 16px 20px;
-        border-radius: 8px;
-        margin-bottom: 20px;
+        background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%) !important;
+        border-left: 6px solid #10B981 !important;
+        padding: 16px 20px !important;
+        border-radius: 8px !important;
+        margin-bottom: 20px !important;
     }
+    .alert-banner-normal, .alert-banner-normal p, .alert-banner-normal span, .alert-banner-normal div {
+        color: #374151 !important;
+    }
+    .alert-banner-normal h3 {
+        color: #065F46 !important;
+    }
+    .alert-banner-normal b, .alert-banner-normal strong {
+        color: #064E3B !important;
+    }
+    
+    /* -------------------------------------------------------------
+       NIPSCO HEADER & HERO ACCOUNT CARD
+       ------------------------------------------------------------- */
+    .nipsco-topbar {
+        background-color: #002D54 !important;
+        color: #E2E8F0 !important;
+        padding: 7px 20px !important;
+        font-size: 12px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        border-radius: 8px 8px 0 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+    }
+    .nipsco-parent-tag {
+        font-weight: 700 !important;
+        letter-spacing: 0.5px !important;
+        color: #93C5FD !important;
+    }
+    .nipsco-hotline {
+        color: #FDE047 !important;
+        font-weight: 600 !important;
+    }
+    .nipsco-top-link {
+        color: #E2E8F0 !important;
+        text-decoration: none !important;
+    }
+    .nipsco-top-link:hover {
+        color: #FFFFFF !important;
+        text-decoration: underline !important;
+    }
+    
+    /* -------------------------------------------------------------
+       NIPSCO NAVBAR & HEADER DROPDOWN (ELEVATED "POP-UP" VISUAL LOOK)
+       ------------------------------------------------------------- */
+    div[data-testid="stHorizontalBlock"]:has(.nipsco-popup-dropdown) {
+        align-items: center !important;
+    }
+
+    div[data-testid="stHorizontalBlock"]:has(.nipsco-navbar-left) {
+        background-color: #FFFFFF !important;
+        padding: 8px 22px !important;
+        border-bottom: 3px solid #004B87 !important;
+        box-shadow: 0 4px 10px rgba(0, 75, 135, 0.07) !important;
+        align-items: center !important;
+        margin-bottom: 0px !important;
+        border-radius: 0 !important;
+    }
+    
+    .nipsco-navbar-left {
+        display: flex !important;
+        align-items: center !important;
+        gap: 28px !important;
+    }
+    .nipsco-nav-menu {
+        display: flex !important;
+        align-items: center !important;
+        gap: 22px !important;
+        flex-wrap: wrap !important;
+    }
+    .nipsco-nav-link {
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        color: #374151 !important;
+        padding: 6px 2px !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+    }
+    .nipsco-nav-link-active {
+        color: #004B87 !important;
+        border-bottom: 3px solid #0072CE !important;
+        padding-bottom: 5px !important;
+    }
+
+    /* -------------------------------------------------------------
+       ELEVATED "POP-UP" VISUAL LOOK FOR BOTH DROPDOWNS
+       (Customer Profile & Weather Simulation Dropdowns)
+       ------------------------------------------------------------- */
+    .nipsco-popup-dropdown {
+        display: flex !important;
+        justify-content: flex-end !important;
+        width: 100% !important;
+    }
+    .nipsco-popup-dropdown div[data-testid="stSelectbox"] {
+        margin-bottom: 0 !important;
+        width: 100% !important;
+    }
+    .nipsco-popup-dropdown div[data-baseweb="select"] > div {
+        background: #FFFFFF !important;
+        border: 1.5px solid #0072CE !important;
+        border-radius: 22px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        color: #004B87 !important;
+        box-shadow: 0 4px 14px rgba(0, 75, 135, 0.16), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+        min-height: 38px !important;
+        height: 38px !important;
+        cursor: pointer !important;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        padding-left: 14px !important;
+        padding-right: 10px !important;
+    }
+    .nipsco-popup-dropdown div[data-baseweb="select"] > div:hover {
+        border-color: #003366 !important;
+        background-color: #F8FAFC !important;
+        box-shadow: 0 6px 18px rgba(0, 75, 135, 0.24), 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+        transform: translateY(-1.5px) !important;
+    }
+    .nipsco-popup-dropdown div[data-baseweb="select"] * {
+        color: #004B87 !important;
+        font-weight: 700 !important;
+        font-size: 13px !important;
+    }
+    .nipsco-popup-dropdown div[data-baseweb="select"] svg {
+        fill: #0072CE !important;
+    }
+
+    /* Elevated Floating Menu List Popup */
+    ul[data-baseweb="menu"] {
+        background-color: #FFFFFF !important;
+        border-radius: 10px !important;
+        box-shadow: 0 12px 28px rgba(0, 45, 84, 0.2), 0 3px 8px rgba(0, 0, 0, 0.08) !important;
+        border: 1.5px solid #CBD5E1 !important;
+        padding: 6px !important;
+    }
+    ul[data-baseweb="menu"] li {
+        color: #1E293B !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        padding: 9px 14px !important;
+        border-radius: 6px !important;
+        margin-bottom: 2px !important;
+        transition: background 0.15s ease !important;
+    }
+    ul[data-baseweb="menu"] li:hover,
+    ul[data-baseweb="menu"] li[aria-selected="true"] {
+        background-color: #EFF6FF !important;
+        color: #004B87 !important;
+        font-weight: 700 !important;
+    }
+
+    /* Breadcrumbs Bar Row with Directly Stacked Weather Dropdown Below Profile */
+    div[data-testid="stHorizontalBlock"]:has(.nipsco-breadcrumbs-container) {
+        background-color: #EAEEF3 !important;
+        padding: 6px 18px !important;
+        border-radius: 0 0 6px 6px !important;
+        border: 1px solid #E2E8F0 !important;
+        border-top: none !important;
+        align-items: center !important;
+        margin-bottom: 18px !important;
+    }
+    .nipsco-breadcrumbs-container {
+        font-size: 12px !important;
+        color: #64748B !important;
+    }
+    .nipsco-breadcrumbs-container a {
+        color: #004B87 !important;
+        text-decoration: none !important;
+        font-weight: 500 !important;
+    }
+
+    .nipsco-account-card {
+        background-color: #FFFFFF !important;
+        border: 1px solid #D8DFE6 !important;
+        border-left: 6px solid #004B87 !important;
+        border-radius: 8px !important;
+        padding: 18px 22px !important;
+        margin-bottom: 22px !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 16px !important;
+        color: #334155 !important;
+    }
+    .official-nipsco-badge {
+        background-color: #004B87 !important;
+        color: #FFFFFF !important;
+        padding: 3px 10px !important;
+        border-radius: 4px !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.5px !important;
+        display: inline-block !important;
+        line-height: 1.4 !important;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
+    }
+    .official-nipsco-badge,
+    .official-nipsco-badge * {
+        color: #FFFFFF !important;
+    }
+    .nac-ami-status {
+        color: #059669 !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+    }
+    .nac-title {
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        color: #004B87 !important;
+        margin: 4px 0 4px 0 !important;
+    }
+    .nac-sub {
+        font-size: 13.5px !important;
+        color: #475569 !important;
+        margin-bottom: 10px !important;
+    }
+    .nac-sub strong {
+        color: #0F172A !important;
+        font-weight: 700 !important;
+    }
+    .nac-meters-row {
+        display: flex !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+    .nac-meter-badge-gas {
+        background: #E0F2FE !important;
+        color: #0369A1 !important;
+        padding: 4px 10px !important;
+        border-radius: 5px !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        border: 1px solid #BAE6FD !important;
+    }
+    .nac-meter-badge-gas strong {
+        color: #0369A1 !important;
+    }
+    .nac-meter-badge-elec {
+        background: #FEF3C7 !important;
+        color: #92400E !important;
+        padding: 4px 10px !important;
+        border-radius: 5px !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        border: 1px solid #FDE68A !important;
+    }
+    .nac-meter-badge-elec strong {
+        color: #92400E !important;
+    }
+    .nac-cycle-pill {
+        background: #F1F5F9 !important;
+        color: #334155 !important;
+        padding: 4px 10px !important;
+        border-radius: 5px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        border: 1px solid #CBD5E1 !important;
+    }
+
+    /* -------------------------------------------------------------
+       WEATHER BOX & SIMULATION SELECTOR (EMBEDDED TEMPERATURE CARD)
+       ------------------------------------------------------------- */
+    .nac-weather-card-container {
+        background: #F8FAFC !important;
+        border: 1.5px solid #CBD5E1 !important;
+        border-radius: 10px !important;
+        padding: 12px 16px !important;
+        box-shadow: 0 2px 8px rgba(0, 75, 135, 0.07) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        text-align: right !important;
+        min-width: 230px !important;
+    }
+    .nac-weather-card-container * {
+        color: #475569 !important;
+    }
+    .nac-weather-label {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        color: #004B87 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.6px !important;
+        margin-bottom: 2px !important;
+    }
+    .nac-weather-temp {
+        font-size: 26px !important;
+        font-weight: 800 !important;
+        color: #0F172A !important;
+        line-height: 1.1 !important;
+    }
+    .nac-weather-desc {
+        font-size: 12px !important;
+        color: #64748B !important;
+        margin-top: 3px !important;
+    }
+    /* Weather Simulation Popover Button inside Temperature Card */
+    .nac-weather-card-container .stPopover {
+        margin-top: 8px !important;
+        width: 100% !important;
+    }
+    .nac-weather-card-container .stPopover > button {
+        background-color: #EFF6FF !important;
+        border: 1.5px solid #BFDBFE !important;
+        border-radius: 6px !important;
+        padding: 5px 8px !important;
+        min-height: 28px !important;
+        height: auto !important;
+        width: 100% !important;
+        box-shadow: 0 1px 3px rgba(0, 75, 135, 0.08) !important;
+        transition: all 0.15s ease !important;
+        text-align: center !important;
+    }
+    .nac-weather-card-container .stPopover > button,
+    .nac-weather-card-container .stPopover > button *,
+    .nac-weather-card-container .stPopover > button p {
+        color: #1D4ED8 !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        background-color: transparent !important;
+    }
+    .nac-weather-card-container .stPopover > button:hover {
+        background-color: #DBEAFE !important;
+        border-color: #93C5FD !important;
+        color: #1E40AF !important;
+    }
+
+    /* -------------------------------------------------------------
+       PROGRAM CARDS & ASSISTANCE (TAB 4)
+       ------------------------------------------------------------- */
     .program-card {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
-        padding: 16px;
-        margin-bottom: 12px;
-        transition: all 0.2s ease-in-out;
+        background-color: #FFFFFF !important;
+        border: 1.5px solid #E2E8F0 !important;
+        border-radius: 10px !important;
+        padding: 20px 22px !important;
+        margin-bottom: 16px !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+        transition: all 0.2s ease-in-out !important;
+    }
+    .program-card * {
+        color: #334155 !important;
+    }
+    .program-card h4 {
+        color: #004B87 !important;
+        font-size: 17px !important;
+        font-weight: 700 !important;
+        margin-top: 0 !important;
+        margin-bottom: 6px !important;
+    }
+    .program-card strong, .program-card b {
+        color: #0F172A !important;
+        font-weight: 700 !important;
     }
     .program-card:hover {
-        border-color: #005A9C;
-        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08);
+        border-color: #0072CE !important;
+        box-shadow: 0 4px 14px rgba(0, 114, 206, 0.1) !important;
     }
     .badge {
-        display: inline-block;
-        padding: 4px 8px;
-        border-radius: 4px;
-        font-size: 12px;
-        font-weight: 600;
+        display: inline-block !important;
+        padding: 4px 10px !important;
+        border-radius: 4px !important;
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.3px !important;
+        margin-left: 8px !important;
+    }
+
+    /* -------------------------------------------------------------
+       CONTROLS, INPUTS, TEXT BOXES & CHAT (HIGH VISIBILITY LOCK)
+       ------------------------------------------------------------- */
+    /* Universal Button Contrast: Enforce WHITE text on Navy buttons */
+    .stButton > button {
+        background-color: #004B87 !important;
+        border-radius: 6px !important;
+        border: none !important;
+        padding: 8px 18px !important;
+        transition: all 0.15s ease !important;
+        box-shadow: 0 2px 6px rgba(0, 75, 135, 0.15) !important;
+    }
+    .stButton > button,
+    .stButton > button *,
+    .stButton > button p,
+    .stButton > button span,
+    .stButton > button div,
+    .stButton > button [data-testid="stMarkdownContainer"] p {
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+    }
+    .stButton > button:hover {
+        background-color: #003366 !important;
+        box-shadow: 0 4px 10px rgba(0, 75, 135, 0.25) !important;
+    }
+    .stButton > button:hover *,
+    .stButton > button:hover p {
+        color: #FFFFFF !important;
+    }
+    .stButton > button:disabled,
+    button[disabled],
+    .stButton > button:disabled *,
+    button[disabled] * {
+        background-color: #F1F5F9 !important;
+        color: #64748B !important;
+        border: 1px solid #CBD5E1 !important;
+        cursor: not-allowed !important;
+        opacity: 0.85 !important;
+        box-shadow: none !important;
+    }
+
+    /* Copilot Suggestion Chips (Tab 3: Distinct Rounded Interactive Pills) */
+    .copilot-chips-container div[data-testid="column"] .stButton > button {
+        background-color: #F0F7FF !important;
+        border: 1.5px solid #BFDBFE !important;
+        border-radius: 20px !important;
+        padding: 8px 12px !important;
+        min-height: 48px !important;
+        box-shadow: 0 1px 3px rgba(0, 75, 135, 0.08) !important;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+    .copilot-chips-container div[data-testid="column"] .stButton > button,
+    .copilot-chips-container div[data-testid="column"] .stButton > button *,
+    .copilot-chips-container div[data-testid="column"] .stButton > button p {
+        color: #004B87 !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        background-color: transparent !important;
+    }
+    .copilot-chips-container div[data-testid="column"] .stButton > button:hover {
+        background-color: #004B87 !important;
+        border-color: #003366 !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 4px 12px rgba(0, 75, 135, 0.22) !important;
+    }
+    .copilot-chips-container div[data-testid="column"] .stButton > button:hover *,
+    .copilot-chips-container div[data-testid="column"] .stButton > button:hover p {
+        color: #FFFFFF !important;
+    }
+
+    /* Universal Inputs, Textareas & Text Boxes */
+    input, textarea,
+    .stTextInput input, 
+    .stTextArea textarea, 
+    .stNumberInput input {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1.5px solid #CBD5E1 !important;
+        border-radius: 6px !important;
+        font-size: 14px !important;
+    }
+    input:focus, textarea:focus {
+        border-color: #0072CE !important;
+        box-shadow: 0 0 0 2px rgba(0, 114, 206, 0.18) !important;
+        color: #0F172A !important;
+    }
+
+    /* Chat Input in Conversational Copilot (Tab 3: Elevated Modern Pill Design) */
+    [data-testid="stChatInput"] {
+        background-color: #FFFFFF !important;
+        border: 2px solid #0072CE !important;
+        border-radius: 28px !important;
+        box-shadow: 0 4px 18px rgba(0, 114, 206, 0.14), 0 1px 4px rgba(0, 0, 0, 0.05) !important;
+        padding: 4px 12px !important;
+        transition: all 0.2s ease !important;
+    }
+    [data-testid="stChatInput"]:focus-within {
+        border-color: #004B87 !important;
+        box-shadow: 0 6px 24px rgba(0, 75, 135, 0.22) !important;
+    }
+    [data-testid="stChatInput"] textarea {
+        background-color: transparent !important;
+        color: #0F172A !important;
+        font-size: 14.5px !important;
+        font-weight: 500 !important;
+        padding: 8px 12px !important;
+    }
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #64748B !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+    }
+    [data-testid="stChatInput"] button {
+        background-color: #004B87 !important;
+        border-radius: 50% !important;
+        width: 36px !important;
+        height: 36px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: none !important;
+        box-shadow: 0 2px 6px rgba(0, 75, 135, 0.25) !important;
+        transition: all 0.15s ease !important;
+    }
+    [data-testid="stChatInput"] button:hover {
+        background-color: #0072CE !important;
+        transform: scale(1.05) !important;
+    }
+    [data-testid="stChatInput"] button svg {
+        fill: #FFFFFF !important;
+        color: #FFFFFF !important;
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    /* Inline Code Boxes & Preformatted Text (Tab 3 & Tab 4) */
+    code,
+    kbd,
+    samp,
+    .stMarkdown code,
+    [data-testid="stMarkdownContainer"] code,
+    [data-testid="stChatMessage"] code {
+        background-color: #EFF6FF !important;
+        color: #004B87 !important;
+        border: 1px solid #BFDBFE !important;
+        border-radius: 4px !important;
+        padding: 2px 7px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    }
+    pre, .stCode, [data-testid="stCodeBlock"] {
+        background-color: #F8FAFC !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 6px !important;
+    }
+    pre code {
+        background-color: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    /* Program Code Tag in Assistance Cards */
+    .program-code-tag {
+        background-color: #EFF6FF !important;
+        color: #004B87 !important;
+        border: 1px solid #BFDBFE !important;
+        border-radius: 4px !important;
+        padding: 2px 8px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        display: inline-block !important;
+    }
+
+    /* Sidebar controls */
+    [data-testid="stSidebar"] {
+        background-color: #FFFFFF !important;
+        border-right: 1px solid #D8DFE6 !important;
+    }
+    [data-testid="stSidebar"] * {
+        color: #334155 !important;
+    }
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3, [data-testid="stSidebar"] h4 {
+        color: #002D54 !important;
+    }
+    [data-testid="stSidebar"] strong, [data-testid="stSidebar"] b, [data-testid="stSidebar"] label {
+        color: #0F172A !important;
+    }
+
+    [data-testid="stExpander"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #D8DFE6 !important;
+    }
+    [data-testid="stExpander"] * {
+        color: #334155 !important;
+    }
+    [data-testid="stExpander"] summary * {
+        color: #004B87 !important;
+        font-weight: 600 !important;
+    }
+
+    [data-testid="stChatMessage"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 8px !important;
+        padding: 14px 18px !important;
+        margin-bottom: 12px !important;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03) !important;
+    }
+    [data-testid="stChatMessage"] p,
+    [data-testid="stChatMessage"] span,
+    [data-testid="stChatMessage"] div,
+    [data-testid="stChatMessage"] li {
+        color: #1F2937 !important;
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+    }
+    [data-testid="stChatMessage"] strong,
+    [data-testid="stChatMessage"] b {
+        color: #0F172A !important;
+        font-weight: 700 !important;
+    }
+
+    /* -------------------------------------------------------------
+       NIPSCO FOOTER (HIGH CONTRAST ON DARK NAVY)
+       ------------------------------------------------------------- */
+    .nipsco-portal-footer {
+        background-color: #002D54 !important;
+        color: #E2E8F0 !important;
+        padding: 36px 26px 24px 26px !important;
+        border-radius: 8px !important;
+        margin-top: 40px !important;
+        font-size: 13px !important;
+        box-shadow: 0 4px 12px rgba(0, 45, 84, 0.15) !important;
+    }
+    .nipsco-portal-footer,
+    .nipsco-portal-footer p,
+    .nipsco-portal-footer div,
+    .nipsco-portal-footer span {
+        color: #CBD5E1 !important;
+    }
+    .nipsco-portal-footer h4,
+    .npf-col h4 {
+        color: #FFFFFF !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        margin-bottom: 14px !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+    }
+    .npf-grid {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+        gap: 24px !important;
+        margin-bottom: 24px !important;
+    }
+    .npf-col ul {
+        list-style: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .npf-col li,
+    .nipsco-portal-footer li {
+        margin-bottom: 10px !important;
+        color: #E2E8F0 !important;
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+    }
+    .npf-emergency-gas {
+        color: #FDE047 !important;
+        font-weight: 700 !important;
+    }
+    .npf-emergency-elec {
+        color: #93C5FD !important;
+        font-weight: 700 !important;
+    }
+    .npf-emergency-dig {
+        color: #FCA5A5 !important;
+        font-weight: 700 !important;
+    }
+    .npf-emergency-tty {
+        color: #E2E8F0 !important;
+        font-weight: 700 !important;
+    }
+    .npf-phone-val {
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
+    }
+    .npf-col a,
+    .nipsco-portal-footer a {
+        color: #93C5FD !important;
+        text-decoration: none !important;
+        transition: color 0.15s ease !important;
+    }
+    .npf-col a:hover,
+    .nipsco-portal-footer a:hover {
+        color: #FFFFFF !important;
+        text-decoration: underline !important;
+    }
+    .npf-bottom,
+    .nipsco-portal-footer .npf-bottom {
+        border-top: 1px solid rgba(255,255,255,0.18) !important;
+        padding-top: 18px !important;
+        margin-top: 16px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        font-size: 12px !important;
+        gap: 10px !important;
+    }
+    .npf-bottom div,
+    .nipsco-portal-footer .npf-bottom div {
+        color: #CBD5E1 !important;
     }
 </style>
 """, unsafe_allow_html=True)
 
+# -------------------------------------------------------------
 # -------------------------------------------------------------
 # Initialize Session State
 # -------------------------------------------------------------
@@ -108,6 +972,12 @@ if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 if "custom_customers" not in st.session_state:
     st.session_state.custom_customers = []
+if "active_customer_id" not in st.session_state:
+    st.session_state.active_customer_id = "CUST-IN-001"
+if "active_scenario_id" not in st.session_state:
+    st.session_state.active_scenario_id = "polar_vortex"
+if "show_synthesis_modal" not in st.session_state:
+    st.session_state.show_synthesis_modal = False
 
 # Read Keys.txt for convenience if present
 default_key = ""
@@ -122,51 +992,69 @@ if os.path.exists(keys_file_path):
         pass
 
 # -------------------------------------------------------------
-# Sidebar Configuration & Controls
+# Customer Roster & Active Profile Resolution
 # -------------------------------------------------------------
-with st.sidebar:
-    st.image(
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/NiSource_logo.svg/320px-NiSource_logo.svg.png",
-        width=160
-    )
-    st.markdown("### **BillSense Copilot**")
-    st.caption("AI-Powered Proactive Billing & Assistance Engine")
-    st.markdown("---")
+roster = get_customer_roster() + st.session_state.custom_customers
+customer_map = {c["id"]: c for c in roster}
+
+# Guard against missing active_customer_id
+if st.session_state.active_customer_id not in customer_map:
+    st.session_state.active_customer_id = roster[0]["id"]
+
+customer = customer_map[st.session_state.active_customer_id]
+
+# Validate active weather scenario
+scenario_id = st.session_state.active_scenario_id
+if scenario_id not in SCENARIOS:
+    scenario_id = "polar_vortex"
+    st.session_state.active_scenario_id = scenario_id
+current_scenario = SCENARIOS[scenario_id]
+
+# -------------------------------------------------------------
+# Custom Customer Profile Synthesis Modal Dialog
+# -------------------------------------------------------------
+@st.dialog("⚡ Synthesize Custom Customer Profile", width="large")
+def render_synthesis_modal():
+    st.markdown("""
+    <div style="margin-top:-8px; margin-bottom:14px; color:#475569; font-size:13.5px;">
+        Synthesize an authenticated residential customer account with custom household, building thermal envelope, and income parameters for live mid-cycle AMI forecasting.
+    </div>
+    """, unsafe_allow_html=True)
     
-    # 1. Customer Selection
-    st.markdown("#### 👤 **Customer Account**")
-    roster = get_customer_roster() + st.session_state.custom_customers
-    
-    cust_options = {
-        f"{c['name']} ({c['company']} - {c['city']})": c for c in roster
-    }
-    
-    selected_cust_label = st.selectbox(
-        "Select Customer Account:",
-        options=list(cust_options.keys()),
-        index=0
-    )
-    customer = cust_options[selected_cust_label]
-    
-    # Custom Customer Synthesis Expander
-    with st.expander("➕ Synthesize Custom Customer"):
-        st.caption("Create any scenario dynamically for judges:")
-        new_name = st.text_input("Name:", value="Jordan Hayes")
-        new_comp = st.selectbox("Operating Company:", ["NIPSCO", "COLUMBIA_GAS"])
-        new_city = "Gary, IN" if new_comp == "NIPSCO" else "Columbus, OH"
-        new_fuel = "Dual Fuel (Gas & Electric)" if new_comp == "NIPSCO" else "Natural Gas Distribution"
-        new_sqft = st.slider("Home Sq Ft:", 1000, 3800, 1950, step=50)
-        new_insul = st.selectbox("Insulation Quality:", [
-            "Poor / Vintage 1968 (Drafty)",
-            "Average / Built 1994",
-            "Energy Star / Built 2018"
-        ])
-        new_heating = "80% Standard Gas Furnace"
-        new_hh = st.slider("Household Size:", 1, 6, 3)
-        new_income = st.number_input("Annual Income ($):", min_value=12000, max_value=150000, value=28000, step=1000)
-        new_past_due = st.number_input("Past-Due Arrears ($):", min_value=0.0, max_value=800.0, value=65.0, step=10.0)
-        
-        if st.button("Generate & Load Customer", use_container_width=True):
+    with st.form("modal_custom_cust_form"):
+        col1, col2 = st.columns(2)
+        with col1:
+            new_name = st.text_input("Account Holder Name:", value="Jordan Hayes")
+            new_comp = st.selectbox(
+                "Operating Utility Company:",
+                ["NIPSCO", "COLUMBIA_GAS"],
+                format_func=lambda x: "NIPSCO (Northern Indiana Dual-Fuel)" if x == "NIPSCO" else "Columbia Gas of Ohio (Natural Gas Only)"
+            )
+            new_city = "Gary, IN" if new_comp == "NIPSCO" else "Columbus, OH"
+            new_fuel = "Dual Fuel (Gas & Electric)" if new_comp == "NIPSCO" else "Natural Gas Distribution"
+            new_sqft = st.slider("Home Square Footage:", min_value=900, max_value=4500, value=2100, step=50, help="Conditioned floor area affecting thermal heating/cooling degree load.")
+            new_insul = st.selectbox("Building Envelope & Insulation:", [
+                "Poor / Vintage 1968 (Drafty, High Heat Loss)",
+                "Average / Built 1994 (Moderate Heat Loss)",
+                "Energy Star / Built 2018 (Tight Envelope)"
+            ])
+        with col2:
+            new_heating = st.selectbox("Primary Heating System:", [
+                "80% Standard Gas Furnace",
+                "95% High-Efficiency Condensing Furnace",
+                "Electric Heat Pump w/ Resistance Backup"
+            ])
+            new_hh = st.slider("Household Occupants (Family Size):", min_value=1, max_value=8, value=3)
+            new_income = st.number_input("Annual Household Income ($):", min_value=10000, max_value=160000, value=28500, step=1000, help="Evaluated against Federal Poverty Level (FPL) and State Median Income (SMI).")
+            new_past_due = st.number_input("Past-Due Balance / Arrears ($):", min_value=0.0, max_value=1200.0, value=65.0, step=10.0, help="Existing arrears balance affecting disconnect protection and payment plans.")
+
+        btn1, btn2 = st.columns([1, 1])
+        with btn1:
+            submitted = st.form_submit_button("⚡ Generate & Load Customer Profile", use_container_width=True)
+        with btn2:
+            cancelled = st.form_submit_button("Cancel", use_container_width=True)
+
+        if submitted:
             cust_obj = create_custom_customer(
                 name=new_name,
                 company=new_comp,
@@ -180,30 +1068,32 @@ with st.sidebar:
                 past_due=float(new_past_due)
             )
             st.session_state.custom_customers.append(cust_obj)
-            st.success(f"Generated {new_name}! Reloading...")
+            st.session_state.active_customer_id = cust_obj["id"]
+            st.session_state.header_account_selector = cust_obj["id"]
+            st.session_state.show_synthesis_modal = False
             st.rerun()
 
-    st.markdown("---")
-    
-    # 2. Weather & Simulation Scenarios
-    st.markdown("#### 🌦️ **Weather Scenario**")
-    scenario_keys = list(SCENARIOS.keys())
-    scenario_labels = [SCENARIOS[k]["name"] for k in scenario_keys]
-    
-    selected_scenario_idx = st.selectbox(
-        "Simulation Weather Event:",
-        range(len(scenario_keys)),
-        format_func=lambda i: scenario_labels[i],
-        index=0
+        if cancelled:
+            st.session_state.show_synthesis_modal = False
+            st.rerun()
+
+# -------------------------------------------------------------
+# Collapsible Sidebar: Copilot AI Intelligence Engine
+# -------------------------------------------------------------
+with st.sidebar:
+    st.image(
+        "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/nipsco-logo.png",
+        width=170
     )
-    scenario_id = scenario_keys[selected_scenario_idx]
-    current_scenario = SCENARIOS[scenario_id]
-    
-    st.info(f"**Scenario Context:** {current_scenario['description']}")
-    
+    st.markdown("""
+    <div style="margin-top:-8px; margin-bottom:12px;">
+        <span style="font-size:11px; font-weight:700; color:#004B87; text-transform:uppercase; letter-spacing:0.5px;">A NISOURCE COMPANY</span>
+        <div style="font-size:15px; font-weight:700; color:#002D54; margin-top:2px;">BillSense™ Copilot Portal</div>
+        <div style="font-size:12px; color:#64748B;">Executive & CSR Demonstration Controls</div>
+    </div>
+    """, unsafe_allow_html=True)
     st.markdown("---")
     
-    # 3. Copilot AI Engine Settings
     st.markdown("#### 🤖 **Copilot Intelligence Model**")
     copilot_backend = st.selectbox(
         "Reasoning Engine:",
@@ -211,7 +1101,8 @@ with st.sidebar:
             "Built-in Smart Copilot (0ms latency, 100% Reliable)",
             "Local Ollama (llama-3.2-3b on port 11434)",
             "OpenAI / Custom API Proxy"
-        ]
+        ],
+        index=0
     )
     
     api_key_input = None
@@ -222,6 +1113,8 @@ with st.sidebar:
             type="password"
         )
         custom_base_url = st.text_input("Custom Base URL (optional):", value="")
+
+    st.info("💡 **Portal Controls:**\n\n• **Customer Account Switcher:** Top right in the main navigation bar.\n• **Custom Profile Synthesis:** Inside the customer dropdown list.\n• **Weather Simulation:** Click the climate badge inside the Temperature Card.")
 
 # -------------------------------------------------------------
 # Data Ingestion & Forecasting Pipeline
@@ -275,43 +1168,195 @@ else:  # polar_vortex
     root_cause_text = f"Sustained sub-zero arctic freeze (overnight low of {sim_low_temp:.1f}°F) in {customer['city']} driving heating runtimes up"
 
 # -------------------------------------------------------------
-# Main Application Header
+# NIPSCO Official Website & Customer Portal Header Structure
 # -------------------------------------------------------------
-header_col1, header_col2 = st.columns([3, 1])
+is_nipsco = (customer["company"] == "NIPSCO")
+comp_short = "NIPSCO" if is_nipsco else "Columbia Gas"
+company_name = comp_meta["company_name"]
+parent_tag = "A NiSource Company | Northern Indiana Territory" if is_nipsco else "A NiSource Company | Central & Northern Ohio Territory"
+gas_hotline = "1-800-634-3524" if is_nipsco else "1-800-344-4077"
+elec_hotline_html = '<span style="color:#64748B;">|</span> <span class="nipsco-hotline">⚡ Power Outage: <strong>1-800-264-7726</strong></span>' if is_nipsco else ''
+outage_url = "https://www.nipsco.com/outages" if is_nipsco else "https://www.columbiagasohio.com/outages"
+safety_url = "https://www.nipsco.com/safety" if is_nipsco else "https://www.columbiagasohio.com/safety"
+logo_img_url = "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/nipsco-logo.png"
 
-with header_col1:
-    company_name = comp_meta["company_name"]
-    st.title(f"⚡ NiSource BillSense")
-    
-    if customer.get("has_dual_meters"):
-        meter_badges_html = (
-            f"<span style='background:#E0F2FE; color:#0369A1; padding:3px 8px; border-radius:4px; font-size:13px; font-weight:600; margin-right:8px;'>"
-            f"🔥 Gas Meter: {customer.get('gas_meter_id')} ({customer.get('gas_sa_id')})</span>"
-            f"<span style='background:#FEF3C7; color:#92400E; padding:3px 8px; border-radius:4px; font-size:13px; font-weight:600;'>"
-            f"⚡ Electric Meter: {customer.get('elec_meter_id')} ({customer.get('elec_sa_id')})</span>"
-        )
+# Meter badges HTML with NIPSCO portal styling
+if customer.get("has_dual_meters"):
+    meter_badges_html = (
+        f'<span class="nac-meter-badge-gas">🔥 Natural Gas Meter: <strong>{customer.get("gas_meter_id")}</strong> ({customer.get("gas_sa_id")})</span> '
+        f'<span class="nac-meter-badge-elec">⚡ Electric Smart Meter: <strong>{customer.get("elec_meter_id")}</strong> ({customer.get("elec_sa_id")})</span>'
+    )
+    service_type_tag = "Residential Dual-Fuel (Gas Heating & Electric Service)"
+else:
+    meter_badges_html = (
+        f'<span class="nac-meter-badge-gas">🔥 Natural Gas Meter: <strong>{customer.get("gas_meter_id")}</strong> ({customer.get("gas_sa_id")})</span>'
+    )
+    service_type_tag = "Residential Natural Gas Distribution"
+
+# 1. Top Utility Ribbon (Strictly flush-left HTML string to prevent Markdown indented-code-block parsing)
+topbar_html = f"""<div class="nipsco-topbar">
+<div class="nipsco-topbar-left">
+<span class="nipsco-parent-tag">{parent_tag}</span>
+<span style="color:#64748B;">|</span>
+<span>Residential Customer Portal</span>
+</div>
+<div class="nipsco-topbar-right">
+<span class="nipsco-hotline">🚨 24/7 Gas Emergency: <strong>{gas_hotline}</strong></span>
+{elec_hotline_html}
+<span style="color:#64748B;">|</span>
+<a href="{outage_url}" target="_blank" class="nipsco-top-link">Outage Map</a>
+<span style="color:#64748B;">|</span>
+<a href="{safety_url}" target="_blank" class="nipsco-top-link">Safety & 811</a>
+<span style="color:#64748B;">|</span>
+<span class="nipsco-top-link">Español</span>
+</div>
+</div>"""
+st.markdown(topbar_html, unsafe_allow_html=True)
+
+# 2. Main Navigation Bar with Integrated Account Switcher (Header Section)
+if is_nipsco:
+    logo_brand_html = f'<img src="{logo_img_url}" alt="NIPSCO Logo" style="height:40px; display:block;">'
+else:
+    logo_brand_html = (
+        '<div style="display:flex; align-items:center; gap:10px;">'
+        '<svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">'
+        '<circle cx="20" cy="20" r="18" fill="#005A9C"/>'
+        '<path d="M20 7 C21.5 13 27 18 27 24 C27 27.9 23.9 31 20 31 C16.1 31 13 27.9 13 24 C13 18 18.5 13 20 7 Z" fill="#FFFFFF"/>'
+        '<path d="M20 15 C21 19 24 21.5 24 24.5 C24 26.7 22.2 28.5 20 28.5 C17.8 28.5 16 26.7 16 24.5 C16 21.5 19 19 20 15 Z" fill="#00A3E0"/>'
+        '</svg>'
+        '<div>'
+        '<div style="font-size:19px; font-weight:800; color:#004B87; line-height:1.1; letter-spacing:-0.4px;">Columbia Gas<span style="font-size:12px; font-weight:600; color:#0072CE; margin-left:5px;">of Ohio</span></div>'
+        '<div style="font-size:10px; font-weight:600; color:#64748B; text-transform:uppercase; letter-spacing:0.8px;">A NiSource Company</div>'
+        '</div>'
+        '</div>'
+    )
+
+SYNTHESIS_ACTION_KEY = "__SYNTHESIZE_CUSTOM_PROFILE__"
+account_options = [c["id"] for c in roster] + [SYNTHESIS_ACTION_KEY]
+
+def format_account_label(cid):
+    if cid == SYNTHESIS_ACTION_KEY:
+        return "➕ Synthesize Custom Profile..."
+    c = customer_map[cid]
+    return f"🟢 {c['name']} | #{c['id']}"
+
+def on_account_change():
+    selected = st.session_state.header_account_selector
+    if selected == SYNTHESIS_ACTION_KEY:
+        st.session_state.show_synthesis_modal = True
+        st.session_state.header_account_selector = st.session_state.active_customer_id
     else:
-        meter_badges_html = (
-            f"<span style='background:#E0F2FE; color:#0369A1; padding:3px 8px; border-radius:4px; font-size:13px; font-weight:600;'>"
-            f"🔥 Gas Meter: {customer.get('gas_meter_id')} ({customer.get('gas_sa_id')})</span>"
-        )
-        
-    st.markdown(
-        f"**Operating Company:** `{company_name}` &nbsp;|&nbsp; "
-        f"**Service Location:** `{customer['city']}` &nbsp;|&nbsp; "
-        f"**Account ID:** `{customer['id']}`<br>"
-        f"**Registered Meters:** {meter_badges_html}",
-        unsafe_allow_html=True
-    )
-    st.caption(f"**Weather Context:** `{scenario_badge_text}`")
+        st.session_state.active_customer_id = selected
+        st.session_state.show_synthesis_modal = False
 
-with header_col2:
-    st.metric(
-        label=weather_metric_label,
-        value=weather_metric_value,
-        delta=weather_metric_delta,
-        delta_color=weather_delta_color
+if st.session_state.get("header_account_selector") == SYNTHESIS_ACTION_KEY:
+    st.session_state.header_account_selector = st.session_state.active_customer_id
+
+nav_c1, nav_c2 = st.columns([2.9, 1.35], vertical_alignment="center")
+with nav_c1:
+    st.markdown(f"""
+    <div class="nipsco-navbar-left">
+        <div class="nipsco-logo-container">
+            {logo_brand_html}
+        </div>
+        <div class="nipsco-nav-menu">
+            <span class="nipsco-nav-link nipsco-nav-link-active">My Account</span>
+            <span class="nipsco-nav-link">Bills & Payments</span>
+            <span class="nipsco-nav-link">Outage Center</span>
+            <span class="nipsco-nav-link">Safety & 811</span>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+with nav_c2:
+    st.markdown('<div class="nipsco-popup-dropdown">', unsafe_allow_html=True)
+    st.selectbox(
+        "Account Profile Switcher",
+        options=account_options,
+        format_func=format_account_label,
+        index=account_options.index(st.session_state.active_customer_id),
+        key="header_account_selector",
+        on_change=on_account_change,
+        label_visibility="collapsed"
     )
+    st.markdown('</div>', unsafe_allow_html=True)
+
+# Trigger synthesis modal if requested from dropdown list
+if st.session_state.get("show_synthesis_modal", False):
+    st.session_state.show_synthesis_modal = False
+    render_synthesis_modal()
+
+# 3. Clean Full-Width Breadcrumbs Bar
+site_domain = "nipsco.com" if is_nipsco else "columbiagasohio.com"
+st.markdown(f"""
+<div class="nipsco-breadcrumbs-container">
+    <a href="#">{site_domain}</a> &nbsp;›&nbsp;
+    <a href="#">My Account</a> &nbsp;›&nbsp;
+    <a href="#">Billing & Telemetry</a> &nbsp;›&nbsp;
+    <span style="color:#004B87; font-weight:600;">BillSense™ Proactive Energy Copilot</span>
+</div>
+""", unsafe_allow_html=True)
+
+# Scenario formatting helpers
+scenario_keys = list(SCENARIOS.keys())
+
+def format_weather_label(scen_key):
+    scen = SCENARIOS[scen_key]
+    if scen_key == "polar_vortex":
+        return f"❄️ {scen['name']}"
+    elif scen_key == "summer_heatwave":
+        return f"☀️ {scen['name']}"
+    elif scen_key == "mild_baseline":
+        return f"🍂 {scen['name']}"
+    else:
+        return f"🌦️ {scen['name']}"
+
+# 4. Authenticated Customer Account Overview Banner & Temperature Card (Side-by-Side)
+ac_c1, ac_c2 = st.columns([2.9, 1.35], vertical_alignment="center")
+with ac_c1:
+    st.markdown(f"""
+    <div class="nipsco-account-card" style="height:100%; margin-bottom:0;">
+        <div style="flex: 1;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span class="official-nipsco-badge">OFFICIAL {comp_short.upper()} PORTAL</span>
+                <span class="nac-ami-status">● Smart Meter AMI Connected (Hourly Automated Telemetry)</span>
+            </div>
+            <h2 class="nac-title">{comp_short} BillSense™ Proactive Energy Copilot</h2>
+            <div class="nac-sub">
+                Account Holder: <strong>{customer['name']}</strong> &nbsp;|&nbsp;
+                Service Address: <strong>{customer['city']} {customer['zip']}</strong> &nbsp;|&nbsp;
+                Rate Schedule: <strong>{service_type_tag}</strong>
+            </div>
+            <div class="nac-meters-row">
+                {meter_badges_html}
+                <span class="nac-cycle-pill">📅 Cycle 12: Day {forecast['cycle_day_current']} of {forecast['cycle_total_days']} (Mid-Cycle Assessment Window)</span>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+with ac_c2:
+    st.markdown(f"""
+    <div class="nac-weather-card-container">
+        <div>
+            <div class="nac-weather-label">{weather_metric_label}</div>
+            <div class="nac-weather-temp">{weather_metric_value}</div>
+            <div class="nac-weather-desc">{weather_metric_delta}</div>
+        </div>
+    """, unsafe_allow_html=True)
+    
+    # Weather Simulation Selector embedded directly into the temperature card (Clickable Popover Pill)
+    with st.popover(f"{scenario_badge_text} ▾", use_container_width=True):
+        st.markdown("##### 🌦️ Simulate Climate & Weather Scenario")
+        st.caption("Select a climate scenario to test AMI consumption surges and statutory relief:")
+        for sk in scenario_keys:
+            sc = SCENARIOS[sk]
+            is_active = (sk == scenario_id)
+            active_tag = " ✓ (Active)" if is_active else ""
+            if st.button(f"{format_weather_label(sk)}{active_tag}", key=f"weath_btn_{sk}", use_container_width=True, disabled=is_active):
+                st.session_state.active_scenario_id = sk
+                st.rerun()
+                
+    st.markdown('</div>', unsafe_allow_html=True)
 
 # -------------------------------------------------------------
 # Navigation Tabs
@@ -353,17 +1398,17 @@ with tab1:
             
         st.markdown(f"""
         <div class="{banner_class}">
-            <h3 style="margin-top:0; color:#991B1B;">⚠️ {forecast['severity'].upper()}: High Bill Warning Detected Mid-Cycle</h3>
-            <p style="font-size:16px; margin-bottom:8px;">
-                Customer <b>{customer['name']}</b> is projected to receive a bill of <b>${forecast['projected_bill']:.2f}</b> 
-                (Normal: <b>${forecast['baseline_bill']:.2f}</b>) — an unexpected increase of 
-                <b style="color:#DC2626;">+${forecast['shock_dollars']:.2f} (+{forecast['shock_pct']}%)</b>.
+            <h3 style="margin-top:0; color:#991B1B !important;">⚠️ {forecast['severity'].upper()}: High Bill Warning Detected Mid-Cycle</h3>
+            <p style="font-size:16px; margin-bottom:8px; color:#1F2937 !important;">
+                Customer <b style="color:#0F172A !important;">{customer['name']}</b> is projected to receive a bill of <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b> 
+                (Normal: <b style="color:#0F172A !important;">${forecast['baseline_bill']:.2f}</b>) — an unexpected increase of 
+                <b style="color:#DC2626 !important;">+${forecast['shock_dollars']:.2f} (+{forecast['shock_pct']}%)</b>.
             </p>
-            <p style="margin-bottom:6px; font-size:14px; color:#4B5563;">
-                {root_cause_icon} <b>Primary Root Cause:</b> {root_cause_text} 
-                accounts for <b>{forecast['weather_attribution_pct']}%</b> (${forecast['weather_dollar_share']:.2f}) of this surge.
+            <p style="margin-bottom:6px; font-size:14px; color:#374151 !important;">
+                {root_cause_icon} <b style="color:#0F172A !important;">Primary Root Cause:</b> {root_cause_text} 
+                accounts for <b style="color:#0F172A !important;">{forecast['weather_attribution_pct']}%</b> (${forecast['weather_dollar_share']:.2f}) of this surge.
             </p>
-            <p style="margin-bottom:0; font-size:13px; color:#6B7280;">
+            <p style="margin-bottom:0; font-size:13px; color:#4B5563 !important;">
                 ℹ️ {dual_meter_note}
             </p>
         </div>
@@ -371,10 +1416,10 @@ with tab1:
     else:
         st.markdown(f"""
         <div class="alert-banner-normal">
-            <h3 style="margin-top:0; color:#065F46;">✅ Stable Energy Consumption</h3>
-            <p style="margin-bottom:0;">
-                Customer <b>{customer['name']}</b> is tracking within normal seasonal variation. 
-                Projected bill is <b>${forecast['projected_bill']:.2f}</b> (Baseline: ${forecast['baseline_bill']:.2f}, {forecast['shock_pct']:+0.1f}%).
+            <h3 style="margin-top:0; color:#065F46 !important;">✅ Stable Energy Consumption</h3>
+            <p style="margin-bottom:0; color:#1F2937 !important;">
+                Customer <b style="color:#0F172A !important;">{customer['name']}</b> is tracking within normal seasonal variation. 
+                Projected bill is <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b> (Baseline: ${forecast['baseline_bill']:.2f}, {forecast['shock_pct']:+0.1f}%).
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -535,8 +1580,9 @@ with tab3:
     st.markdown("### 💬 Conversational GenAI Bill Explainer & Copilot")
     st.write("Ask natural questions about your billing forecast, meter integrity, or energy conservation.")
     
-    # Clickable Suggestion Chips
+    # Clickable Suggestion Chips (Styled as high-contrast rounded interactive pills)
     st.markdown("**Click a common customer inquiry to ask instantly:**")
+    st.markdown('<div class="copilot-chips-container">', unsafe_allow_html=True)
     chip_cols = st.columns(len(SUGGESTED_PROMPTS))
     for i, p_text in enumerate(SUGGESTED_PROMPTS):
         with chip_cols[i]:
@@ -555,6 +1601,7 @@ with tab3:
                 )
                 st.session_state.chat_history.append({"role": "assistant", "content": reply})
                 st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown("---")
     
@@ -595,9 +1642,9 @@ with tab4:
         st.success(f"""
         ### 🎉 Enrollment Verified & Active!
         - **Program:** {enr['program_name']}
-        - **Confirmation #:** `{enr['confirmation_number']}`
+        - **Confirmation #:** <span class='program-code-tag'>{enr['confirmation_number']}</span>
         - **New Amount Due:** **${enr['new_due_amount']:.2f}** (Immediate Relief: **${enr['immediate_savings']:.2f}**)
-        - **Status:** `{enr['protection_status']}`
+        - **Status:** <span class='program-code-tag'>{enr['protection_status']}</span>
         - **Next Bill Date:** {enr['next_billing_date']}
         """)
         if st.button("Reset / Explore Other Plans"):
@@ -607,18 +1654,18 @@ with tab4:
     st.markdown("#### **Pre-Screened Official Programs for this Household:**")
     
     for prog in eligible_programs:
-        with st.container():
+        with st.container(border=True):
             col_info, col_action = st.columns([3, 1])
             with col_info:
-                st.markdown(f"#### {prog['name']} <span class='badge' style='background-color:{prog['badge_color']}; color:white;'>{prog['badge']}</span>", unsafe_allow_html=True)
-                st.markdown(f"**Headline:** `{prog['headline']}`")
-                st.write(prog["description"])
+                st.markdown(f"<h4 style='color:#004B87; font-weight:700; margin-top:0;'>{prog['name']} <span class='badge' style='background-color:{prog['badge_color']}; color:white;'>{prog['badge']}</span></h4>", unsafe_allow_html=True)
+                st.markdown(f"**Headline:** <span class='program-code-tag'>{prog['headline']}</span>", unsafe_allow_html=True)
+                st.markdown(f"<div style='color:#334155; margin:6px 0;'>{prog['description']}</div>", unsafe_allow_html=True)
                 if "target_service" in prog:
-                    st.markdown(f"📌 **Target Service:** `{prog['target_service']}`")
+                    st.markdown(f"📌 **Target Service:** <span class='program-code-tag'>{prog['target_service']}</span>", unsafe_allow_html=True)
                 st.caption(f"**Statutory Rule:** {prog['statutory_rule']}")
             with col_action:
-                st.markdown(f"**Relief / Savings:**")
-                st.markdown(f"<h3 style='color:#10B981; margin:0;'>${prog['relief_amount']:.2f}</h3>", unsafe_allow_html=True)
+                st.markdown(f"<strong style='color:#475569;'>Relief / Savings:</strong>", unsafe_allow_html=True)
+                st.markdown(f"<h3 style='color:#10B981; font-size:24px; font-weight:800; margin:2px 0 6px 0;'>${prog['relief_amount']:.2f}</h3>", unsafe_allow_html=True)
                 if prog["monthly_commitment"] > 0:
                     st.caption(f"Commitment: ${prog['monthly_commitment']:.2f}/mo")
                     
@@ -629,7 +1676,6 @@ with tab4:
                         st.rerun()
                 else:
                     st.button("Income Guidelines Exceeded", disabled=True, key=f"btn_dis_{prog['id']}", use_container_width=True)
-            st.markdown("---")
 
     # Annual Budget Comparison Chart
     st.markdown("#### 📅 12-Month Cashflow Smoothing: Levelized Budget Plan")
@@ -692,10 +1738,63 @@ with tab5:
         """)
 
 # -------------------------------------------------------------
-# Footer
+# NIPSCO Official Portal Footer
 # -------------------------------------------------------------
-st.markdown("---")
-st.caption(
-    "NiSource BillSense Prototype • Built for NiSource & TCS AI Ideathon • "
-    "Designed for Columbia Gas & NIPSCO Operating Territories"
-)
+footer_company = "Northern Indiana Public Service Company LLC (NIPSCO)" if is_nipsco else "Columbia Gas of Ohio, Inc."
+gas_emergency_phone = "1-800-634-3524" if is_nipsco else "1-800-344-4077"
+elec_emergency_phone = "1-800-264-7726 (1-800-2-NIPSCO)" if is_nipsco else "N/A (Gas Distribution Territory)"
+service_territory = "Northern Indiana" if is_nipsco else "Central & Northern Ohio"
+
+st.markdown(f"""
+<div class="nipsco-portal-footer">
+    <div class="npf-grid">
+        <div class="npf-col">
+            <h4>🚨 24/7 Emergency Hotlines</h4>
+            <ul>
+                <li><strong class="npf-emergency-gas">Gas Leak (24/7):</strong> <span class="npf-phone-val">{gas_emergency_phone}</span></li>
+                <li><strong class="npf-emergency-elec">Electric Outage:</strong> <span class="npf-phone-val">{elec_emergency_phone}</span></li>
+                <li><strong class="npf-emergency-dig">Dig Safely:</strong> <span class="npf-phone-val">Call 811</span> (Free utility line locate)</li>
+                <li><strong class="npf-emergency-tty">Hearing Impaired (TTY):</strong> <span class="npf-phone-val">711</span> Relay Service</li>
+            </ul>
+        </div>
+        <div class="npf-col">
+            <h4>👤 My Account Services</h4>
+            <ul>
+                <li><a href="#">View & Pay Bill (One-Time / Wallet)</a></li>
+                <li><a href="#">AutoPay & Paperless Billing</a></li>
+                <li><a href="#">12-Month Levelized Budget Billing</a></li>
+                <li><a href="#">Self-Service Payment Arrangements</a></li>
+                <li><a href="#">Hourly AMI Smart Meter Usage Insights</a></li>
+            </ul>
+        </div>
+        <div class="npf-col">
+            <h4>🤝 Energy Assistance & Grants</h4>
+            <ul>
+                <li><a href="#">Indiana EAP / LIHEAP Grants ($300-$650)</a></li>
+                <li><a href="#">NIPSCO Hardship Fund (Crisis Shutoff Hold)</a></li>
+                <li><a href="#">Ohio PIPP Plus (5% Income Capped Gas)</a></li>
+                <li><a href="#">Columbia Gas WarmChoice Free Insulation</a></li>
+                <li><a href="#">Home Energy Assessment & Weatherization</a></li>
+            </ul>
+        </div>
+        <div class="npf-col">
+            <h4>⚖️ Regulatory & Compliance</h4>
+            <ul>
+                <li><a href="#">Indiana Utility Regulatory Commission (IURC) Filings</a></li>
+                <li><a href="#">Official Gas & Electric Tariffs and Riders</a></li>
+                <li><a href="#">Privacy Notice & Terms of Use</a></li>
+                <li><a href="#">Customer Rights & Disconnection Moratorium</a></li>
+                <li><a href="#">NiSource Corporate Sustainability (NYSE: NI)</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="npf-bottom">
+        <div>
+            © 2026 {footer_company} • A NiSource Company • Serving {service_territory}
+        </div>
+        <div>
+            NiSource BillSense™ Proactive Copilot • Built for NiSource & TCS AI Ideathon
+        </div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
