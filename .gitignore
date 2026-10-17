@@ -45,3 +45,6 @@ Thumbs.db
 # Environment variables & secrets
 .env
 .streamlit/secrets.toml
+
+# Scratchpad & temporary artifacts
+scratch/

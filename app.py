@@ -5,6 +5,7 @@ Operating Companies: NIPSCO (Northern Indiana) & Columbia Gas (Ohio)
 """
 
 import streamlit as st
+import streamlit.components.v1 as components
 import pandas as pd
 import numpy as np
 import os
@@ -30,6 +31,11 @@ from src.ui_components import (
     create_peer_comparison_chart,
     create_annual_budget_comparison_chart
 )
+from src.suite_shared import init_suite_session_state
+from src.account_health import render_account_health_tab
+from src.account_shield import render_account_shield_tab
+from src.moving_concierge import render_moving_concierge_tab
+from src.home_pulse import render_home_pulse_tab
 
 # -------------------------------------------------------------
 # Streamlit Page Setup & Styling
@@ -40,6 +46,9 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+
+# Initialize Multi-Concept Suite Session State
+init_suite_session_state(st.session_state)
 
 # Custom CSS for Authentic NIPSCO Website / Customer Portal UI
 st.markdown("""
@@ -60,35 +69,129 @@ st.markdown("""
     }
     
     .block-container {
-        padding-top: 1rem !important;
+        padding-top: 0.75rem !important;
         padding-bottom: 2.5rem !important;
-        max-width: 1380px !important;
+        max-width: 1640px !important;
+        padding-left: 2rem !important;
+        padding-right: 2rem !important;
     }
 
     /* -------------------------------------------------------------
-       DISABLE STREAMLIT HEADER CONTROLS & LOCK LIGHT THEME
+       DISABLE STREAMLIT HEADER & OFF-CANVAS SIDEBAR COMPLETELY
        ------------------------------------------------------------- */
-    #MainMenu {
-        visibility: hidden !important;
+    #MainMenu,
+    header[data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    [data-testid="stStatusWidget"],
+    footer,
+    section[data-testid="stSidebar"],
+    [data-testid="stSidebarCollapsedControl"],
+    [data-testid="collapsedControl"],
+    button[aria-label="Expand sidebar"] {
         display: none !important;
-    }
-    header[data-testid="stHeader"] {
         visibility: hidden !important;
         height: 0px !important;
     }
-    [data-testid="stToolbar"] {
-        visibility: hidden !important;
+
+    /* -------------------------------------------------------------
+       IN-PAGE UNTITLED UI SIDEBAR STYLING
+       ------------------------------------------------------------- */
+    [class*="st-key-nav_sidebar_container"],
+    .inpage-sidebar-card {
+        background-color: #FFFFFF !important;
+        border: 1px solid #D8DFE6 !important;
+        border-radius: 12px !important;
+        padding: 18px 16px 30px 16px !important;
+        box-shadow: 0 2px 10px rgba(0, 75, 135, 0.04) !important;
+        margin-bottom: 24px !important;
+    }
+    @media (min-width: 992px) {
+        [class*="st-key-nav_sidebar_container"],
+        .inpage-sidebar-card {
+            position: sticky !important;
+            top: 16px !important;
+            z-index: 10 !important;
+        }
+    }
+
+    /* Transform In-Page Radio into Untitled UI Navigation Pills */
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] > div[role="radiogroup"],
+    .inpage-sidebar-card [data-testid="stRadio"] > div[role="radiogroup"] {
+        gap: 4px !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label,
+    .inpage-sidebar-card [data-testid="stRadio"] label {
+        display: flex !important;
+        align-items: center !important;
+        padding: 10px 14px !important;
+        border-radius: 8px !important;
+        font-size: 13.5px !important;
+        font-weight: 500 !important;
+        color: #344054 !important;
+        background-color: transparent !important;
+        border: 1px solid transparent !important;
+        cursor: pointer !important;
+        transition: all 0.15s ease-in-out !important;
+        margin-bottom: 2px !important;
+        width: 100% !important;
+    }
+
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label p,
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label span,
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label div,
+    .inpage-sidebar-card [data-testid="stRadio"] label p,
+    .inpage-sidebar-card [data-testid="stRadio"] label span,
+    .inpage-sidebar-card [data-testid="stRadio"] label div {
+        color: #344054 !important;
+        font-weight: 500 !important;
+        font-size: 13.5px !important;
+        margin: 0 !important;
+    }
+
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label:hover,
+    .inpage-sidebar-card [data-testid="stRadio"] label:hover {
+        background-color: #F8FAFC !important;
+        border-color: #E2E8F0 !important;
+    }
+
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label:hover p,
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label:hover span,
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label:hover div,
+    .inpage-sidebar-card [data-testid="stRadio"] label:hover p,
+    .inpage-sidebar-card [data-testid="stRadio"] label:hover span,
+    .inpage-sidebar-card [data-testid="stRadio"] label:hover div {
+        color: #004B87 !important;
+    }
+
+    /* Active Selected Nav Item (Untitled UI active pill state) */
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label:has(input:checked),
+    .inpage-sidebar-card [data-testid="stRadio"] label:has(input:checked) {
+        background-color: #EFF6FF !important;
+        border: 1px solid #BAE6FD !important;
+        box-shadow: 0 1px 3px rgba(0, 75, 135, 0.08) !important;
+    }
+
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label:has(input:checked) p,
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label:has(input:checked) span,
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] label:has(input:checked) div,
+    .inpage-sidebar-card [data-testid="stRadio"] label:has(input:checked) p,
+    .inpage-sidebar-card [data-testid="stRadio"] label:has(input:checked) span,
+    .inpage-sidebar-card [data-testid="stRadio"] label:has(input:checked) div {
+        color: #004B87 !important;
+        font-weight: 700 !important;
+    }
+
+    /* Hide default radio input circles */
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] input[type="radio"],
+    .inpage-sidebar-card [data-testid="stRadio"] input[type="radio"] {
         display: none !important;
     }
-    [data-testid="stDecoration"] {
-        visibility: hidden !important;
-        display: none !important;
-    }
-    [data-testid="stStatusWidget"] {
-        display: none !important;
-    }
-    footer {
-        visibility: hidden !important;
+    [class*="st-key-nav_sidebar_container"] [data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child,
+    .inpage-sidebar-card [data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child {
         display: none !important;
     }
 
@@ -1078,43 +1181,32 @@ def render_synthesis_modal():
             st.rerun()
 
 # -------------------------------------------------------------
-# Collapsible Sidebar: Copilot AI Intelligence Engine
+# Corporate Metadata & Operating Entity Resolution
 # -------------------------------------------------------------
-with st.sidebar:
-    st.image(
-        "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/nipsco-logo.png",
-        width=170
-    )
-    st.markdown("""
-    <div style="margin-top:-8px; margin-bottom:12px;">
-        <span style="font-size:11px; font-weight:700; color:#004B87; text-transform:uppercase; letter-spacing:0.5px;">A NISOURCE COMPANY</span>
-        <div style="font-size:15px; font-weight:700; color:#002D54; margin-top:2px;">BillSense™ Copilot Portal</div>
-        <div style="font-size:12px; color:#64748B;">Executive & CSR Demonstration Controls</div>
-    </div>
-    """, unsafe_allow_html=True)
-    st.markdown("---")
-    
-    st.markdown("#### 🤖 **Copilot Intelligence Model**")
-    copilot_backend = st.selectbox(
-        "Reasoning Engine:",
-        [
-            "Built-in Smart Copilot (0ms latency, 100% Reliable)",
-            "Local Ollama (llama-3.2-3b on port 11434)",
-            "OpenAI / Custom API Proxy"
-        ],
-        index=0
-    )
-    
-    api_key_input = None
-    if "OpenAI" in copilot_backend:
-        api_key_input = st.text_input(
-            "API Key (loaded from Keys.txt if found):",
-            value=default_key,
-            type="password"
-        )
-        custom_base_url = st.text_input("Custom Base URL (optional):", value="")
+is_nipsco = (customer["company"] == "NIPSCO")
+comp_short = "NIPSCO" if is_nipsco else "Columbia Gas"
+comp_meta = OPERATING_TERRITORIES[customer["company"]]
+gas_hotline = "1-800-634-3524" if is_nipsco else "1-800-344-4077"
 
-    st.info("💡 **Portal Controls:**\n\n• **Customer Account Switcher:** Top right in the main navigation bar.\n• **Custom Profile Synthesis:** Inside the customer dropdown list.\n• **Weather Simulation:** Click the climate badge inside the Temperature Card.")
+# -------------------------------------------------------------
+# Multi-Page Navigation Configuration & State
+# -------------------------------------------------------------
+NAV_PAGES = [
+    "📊 Overview",
+    "💳 Account Health Guardian",
+    "🛡️ AccountShield & ScamBuster",
+    "🚚 SmartConnect Moving Concierge",
+    "🔍 HomePulse Continuous Safety"
+]
+
+if "inpage_nav_selection" not in st.session_state or st.session_state.inpage_nav_selection not in NAV_PAGES:
+    st.session_state.inpage_nav_selection = NAV_PAGES[0]
+
+selected_nav = st.session_state.inpage_nav_selection
+
+# Default Copilot Engine state
+copilot_backend = "Built-in Smart Copilot (0ms latency, 100% Reliable)"
+api_key_input = default_key if default_key else None
 
 # -------------------------------------------------------------
 # Data Ingestion & Forecasting Pipeline
@@ -1287,12 +1379,13 @@ if st.session_state.get("show_synthesis_modal", False):
 
 # 3. Clean Full-Width Breadcrumbs Bar
 site_domain = "nipsco.com" if is_nipsco else "columbiagasohio.com"
+nav_display_title = selected_nav.split(" ", 1)[-1] if " " in selected_nav else selected_nav
 st.markdown(f"""
 <div class="nipsco-breadcrumbs-container">
     <a href="#">{site_domain}</a> &nbsp;›&nbsp;
     <a href="#">My Account</a> &nbsp;›&nbsp;
-    <a href="#">Billing & Telemetry</a> &nbsp;›&nbsp;
-    <span style="color:#004B87; font-weight:600;">BillSense™ Proactive Energy Copilot</span>
+    <a href="#">Energy Services Suite</a> &nbsp;›&nbsp;
+    <span style="color:#004B87; font-weight:600;">{nav_display_title}</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -1309,70 +1402,12 @@ def format_weather_label(scen_key):
         return f"🍂 {scen['name']}"
     else:
         return f"🌦️ {scen['name']}"
-
-# 4. Authenticated Customer Account Overview Banner & Temperature Card (Side-by-Side)
-ac_c1, ac_c2 = st.columns([2.9, 1.35], vertical_alignment="center")
-with ac_c1:
-    st.markdown(f"""
-    <div class="nipsco-account-card" style="height:100%; margin-bottom:0;">
-        <div style="flex: 1;">
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                <span class="official-nipsco-badge">OFFICIAL {comp_short.upper()} PORTAL</span>
-                <span class="nac-ami-status">● Smart Meter AMI Connected (Hourly Automated Telemetry)</span>
-            </div>
-            <h2 class="nac-title">{comp_short} BillSense™ Proactive Energy Copilot</h2>
-            <div class="nac-sub">
-                Account Holder: <strong>{customer['name']}</strong> &nbsp;|&nbsp;
-                Service Address: <strong>{customer['city']} {customer['zip']}</strong> &nbsp;|&nbsp;
-                Rate Schedule: <strong>{service_type_tag}</strong>
-            </div>
-            <div class="nac-meters-row">
-                {meter_badges_html}
-                <span class="nac-cycle-pill">📅 Cycle 12: Day {forecast['cycle_day_current']} of {forecast['cycle_total_days']} (Mid-Cycle Assessment Window)</span>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with ac_c2:
-    st.markdown(f"""
-    <div class="nac-weather-card-container">
-        <div>
-            <div class="nac-weather-label">{weather_metric_label}</div>
-            <div class="nac-weather-temp">{weather_metric_value}</div>
-            <div class="nac-weather-desc">{weather_metric_delta}</div>
-        </div>
-    """, unsafe_allow_html=True)
-    
-    # Weather Simulation Selector embedded directly into the temperature card (Clickable Popover Pill)
-    with st.popover(f"{scenario_badge_text} ▾", use_container_width=True):
-        st.markdown("##### 🌦️ Simulate Climate & Weather Scenario")
-        st.caption("Select a climate scenario to test AMI consumption surges and statutory relief:")
-        for sk in scenario_keys:
-            sc = SCENARIOS[sk]
-            is_active = (sk == scenario_id)
-            active_tag = " ✓ (Active)" if is_active else ""
-            if st.button(f"{format_weather_label(sk)}{active_tag}", key=f"weath_btn_{sk}", use_container_width=True, disabled=is_active):
-                st.session_state.active_scenario_id = sk
-                st.rerun()
-                
-    st.markdown('</div>', unsafe_allow_html=True)
-
-# -------------------------------------------------------------
-# Navigation Tabs
-# -------------------------------------------------------------
-tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "📊 Customer Overview & Shock Alert",
-    "📈 Visual Bill Decomposition",
-    "💬 Conversational Bill Copilot",
-    "🤝 Assistance & Budget Enrollment",
-    "🏢 Executive Operations Hub"
-])
-
 # =============================================================
-# TAB 1: Customer Overview & Proactive Alert Banner
+# MODULAR SECTION RENDERERS
 # =============================================================
-with tab1:
+
+def render_overview_subtab_a(customer, forecast, root_cause_icon, root_cause_text):
+    """Sub-tab a: Customer Overview and Shock Alert (Concept 3 Mid-Cycle Shock Detection)"""
     st.markdown("### 🔔 Mid-Cycle Proactive Bill Shock Monitoring")
     st.caption("AMI smart meters analyze telemetry halfway through the billing cycle (Day 16 of 30) before statement closes.")
     
@@ -1525,10 +1560,9 @@ with tab1:
             st.write(f"**Annual Income:** ${customer['annual_income']:,} ({customer['fpl_pct']}% FPL)")
             st.write(f"**Arrears / Past Due:** ${customer['past_due']:.2f}")
 
-# =============================================================
-# TAB 2: Visual Bill Decomposition
-# =============================================================
-with tab2:
+
+def render_overview_subtab_b(customer, forecast, telemetry):
+    """Sub-tab b: Visual Bill Decomp (Charts, Waterfalls, Peer Benchmarking)"""
     st.markdown("### 📊 Interactive Visual Bill Decomposition")
     
     # Meter View Switcher for Dual-Fuel NIPSCO
@@ -1573,10 +1607,9 @@ with tab2:
             use_container_width=True
         )
 
-# =============================================================
-# TAB 3: Conversational GenAI Copilot
-# =============================================================
-with tab3:
+
+def render_overview_subtab_c(customer, forecast, eligible_programs, copilot_backend, api_key_input):
+    """Sub-tab c: Conversational Bill Copilot (GenAI Q&A with Quick Chips)"""
     st.markdown("### 💬 Conversational GenAI Bill Explainer & Copilot")
     st.write("Ask natural questions about your billing forecast, meter integrity, or energy conservation.")
     
@@ -1629,10 +1662,9 @@ with tab3:
         st.session_state.chat_history.append({"role": "assistant", "content": reply})
         st.rerun()
 
-# =============================================================
-# TAB 4: Assistance & Budget Enrollment
-# =============================================================
-with tab4:
+
+def render_overview_subtab_d(customer, forecast, eligible_programs):
+    """Sub-tab d: Assistance and Budget Enrollment (Statutory Programs & Levelized Budgeting)"""
     st.markdown("### 🤝 1-Click Official Energy Assistance & Budgeting")
     st.write("Official statutory programs for NIPSCO (Indiana) and Columbia Gas (Ohio) evaluated in real-time.")
     
@@ -1682,10 +1714,9 @@ with tab4:
     fig_annual = create_annual_budget_comparison_chart(forecast)
     st.plotly_chart(fig_annual, use_container_width=True)
 
-# =============================================================
-# TAB 5: Executive Operations Hub
-# =============================================================
-with tab5:
+
+def render_executive_operations_section(customer, forecast):
+    """Executive Operations Hub (Preserved in codebase, hidden from navigation per requirement)"""
     st.markdown("### 🏢 NiSource Executive Operations & CSR Dispatch Hub")
     st.caption("Territory-wide macro analytics demonstrating call center deflection, proactive intervention reach, and ROI.")
     
@@ -1736,6 +1767,162 @@ with tab5:
         - **Operating Efficiency:** Deflects 25–35% of peak-season customer service inquiries via proactive multichannel outreach.
         - **Arrearage Mitigation:** Pre-screens and connects vulnerable customers to LIHEAP/PIPP Plus before disconnect work orders are generated.
         """)
+
+
+# =============================================================
+# IN-PAGE TWO-COLUMN DASHBOARD LAYOUT (Untitled UI Sidebar + Content)
+# =============================================================
+
+# Compute customer initials for avatar badge
+name_parts = customer["name"].split()
+initials = "".join([p[0] for p in name_parts[:2]]).upper() if name_parts else "CU"
+
+layout_nav_col, layout_content_col = st.columns([1.28, 3.72], gap="large")
+
+with layout_nav_col:
+    with st.container(key="nav_sidebar_container", border=True):
+        st.markdown(f"""
+        <div style="display:flex; align-items:center; gap:12px; padding-bottom:12px; border-bottom:1px solid #E2E8F0; margin-bottom:12px;">
+            <div style="width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg, #004B87 0%, #0072CE 100%); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; letter-spacing:0.5px; flex-shrink:0;">
+                {initials}
+            </div>
+            <div style="overflow:hidden; line-height:1.25;">
+                <div style="font-weight:700; font-size:13.5px; color:#0F172A; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">{customer['name']}</div>
+                <div style="font-size:11.5px; color:#64748B;">Acc #{customer['id']} &bull; <span style="color:#16A34A; font-weight:600;">● Active</span></div>
+            </div>
+        </div>
+        <div style="font-size:11px; font-weight:700; color:#64748B; letter-spacing:0.8px; margin:2px 0 8px 4px; text-transform:uppercase;">
+            PORTAL SERVICES
+        </div>
+        """, unsafe_allow_html=True)
+
+        nav_choice = st.radio(
+            "Navigation",
+            options=NAV_PAGES,
+            index=NAV_PAGES.index(st.session_state.inpage_nav_selection) if st.session_state.inpage_nav_selection in NAV_PAGES else 0,
+            key="inpage_nav_selection",
+            label_visibility="collapsed"
+        )
+        selected_nav = nav_choice
+
+        st.markdown('<div style="margin-top:12px; padding-top:10px; border-top:1px solid #E2E8F0;"></div>', unsafe_allow_html=True)
+
+        with st.expander("⚙️ Copilot AI Engine & Controls", expanded=False):
+            copilot_backend = st.selectbox(
+                "Reasoning Engine:",
+                [
+                    "Built-in Smart Copilot (0ms latency, 100% Reliable)",
+                    "Local Ollama (llama-3.2-3b on port 11434)",
+                    "OpenAI / Custom API Proxy"
+                ],
+                index=0,
+                key="sidebar_copilot_backend"
+            )
+            api_key_input = None
+            if "OpenAI" in copilot_backend:
+                api_key_input = st.text_input(
+                    "API Key:",
+                    value=default_key if default_key else "",
+                    type="password",
+                    key="sidebar_api_key_input"
+                )
+                custom_base_url = st.text_input("Custom Base URL:", value="", key="sidebar_base_url")
+
+        st.markdown(f"""
+        <div style="background-color:#FEF2F2; border:1px solid #FECACA; border-radius:8px; padding:12px 14px; margin-top:14px; margin-bottom:8px;">
+            <div style="font-size:11.5px; font-weight:700; color:#991B1B; display:flex; align-items:center; gap:6px;">
+                🚨 24/7 Gas Emergency
+            </div>
+            <div style="font-size:13.5px; font-weight:800; color:#B91C1C; margin:3px 0;">{gas_hotline}</div>
+            <div style="font-size:11px; color:#7F1D1D; line-height:1.4;">Call immediately for gas odors or line damage. Always call 811 before digging.</div>
+        </div>
+        <div style="height:14px;"></div>
+        """, unsafe_allow_html=True)
+
+with layout_content_col:
+    # Multi-Page Router (Segregated Suites 1-5)
+    if "Overview" in selected_nav:
+        # 4. Authenticated Customer Account Overview Banner & Temperature Card (Side-by-Side - Overview Specific)
+        ac_c1, ac_c2 = st.columns([2.65, 1.35], vertical_alignment="center")
+        with ac_c1:
+            st.markdown(f"""
+            <div class="nipsco-account-card" style="height:100%; margin-bottom:0;">
+                <div style="flex: 1;">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                        <span class="official-nipsco-badge">OFFICIAL {comp_short.upper()} PORTAL</span>
+                        <span class="nac-ami-status">● Smart Meter AMI Connected (Hourly Automated Telemetry)</span>
+                    </div>
+                    <h2 class="nac-title">{comp_short} BillSense™ Proactive Energy Copilot</h2>
+                    <div class="nac-sub">
+                        Account Holder: <strong>{customer['name']}</strong> &nbsp;|&nbsp;
+                        Service Address: <strong>{customer['city']} {customer['zip']}</strong> &nbsp;|&nbsp;
+                        Rate Schedule: <strong>{service_type_tag}</strong>
+                    </div>
+                    <div class="nac-meters-row">
+                        {meter_badges_html}
+                        <span class="nac-cycle-pill">📅 Cycle 12: Day {forecast['cycle_day_current']} of {forecast['cycle_total_days']} (Mid-Cycle Assessment Window)</span>
+                    </div>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+        with ac_c2:
+            st.markdown(f"""
+            <div class="nac-weather-card-container">
+                <div>
+                    <div class="nac-weather-label">{weather_metric_label}</div>
+                    <div class="nac-weather-temp">{weather_metric_value}</div>
+                    <div class="nac-weather-desc">{weather_metric_delta}</div>
+                </div>
+            """, unsafe_allow_html=True)
+            
+            # Weather Simulation Selector embedded directly into the temperature card (Clickable Popover Pill)
+            with st.popover(f"{scenario_badge_text} ▾", use_container_width=True):
+                st.markdown("##### 🌦️ Simulate Climate & Weather Scenario")
+                st.caption("Select a climate scenario to test AMI consumption surges and statutory relief:")
+                for sk in scenario_keys:
+                    sc = SCENARIOS[sk]
+                    is_active = (sk == scenario_id)
+                    active_tag = " ✓ (Active)" if is_active else ""
+                    if st.button(f"{format_weather_label(sk)}{active_tag}", key=f"weath_btn_{sk}", use_container_width=True, disabled=is_active):
+                        st.session_state.active_scenario_id = sk
+                        st.rerun()
+                        
+            st.markdown('</div>', unsafe_allow_html=True)
+
+        # Subtle separator between header banner and tab content
+        st.markdown('<div style="height:12px;"></div>', unsafe_allow_html=True)
+
+        ov_tab1, ov_tab2, ov_tab3, ov_tab4 = st.tabs([
+            "📊 Customer Overview & Shock Alert",
+            "📈 Visual Bill Decomposition",
+            "💬 Conversational Bill Copilot",
+            "🤝 Assistance & Budget Enrollment"
+        ])
+        
+        with ov_tab1:
+            render_overview_subtab_a(customer, forecast, root_cause_icon, root_cause_text)
+            
+        with ov_tab2:
+            render_overview_subtab_b(customer, forecast, telemetry)
+            
+        with ov_tab3:
+            render_overview_subtab_c(customer, forecast, eligible_programs, copilot_backend, api_key_input)
+            
+        with ov_tab4:
+            render_overview_subtab_d(customer, forecast, eligible_programs)
+
+    elif "Account Health" in selected_nav or "AccountHealth" in selected_nav:
+        render_account_health_tab(customer, is_nipsco)
+
+    elif "AccountShield" in selected_nav:
+        render_account_shield_tab(customer, is_nipsco)
+
+    elif "SmartConnect" in selected_nav:
+        render_moving_concierge_tab(customer, is_nipsco)
+
+    elif "HomePulse" in selected_nav:
+        render_home_pulse_tab(customer, is_nipsco)
 
 # -------------------------------------------------------------
 # NIPSCO Official Portal Footer
