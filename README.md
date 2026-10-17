@@ -10,6 +10,16 @@
 > **NiSource & TCS AI Ideathon Master Prototype**  
 > *"Transforming utility customer operations from reactive billing complaints and emergency calls into proactive, compassionate, and AI-guided energy intelligence."*
 
+> 📑 **Ideathon Presentation & Evaluation Documentation:**  
+> - 🏛️ **Judges' Executive Evaluation Dossiers (Tracked in `docs/` for Judges):**  
+>   - [`docs/BILLSENSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/BILLSENSE_JUDGES_DOSSIER.md) *(Concept 3: Proactive Energy & Assistance Copilot)*  
+>   - [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md) *(Concept 4: AccountHealth Guardian & True-Up Recalibration)*  
+>   - [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md) *(Concept 5: AccountShield & ScamBuster Imposter Defense)*  
+> - 🎙️ **Presenter Notes & Playbooks (Private in `presenter_notes/`):**  
+>   - [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md)  
+>   - [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md)  
+>   - [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md)  
+
 ---
 
 ## 📌 Executive Summary
@@ -19,7 +29,9 @@ Historically, utility customers interact with their provider only during frictio
 The **NiSource 360 Customer Intelligence & Safety Platform** unifies **Concepts 3, 4, 5, 6, and 7** from the NiSource AI Ideathon into a single, cohesive, production-grade utility portal. It leverages Smart Meter (AMI) hourly telemetry, thermal physics, live weather data, and proactive Generative AI to deliver continuous reassurance, safety, and financial control:
 
 1. **📊 Concept 3: BillSense™ Proactive Energy Copilot (Overview)**
-   - Mid-cycle (Day 16 of 30) bill shock forecasting before statements close.
+   - Dynamic multi-threshold monitoring (Early: >45%, Mid: >25%, Late: >15%) and real-time velocity crossing detection.
+   - Customer-configurable monthly spending caps with automated overage alerts.
+   - 30-day cumulative spend burn-rate trajectory Plotly chart with baseline and budget limit overlays.
    - Independent commodity decomposition for NIPSCO dual-fuel (Gas Therms vs. Electric kWh) and Columbia Gas single-meter (CCF).
    - Interactive Plotly visualizations (dual-axis telemetry, cost waterfall, neighborhood peer benchmarks).
    - Multichannel proactive notifications (SMS, Email, Mobile Push).
@@ -76,7 +88,9 @@ BillSense Copilot    Financial Guardian  & ScamBuster        Moving Concierge   
 ## ✨ Comprehensive Concept Capabilities
 
 ### 📊 Concept 3: BillSense™ Proactive Copilot (`src/forecaster.py`, `src/copilot.py`, `src/assistance_engine.py`)
-- **Mid-Cycle Bill Shock Forecaster:** Evaluates Day 16 of the 30-day billing cycle to project closing statements and isolate weather degree-day impacts.
+- **Dynamic Multi-Threshold & Velocity Crossing Engine:** Evaluates daily AMI burn rate with staged thresholds (Early Cycle Days 1–9: $>45\%$, Mid-Cycle Days 10–20: $>25\%$, Late-Cycle Days 21–28: $>15\%$) to trigger alerts the moment surges occur rather than waiting for Day 16.
+- **Personal Monthly Budget Cap Setting:** Allows customers/operators to configure a custom monthly spending limit (e.g. $\$220.00$) with real-time breach detection and proactive mitigation pathways.
+- **30-Day Cumulative Trajectory Burn-Rate Chart:** Interactive Plotly visualization showing actual spend to date, projected month-end bill, historical baseline pace, personal budget cap line, and breach day callouts.
 - **Dual-Commodity Disaggregation:** Demonstrates independent gas heating surges vs. electric baseload for NIPSCO, or gas distribution for Columbia Gas.
 - **Interactive Plotly Visualizations:**
   - Dual-axis consumption vs. ambient temperature with spline interpolation and danger bands ($<32^\circ\text{F}$ freeze, $>85^\circ\text{F}$ cooling).
@@ -216,6 +230,23 @@ BillSense/
 ├── INTEGRATION_ROADMAP.md             # Multi-concept architectural specification
 ├── NiSource_AI_Ideathon_proposals.md  # Original 7-concept ideathon proposal document
 ├── Keys.txt                           # Optional API key storage
+├── docs/                             # Judges' Executive Evaluation Dossiers (Public & Tracked in Git)
+│   ├── BILLSENSE_JUDGES_DOSSIER.md
+│   ├── ACCOUNTHEALTH_JUDGES_DOSSIER.md
+│   ├── ACCOUNTSHIELD_JUDGES_DOSSIER.md
+│   ├── SMARTCONNECT_JUDGES_DOSSIER.md
+│   └── HOMEPULSE_JUDGES_DOSSIER.md
+├── presenter_notes/                  # Presenter Notes & Deep Technical Guides (Private / Gitignored)
+│   ├── BILLSENSE_PRESENTER_CHEAT_SHEET.md
+│   ├── BILLSENSE_MODULE_GUIDE.md
+│   ├── ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md
+│   ├── ACCOUNTHEALTH_MODULE_GUIDE.md
+│   ├── ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md
+│   ├── ACCOUNTSHIELD_MODULE_GUIDE.md
+│   ├── SMARTCONNECT_PRESENTER_CHEAT_SHEET.md
+│   ├── SMARTCONNECT_MODULE_GUIDE.md
+│   ├── HOMEPULSE_PRESENTER_CHEAT_SHEET.md
+│   └── HOMEPULSE_MODULE_GUIDE.md
 ├── tests/
 │   └── test_all_concepts.py           # Automated test harness for Concepts 3, 4, 5, 6, and 7
 └── src/
@@ -233,6 +264,18 @@ BillSense/
     ├── moving_concierge.py            # Concept 6: SmartConnect Moving Concierge
     └── home_pulse.py                  # Concept 7: HomePulse Continuous Safety Hub
 ```
+
+---
+
+## 📑 Formal Evaluation Dossiers & Presenter Guides
+
+| Concept / Innovation | 🏛️ Judges' Executive Evaluation Dossier (Tracked in `docs/`) | 🎙️ Presenter Notes & Cue Cards (`presenter_notes/` - Gitignored) | 📘 Master Architecture & Module Guide (`presenter_notes/` - Gitignored) |
+| :--- | :--- | :--- | :--- |
+| **Concept 3: BillSense™ Copilot** | [`docs/BILLSENSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/BILLSENSE_JUDGES_DOSSIER.md) | [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/BILLSENSE_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_MODULE_GUIDE.md) |
+| **Concept 4: AccountHealth Guardian** | [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md) | [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md) |
+| **Concept 5: AccountShield & ScamBuster** | [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md) | [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md) |
+| **Concept 6: SmartConnect Moving Concierge** | [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/SMARTCONNECT_JUDGES_DOSSIER.md) | [`presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/SMARTCONNECT_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/SMARTCONNECT_MODULE_GUIDE.md) |
+| **Concept 7: HomePulse Continuous Safety** | [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/HOMEPULSE_JUDGES_DOSSIER.md) | [`presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/HOMEPULSE_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/HOMEPULSE_MODULE_GUIDE.md) |
 
 ---
 

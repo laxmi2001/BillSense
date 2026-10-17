@@ -242,7 +242,7 @@ def create_budget_drift_chart(
         hovertemplate="Recalibrated Budget: <b>$%{y:.2f}/mo</b><extra></extra>"
     ))
     
-    # 4. Cumulative Drift Curve (Secondary Axis)
+    # 4. Baseline Cumulative Drift Curve (Secondary Axis)
     current_deficit = drift_df["Cumulative_Settlement_Drift"].iloc[-1]
     recalib_deficit = recalib_drift[-1]
     
@@ -250,29 +250,63 @@ def create_budget_drift_chart(
         x=months,
         y=drift_df["Cumulative_Settlement_Drift"],
         mode="lines+markers",
-        name="Cumulative True-Up Drift",
-        line=dict(color="#D97706", width=2),
-        marker=dict(size=6),
+        name=f"Current Drift (${baseline_budget:.0f}/mo)",
+        line=dict(color="#D97706", width=2, dash="dot"),
+        marker=dict(size=5),
         yaxis="y2",
-        hovertemplate="Cumulative Drift: <b>$%{y:+.2f}</b><extra></extra>"
+        hovertemplate="Current Drift (Unadjusted): <b>$%{y:+.2f}</b><extra></extra>"
     ))
     
-    # Annotate settlement month
+    # 5. Recalibrated Cumulative Drift Curve (Secondary Axis)
+    if abs(recalib_deficit) < 15:
+        recalib_color = "#059669"
+        annot_text = f"<b>✓ True-Up: $0.00 Balanced</b><br>(At ${recalibrated_installment:.0f}/mo)"
+        annot_bg = "#DCFCE7"
+        annot_border = "#16A34A"
+        annot_font = "#15803D"
+        arrow_color = "#16A34A"
+    elif recalib_deficit > 0:
+        recalib_color = "#DC2626"
+        annot_text = f"<b>True-Up: +${recalib_deficit:.2f} Deficit</b><br>(At ${recalibrated_installment:.0f}/mo)"
+        annot_bg = "#FEE2E2"
+        annot_border = "#DC2626"
+        annot_font = "#991B1B"
+        arrow_color = "#DC2626"
+    else:
+        recalib_color = "#0284C7"
+        annot_text = f"<b>True-Up: -${abs(recalib_deficit):.2f} Credit</b><br>(At ${recalibrated_installment:.0f}/mo)"
+        annot_bg = "#E0F2FE"
+        annot_border = "#0284C7"
+        annot_font = "#0369A1"
+        arrow_color = "#0284C7"
+
+    fig.add_trace(go.Scatter(
+        x=months,
+        y=recalib_drift,
+        mode="lines+markers",
+        name=f"Recalibrated Drift (${recalibrated_installment:.0f}/mo)",
+        line=dict(color=recalib_color, width=2.5),
+        marker=dict(size=7),
+        yaxis="y2",
+        hovertemplate="Recalibrated Drift: <b>$%{y:+.2f}</b><extra></extra>"
+    ))
+    
+    # Annotate settlement month for the recalibrated installment
     fig.add_annotation(
         x=months.iloc[-1],
-        y=current_deficit,
+        y=recalib_deficit,
         yref="y2",
-        text=f"<b>True-Up: +${current_deficit:.2f} Deficit</b><br>(At ${baseline_budget:.0f}/mo)",
+        text=annot_text,
         showarrow=True,
         arrowhead=2,
-        arrowcolor="#DC2626",
+        arrowcolor=arrow_color,
         arrowsize=1,
         arrowwidth=1.5,
         ax=-55,
-        ay=-35,
-        bgcolor="#FEE2E2",
-        bordercolor="#DC2626",
-        font=dict(size=11, color="#991B1B")
+        ay=-35 if recalib_deficit <= 0 else -40,
+        bgcolor=annot_bg,
+        bordercolor=annot_border,
+        font=dict(size=11, color=annot_font)
     )
     
     fig.update_layout(
@@ -431,7 +465,7 @@ def render_account_health_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
                 st.rerun()
 
     with col_cure:
-        st.markdown("#### ⚡ **Autonomous 'No-Shame' Payment Recovery Portal**")
+        st.markdown("#### ⚡ **Autonomous Payment Recovery Portal**")
         st.caption("Self-service utility payment solutions approved by NiSource credit policy. No call center agent required.")
         
         for plan in health["cure_plans"]:
@@ -482,7 +516,7 @@ def render_account_health_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
         st.markdown(f"""
         <div style="background:#FFFBEB; border:1px solid #F59E0B; border-radius:8px; padding:12px; font-size:13px; color:#92400E; margin-bottom:12px;">
             ⚠️ <b>Projected True-Up Deficit: +${current_deficit:.2f}</b><br>
-            Your current installment of <b>$135.00/mo</b> is tracking <b>$8.00/mo lower</b> than actual winter usage. Adjusting now eliminates a sudden surprise in May.
+            Your current installment of <b>$135.00/mo</b> is tracking <b>$8.00/mo lower</b> than actual winter usage. Adjusting now eliminates a sudden surprise at annual settlement.
         </div>
         """, unsafe_allow_html=True)
         
@@ -502,21 +536,39 @@ def render_account_health_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
         actual_annual_total = drift_df["Actual_Consumption_Cost"].sum()
         new_deficit = actual_annual_total - new_annual_total
         
-        deficit_color = "#059669" if abs(new_deficit) < 15 else "#DC2626"
+        if abs(new_deficit) < 15:
+            deficit_color = "#059669"
+            deficit_str = "$0.00 (Balanced)"
+            deficit_sub = "✓ Fully Balanced True-Up ($0.00 surprise)"
+        elif new_deficit > 0:
+            deficit_color = "#DC2626"
+            deficit_str = f"+${new_deficit:.2f} Deficit"
+            deficit_sub = "Adjustment needed to balance"
+        else:
+            deficit_color = "#0284C7"
+            deficit_str = f"-${abs(new_deficit):.2f} Surplus Credit"
+            deficit_sub = "Overpaying into account credit"
+            
         st.markdown(f"""
         <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:12px;">
-            <div style="font-size:12px; color:#64748B;">Recalibrated Settlement Deficit:</div>
+            <div style="font-size:12px; color:#64748B;">Recalibrated Settlement Balance:</div>
             <div style="font-size:20px; font-weight:800; color:{deficit_color};">
-                ${new_deficit:+.2f}
+                {deficit_str}
             </div>
             <div style="font-size:11px; color:#64748B;">
-                {'✓ Fully Balanced True-Up ($0.00 surprise)' if abs(new_deficit) < 15 else 'Adjustment needed to balance'}
+                {deficit_sub}
             </div>
         </div>
         """, unsafe_allow_html=True)
         
-        if st.button("Apply New Budget Installment ($143/mo)", key="btn_apply_recalib", use_container_width=True):
-            st.toast("Monthly Budget Installment updated to $143.00! Settlement drift resolved.", icon="✅")
+        btn_label = f"Apply New Budget Installment (${slider_val:.0f}/mo)"
+        if st.button(btn_label, key="btn_apply_recalib", use_container_width=True):
+            st.session_state["c4_budget_applied_val"] = slider_val
+            st.toast(f"Monthly Budget Installment updated to ${slider_val:.2f}! Settlement drift resolved.", icon="✅")
+            
+        if "c4_budget_applied_val" in st.session_state:
+            applied = st.session_state["c4_budget_applied_val"]
+            st.success(f"✓ Active Plan: Locked at ${applied:.2f}/mo (No settlement shock)")
             
     with drift_col1:
         fig_drift = create_budget_drift_chart(drift_df, recalibrated_installment=slider_val)

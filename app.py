@@ -29,7 +29,8 @@ from src.ui_components import (
     create_consumption_temperature_chart,
     create_bill_decomposition_waterfall,
     create_peer_comparison_chart,
-    create_annual_budget_comparison_chart
+    create_annual_budget_comparison_chart,
+    create_dynamic_burn_rate_chart
 )
 from src.suite_shared import init_suite_session_state
 from src.account_health import render_account_health_tab
@@ -1208,23 +1209,46 @@ selected_nav = st.session_state.inpage_nav_selection
 copilot_backend = "Built-in Smart Copilot (0ms latency, 100% Reliable)"
 api_key_input = default_key if default_key else None
 
+# Multi-Threshold & Budget Monitoring Session State
+if "alert_mode" not in st.session_state:
+    st.session_state.alert_mode = "hybrid"
+if "shock_threshold_pct" not in st.session_state:
+    st.session_state.shock_threshold_pct = 25.0
+if "eval_cycle_day" not in st.session_state:
+    st.session_state.eval_cycle_day = 16
+if "custom_budget_cap" not in st.session_state:
+    st.session_state.custom_budget_cap = 0.0
+
 # -------------------------------------------------------------
 # Data Ingestion & Forecasting Pipeline
 # -------------------------------------------------------------
 with st.spinner("Processing 3-month smart meter (AMI) telemetry & weather correlation..."):
     telemetry = generate_customer_ami_telemetry(customer, scenario_id=scenario_id)
-    forecast = calculate_mid_cycle_forecast(telemetry)
+    active_eval_day = int(st.session_state.get("ctrl_eval_day", st.session_state.get("eval_cycle_day", 16)))
+    active_shock_thresh = float(st.session_state.get("ctrl_shock_thresh", st.session_state.get("shock_threshold_pct", 25.0)))
+    active_budget_cap_raw = float(st.session_state.get("ctrl_budget_cap", st.session_state.get("custom_budget_cap", 0.0)))
+    active_budget_cap = active_budget_cap_raw if active_budget_cap_raw > 0 else None
+    active_alert_mode = str(st.session_state.get("ctrl_alert_mode", st.session_state.get("alert_mode", "hybrid")))
+    
+    forecast = calculate_mid_cycle_forecast(
+        telemetry,
+        eval_day=active_eval_day,
+        shock_threshold_pct=active_shock_thresh,
+        custom_budget_cap=active_budget_cap,
+        alert_mode=active_alert_mode
+    )
     eligible_programs = evaluate_assistance_eligibility(customer, forecast)
 
 # Weather Status: Align with active simulation scenario or live feed
 comp_meta = OPERATING_TERRITORIES[customer["company"]]
 live_w = fetch_live_weather(comp_meta["lat"], comp_meta["lon"])
 
-# Extract Day 16 (mid-cycle day) temperature from the active telemetry series
-day16_record = telemetry["daily_df"].iloc[75]
-sim_avg_temp = day16_record["avg_temp"]
-sim_high_temp = day16_record.get("high_temp", round(sim_avg_temp + 6.0, 1))
-sim_low_temp = day16_record.get("low_temp", round(sim_avg_temp - 6.0, 1))
+# Extract evaluation cycle day temperature from active telemetry series (Row 60 = Day 1)
+active_eval_idx = min(len(telemetry["daily_df"]) - 1, 60 + active_eval_day - 1)
+eval_day_record = telemetry["daily_df"].iloc[active_eval_idx]
+sim_avg_temp = eval_day_record["avg_temp"]
+sim_high_temp = eval_day_record.get("high_temp", round(sim_avg_temp + 6.0, 1))
+sim_low_temp = eval_day_record.get("low_temp", round(sim_avg_temp - 6.0, 1))
 
 if scenario_id == "live_realtime":
     weather_metric_label = f"Live Weather ({customer['city'].split(',')[0]})"
@@ -1408,10 +1432,92 @@ def format_weather_label(scen_key):
 
 def render_overview_subtab_a(customer, forecast, root_cause_icon, root_cause_text):
     """Sub-tab a: Customer Overview and Shock Alert (Concept 3 Mid-Cycle Shock Detection)"""
-    st.markdown("### 🔔 Mid-Cycle Proactive Bill Shock Monitoring")
-    st.caption("AMI smart meters analyze telemetry halfway through the billing cycle (Day 16 of 30) before statement closes.")
-    
-    # Prominent Shock Alert Banner
+    st.markdown("### ⚡ Dynamic Multi-Threshold Monitoring & Proactive Bill Shock Detection")
+    st.caption("AMI smart meters analyze telemetry continuously throughout the billing cycle to detect surge velocity and personal budget breaches.")
+
+    # 1. Interactive Control Panel for Live Parameter Tuning
+    with st.container(border=True):
+        st.markdown(
+            '<div style="font-size:13.5px; font-weight:700; color:#004B87; display:flex; align-items:center; gap:8px; margin-bottom:8px;">'
+            '<span>⚙️ <b>Live Monitoring Architecture & Personal Budget Simulation Controls</b></span>'
+            '</div>',
+            unsafe_allow_html=True
+        )
+        c_mode, c_thresh, c_budget, c_day = st.columns([1.3, 1.0, 1.0, 1.1])
+        
+        mode_options = {
+            "hybrid": "Hybrid Staged (Recommended)",
+            "dynamic_threshold": "Dynamic Velocity Trigger",
+            "mid_cycle": "Statutory Mid-Cycle (Day 16)",
+            "custom_budget": "Personal Budget Cap Only"
+        }
+        
+        with c_mode:
+            current_mode = st.session_state.get("ctrl_alert_mode", st.session_state.get("alert_mode", "hybrid"))
+            mode_keys = list(mode_options.keys())
+            mode_idx = mode_keys.index(current_mode) if current_mode in mode_keys else 0
+            st.selectbox(
+                "Detection Architecture:",
+                options=mode_keys,
+                format_func=lambda k: mode_options[k],
+                index=mode_idx,
+                key="ctrl_alert_mode",
+                help="Choose between staged dynamic thresholds, velocity crossing, static mid-cycle, or personal budget cap."
+            )
+            
+        with c_thresh:
+            current_thresh = float(st.session_state.get("ctrl_shock_thresh", st.session_state.get("shock_threshold_pct", 25.0)))
+            st.slider(
+                "Shock Threshold (%):",
+                min_value=10.0,
+                max_value=50.0,
+                value=current_thresh,
+                step=5.0,
+                key="ctrl_shock_thresh",
+                help="Percentage surge above baseline required to trigger an automated warning."
+            )
+            
+        with c_budget:
+            current_bcap = float(st.session_state.get("ctrl_budget_cap", st.session_state.get("custom_budget_cap", 0.0)))
+            st.number_input(
+                "Monthly Budget Cap ($):",
+                min_value=0.0,
+                max_value=800.0,
+                value=current_bcap,
+                step=10.0,
+                key="ctrl_budget_cap",
+                help="Set a custom monthly spending cap (e.g., $220.00). Set to 0 to disable."
+            )
+            
+        with c_day:
+            current_eday = int(st.session_state.get("ctrl_eval_day", st.session_state.get("eval_cycle_day", 16)))
+            st.slider(
+                "Simulate Cycle Day:",
+                min_value=5,
+                max_value=28,
+                value=current_eday,
+                step=1,
+                key="ctrl_eval_day",
+                help="Evaluate AMI telemetry at different points in the 30-day billing cycle."
+            )
+
+    # 2. Prominent Shock Alert Banner
+    headline_text = forecast.get("alert_headline", f"⚠️ {forecast['severity'].upper()}: High Bill Warning Detected")
+    trigger_text = forecast.get("alert_trigger_reason", "")
+    budget_pill = ""
+    if forecast.get("budget_is_alert"):
+        budget_pill = (
+            f'<span style="background-color:#FEE2E2; color:#B91C1C; padding:3px 8px; border-radius:4px; '
+            f'font-size:12px; font-weight:700; border:1px solid #FECACA; margin-left:8px;">'
+            f'🎯 Budget Cap Exceeded (+${forecast["budget_breach_amount"]:.2f})</span>'
+        )
+    elif forecast.get("custom_budget_cap") and forecast.get("custom_budget_cap") > 0:
+        budget_pill = (
+            f'<span style="background-color:#DCFCE7; color:#15803D; padding:3px 8px; border-radius:4px; '
+            f'font-size:12px; font-weight:700; border:1px solid #BBF7D0; margin-left:8px;">'
+            f'🎯 Tracking Within ${forecast["custom_budget_cap"]:.2f} Budget Cap</span>'
+        )
+
     if forecast["is_alert"]:
         banner_class = "alert-banner-severe" if forecast["severity"] == "Severe Shock" else "alert-banner-moderate"
         
@@ -1420,44 +1526,31 @@ def render_overview_subtab_a(customer, forecast, root_cause_icon, root_cause_tex
             if forecast["primary_shock_meter"] == "gas":
                 dual_meter_note = (
                     f"Notice: <b>{forecast['gas_shock_pct']}% of variance is concentrated on your Natural Gas Heating Meter "
-                    f"(`{customer.get('gas_meter_id')}`)</b>, while your Electric Smart Meter (`{customer.get('elec_meter_id')}`) "
+                    f"(<code>{customer.get('gas_meter_id')}</code>)</b>, while your Electric Smart Meter (<code>{customer.get('elec_meter_id')}</code>) "
                     f"remained stable (+{forecast['elec_shock_pct']}%)."
                 )
             else:
                 dual_meter_note = (
                     f"Notice: <b>{forecast['elec_shock_pct']}% of variance is concentrated on your Electric Meter "
-                    f"(`{customer.get('elec_meter_id')}`)</b> due to cooling load, while your Gas Meter remained stable."
+                    f"(<code>{customer.get('elec_meter_id')}</code>)</b> due to cooling load, while your Gas Meter remained stable."
                 )
         else:
-            dual_meter_note = f"Single Meter Account: Natural Gas Smart Meter (`{customer.get('gas_meter_id')}`)."
+            dual_meter_note = f"Single Meter Account: Natural Gas Smart Meter (<code>{customer.get('gas_meter_id')}</code>)."
             
-        st.markdown(f"""
-        <div class="{banner_class}">
-            <h3 style="margin-top:0; color:#991B1B !important;">⚠️ {forecast['severity'].upper()}: High Bill Warning Detected Mid-Cycle</h3>
-            <p style="font-size:16px; margin-bottom:8px; color:#1F2937 !important;">
-                Customer <b style="color:#0F172A !important;">{customer['name']}</b> is projected to receive a bill of <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b> 
-                (Normal: <b style="color:#0F172A !important;">${forecast['baseline_bill']:.2f}</b>) — an unexpected increase of 
-                <b style="color:#DC2626 !important;">+${forecast['shock_dollars']:.2f} (+{forecast['shock_pct']}%)</b>.
-            </p>
-            <p style="margin-bottom:6px; font-size:14px; color:#374151 !important;">
-                {root_cause_icon} <b style="color:#0F172A !important;">Primary Root Cause:</b> {root_cause_text} 
-                accounts for <b style="color:#0F172A !important;">{forecast['weather_attribution_pct']}%</b> (${forecast['weather_dollar_share']:.2f}) of this surge.
-            </p>
-            <p style="margin-bottom:0; font-size:13px; color:#4B5563 !important;">
-                ℹ️ {dual_meter_note}
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        alert_html = f"""<div class="{banner_class}">
+<h3 style="margin-top:0; color:#991B1B !important; display:flex; align-items:center; flex-wrap:wrap; gap:6px;"><span>{headline_text}</span>{budget_pill}</h3>
+<p style="font-size:15px; margin-bottom:8px; color:#1F2937 !important;">Customer <b style="color:#0F172A !important;">{customer['name']}</b> is projected to receive a bill of <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b> (Normal: <b style="color:#0F172A !important;">${forecast['baseline_bill']:.2f}</b>) — an unexpected increase of <b style="color:#DC2626 !important;">+${forecast['shock_dollars']:.2f} (+{forecast['shock_pct']}%)</b>.</p>
+<p style="margin-bottom:6px; font-size:13.5px; color:#374151 !important;">{root_cause_icon} <b style="color:#0F172A !important;">Trigger Detail:</b> {trigger_text} Weather attribution accounts for <b style="color:#0F172A !important;">{forecast['weather_attribution_pct']}%</b> (${forecast['weather_dollar_share']:.2f}) of this surge.</p>
+<p style="margin-bottom:0; font-size:13px; color:#4B5563 !important;">ℹ️ {dual_meter_note}</p>
+</div>"""
+        st.markdown(alert_html, unsafe_allow_html=True)
     else:
-        st.markdown(f"""
-        <div class="alert-banner-normal">
-            <h3 style="margin-top:0; color:#065F46 !important;">✅ Stable Energy Consumption</h3>
-            <p style="margin-bottom:0; color:#1F2937 !important;">
-                Customer <b style="color:#0F172A !important;">{customer['name']}</b> is tracking within normal seasonal variation. 
-                Projected bill is <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b> (Baseline: ${forecast['baseline_bill']:.2f}, {forecast['shock_pct']:+0.1f}%).
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        normal_html = f"""<div class="alert-banner-normal">
+<h3 style="margin-top:0; color:#065F46 !important; display:flex; align-items:center; flex-wrap:wrap; gap:6px;"><span>{headline_text}</span>{budget_pill}</h3>
+<p style="margin-bottom:4px; color:#1F2937 !important;">Customer <b style="color:#0F172A !important;">{customer['name']}</b> is tracking within normal seasonal variation. Projected bill is <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b> (Baseline: ${forecast['baseline_bill']:.2f}, {forecast['shock_pct']:+0.1f}%).</p>
+<p style="margin-bottom:0; font-size:13px; color:#047857 !important;">ℹ️ {trigger_text}</p>
+</div>"""
+        st.markdown(normal_html, unsafe_allow_html=True)
         
     # KPI Metric Cards (Independent Meter Cards for Dual-Fuel NIPSCO)
     if customer.get("has_dual_meters"):
@@ -1523,11 +1616,18 @@ def render_overview_subtab_a(customer, forecast, root_cause_icon, root_cause_tex
                 delta_color="off"
             )
 
+    # 3. Dynamic 30-Day Cumulative Trajectory Burn Rate Chart
+    st.markdown('<div style="height:12px;"></div>', unsafe_allow_html=True)
+    st.plotly_chart(
+        create_dynamic_burn_rate_chart(forecast, custom_budget_cap=forecast.get("custom_budget_cap")),
+        use_container_width=True
+    )
+
     st.markdown("---")
     
     # Multichannel Proactive Alert Simulator
     st.markdown("#### 📲 **Simulated Multichannel Customer Communications**")
-    st.write("NiSource BillSense triggers compassionate, plain-English notifications 14 days before statement issuance:")
+    st.write(f"NiSource BillSense triggers compassionate, plain-English notifications ({forecast['days_remaining']} days before statement issuance):")
     
     msg_tab1, msg_tab2, msg_tab3 = st.tabs(["💬 SMS Text Message", "✉️ Proactive Email Alert", "📱 Mobile Push Notification"])
     

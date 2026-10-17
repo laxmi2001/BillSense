@@ -163,7 +163,8 @@ def get_budget_drift_series(customer: Dict[str, Any]) -> pd.DataFrame:
     budget_installment = 135.0
     
     # Typical actual heating season bell curve (winter peak vs summer valley)
-    actual_costs = [120.0, 185.0, 240.0, 210.0, 155.0, 95.0, 70.0, 65.0, 75.0, 90.0, 115.0, 148.0]
+    # Total sums to 1,716.0 ($143.00/mo average), creating an actual $8.00/mo drift against $135.00/mo
+    actual_costs = [125.0, 195.0, 265.0, 240.0, 185.0, 115.0, 80.0, 70.0, 75.0, 95.0, 115.0, 156.0]
     
     # Calculate cumulative drift
     cumulative_drift = []

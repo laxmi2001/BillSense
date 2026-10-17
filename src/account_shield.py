@@ -26,13 +26,28 @@ from src.suite_shared import (
 
 FORBIDDEN_PAYMENT_KEYWORDS = [
     "zelle", "venmo", "cashapp", "cash app", "green dot", "greendot",
-    "vanilla visa", "prepaid", "gift card", "bitcoin", "crypto", "western union"
+    "vanilla visa", "prepaid", "gift card", "gift cards", "bitcoin", "crypto",
+    "cryptocurrency", "western union", "moneygram", "wire money", "wire transfer",
+    "send money", "send cash", "send funds", "transfer money", "transfer funds",
+    "deposit money", "deposit cash", "pay with gift", "apple pay", "google pay",
+    "chime", "paypal", "revolut"
 ]
 
 SUSPICIOUS_URGENCY_KEYWORDS = [
-    "45 min", "45 minutes", "immediate disconnect", "crew dispatched",
-    "shut off today", "shutoff today", "power cut", "gas disconnect today",
-    "expires in 24 hours", "urgent action required"
+    "asap", "immediately", "urgent", "urgently", "45 min", "45 minutes",
+    "30 min", "30 minutes", "1 hour", "2 hours", "today", "tonight",
+    "crew dispatched", "technician dispatched", "in your area", "act now",
+    "final notice", "final warning", "last warning", "last chance",
+    "expires in 24 hours", "urgent action required", "within 24 hours"
+]
+
+DISCONNECTION_THREAT_KEYWORDS = [
+    "terminated", "termination", "connection will be terminated",
+    "service will be terminated", "power will be cut", "gas will be shut",
+    "shut off", "shutoff", "shut-off", "disconnect", "disconnected",
+    "disconnection", "cut off", "cutoff", "service interruption",
+    "meter removal", "meter will be removed", "interruption of service",
+    "service suspended", "cancel connection", "account terminated"
 ]
 
 PHISHING_URL_PATTERNS = [
@@ -46,6 +61,18 @@ def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
     Evaluates suspicious message text against NiSource security policies,
     statutory disconnection guidelines, and customer ledger records.
     """
+    if not text or not text.strip():
+        return {
+            "is_scam": False,
+            "is_empty": True,
+            "verdict_title": "AWAITING MESSAGE INPUT",
+            "verdict_icon": "ℹ️",
+            "shield_color": "#64748B",
+            "red_flags": [],
+            "real_status_summary": "Paste or type a suspicious message above, or select a pre-seeded scenario, then click 'Verify Message with ScamBuster AI'.",
+            "input_text": ""
+        }
+        
     text_lower = text.lower()
     red_flags = []
     
@@ -55,7 +82,7 @@ def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
         red_flags.append({
             "category": "Illegal Payment Channel Demand",
             "severity": "CRITICAL",
-            "detail": f"Message demands payment via {', '.join([k.title() for k in found_forbidden])}. Official NiSource policy: NIPSCO and Columbia Gas NEVER accept peer-to-peer apps, gift cards, or crypto."
+            "detail": f"Message demands payment via unapproved channel ({', '.join([k.title() for k in found_forbidden])}). Official NiSource policy: NIPSCO and Columbia Gas NEVER accept peer-to-peer apps, gift cards, or crypto."
         })
         
     # 2. Check for coercive, non-statutory urgency
@@ -64,10 +91,29 @@ def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
         red_flags.append({
             "category": "High-Pressure Coercion / False Urgency",
             "severity": "HIGH",
-            "detail": "Threatens immediate shutoff within minutes/hours. State utility regulations (IURC / PUCO) legally require minimum 14-day written notices prior to disconnection."
+            "detail": f"Uses coercive urgency language ({', '.join([k.title() for k in found_urgency])}). State regulations (IURC / PUCO) legally require minimum 14-day written notices prior to disconnection."
+        })
+
+    # 3. Check for disconnection / termination threats
+    found_threats = [kw for kw in DISCONNECTION_THREAT_KEYWORDS if kw in text_lower]
+    if found_threats:
+        red_flags.append({
+            "category": "Unlawful Service Termination Threat",
+            "severity": "CRITICAL",
+            "detail": f"Threatens immediate service termination ({', '.join([k.title() for k in found_threats])}). Regulated utilities are legally prohibited from threatening shutoff via informal messaging."
+        })
+
+    # 4. Check for coercive money demand + disconnection extortion pattern
+    has_money_demand = any(w in text_lower for w in ["money", "cash", "payment", "pay", "funds", "dollar", "$", "transfer", "send"])
+    has_threat = bool(found_threats) or any(w in text_lower for w in ["cut", "shut", "kill", "terminate", "stop", "end"])
+    if has_money_demand and has_threat and not found_threats:
+        red_flags.append({
+            "category": "Coercive Disconnection Extortion Pattern",
+            "severity": "CRITICAL",
+            "detail": "Couples immediate payment demand with threat of utility disconnection. This is the hallmark signature of utility imposter fraud."
         })
         
-    # 3. Check for external/phishing links
+    # 5. Check for external/phishing links
     has_phishing_link = False
     for pat in PHISHING_URL_PATTERNS:
         matches = re.findall(pat, text, re.IGNORECASE)
@@ -82,7 +128,7 @@ def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
             "detail": "Contains suspicious non-utility URL link. Official utility notices only link to 'nipsco.com' or 'columbiagasohio.com'."
         })
         
-    # 4. Cross-reference real customer records
+    # 6. Cross-reference real customer records
     past_due = float(customer.get("past_due", 0.0))
     customer_notes = customer.get("notes", "")
     
@@ -252,6 +298,29 @@ def render_account_shield_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
         st.markdown("#### 🔍 **GenAI ScamBuster™ Verification Copilot**")
         st.caption("Paste a suspicious SMS, email, or describe a phone call. ScamBuster cross-references utility databases to deliver an instant verdict.")
         
+        # Initialize session state for text area and active scenario chip
+        if "c5_text_area" not in st.session_state:
+            st.session_state["c5_text_area"] = PRESET_SCAM_TEST_CHIPS[0]["text"]
+            st.session_state["c5_selected_scam_chip"] = PRESET_SCAM_TEST_CHIPS[0]["id"]
+            st.session_state["c5_analyzed_text"] = PRESET_SCAM_TEST_CHIPS[0]["text"]
+            
+        # Define on_click callbacks to safely mutate session state before widget instantiation
+        def _cb_select_chip(chip_id: str, chip_text: str):
+            st.session_state["c5_selected_scam_chip"] = chip_id
+            st.session_state["c5_text_area"] = chip_text
+            st.session_state["c5_analyzed_text"] = chip_text
+
+        def _cb_clear_scam():
+            st.session_state["c5_text_area"] = ""
+            st.session_state["c5_analyzed_text"] = ""
+            st.session_state["c5_selected_scam_chip"] = None
+
+        def _cb_verify_scam():
+            text = st.session_state.get("c5_text_area", "")
+            st.session_state["c5_analyzed_text"] = text
+            matching_chip = next((c["id"] for c in PRESET_SCAM_TEST_CHIPS if c["text"].strip() == text.strip()), None)
+            st.session_state["c5_selected_scam_chip"] = matching_chip
+
         # Pre-seeded test prompt chips
         st.markdown("<div style='font-size:12px; font-weight:600; color:#475569; margin-bottom:6px;'>TEST PRE-SEEDED UTILITY SCENARIOS:</div>", unsafe_allow_html=True)
         
@@ -260,27 +329,59 @@ def render_account_shield_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
             with chip_cols[i]:
                 is_selected = st.session_state.get("c5_selected_scam_chip") == chip["id"]
                 btn_type = "primary" if is_selected else "secondary"
-                if st.button(chip["title"], key=f"chip_btn_{chip['id']}", use_container_width=True, type=btn_type):
-                    st.session_state["c5_selected_scam_chip"] = chip["id"]
-                    st.session_state["c5_custom_scam_input"] = chip["text"]
-                    st.rerun()
+                st.button(
+                    chip["title"],
+                    key=f"chip_btn_{chip['id']}",
+                    use_container_width=True,
+                    type=btn_type,
+                    on_click=_cb_select_chip,
+                    args=(chip["id"], chip["text"])
+                )
                     
         # Text input area for custom verification
         user_scam_text = st.text_area(
             "Message Content to Verify:",
-            value=st.session_state.get("c5_custom_scam_input", PRESET_SCAM_TEST_CHIPS[0]["text"]),
             height=130,
             key="c5_text_area",
             help="You can edit or type any custom SMS or phone script to analyze."
         )
         
-        # Analyze payload
-        analysis = analyze_scam_payload(user_scam_text, customer)
+        # Action Buttons: Verify & Clear
+        col_act1, col_act2 = st.columns([3, 1])
+        with col_act1:
+            st.button(
+                "🔍 Verify Message with ScamBuster AI",
+                key="btn_verify_scam",
+                type="primary",
+                use_container_width=True,
+                on_click=_cb_verify_scam
+            )
+        with col_act2:
+            st.button(
+                "🗑️ Clear",
+                key="btn_clear_scam",
+                use_container_width=True,
+                on_click=_cb_clear_scam
+            )
+
+        # Analyze payload based on analyzed_text (or fallback to user_scam_text)
+        target_text = st.session_state.get("c5_analyzed_text", user_scam_text)
+        analysis = analyze_scam_payload(target_text, customer)
+        is_empty = analysis.get("is_empty", False)
         
         # Render High-Contrast Verdict Banner
-        shield_bg = "#FEE2E2" if analysis["is_scam"] else "#DCFCE7"
-        shield_border = "#DC2626" if analysis["is_scam"] else "#16A34A"
-        shield_text_color = "#991B1B" if analysis["is_scam"] else "#14532D"
+        if is_empty:
+            shield_bg = "#F8FAFC"
+            shield_border = "#CBD5E1"
+            shield_text_color = "#475569"
+        elif analysis["is_scam"]:
+            shield_bg = "#FEE2E2"
+            shield_border = "#DC2626"
+            shield_text_color = "#991B1B"
+        else:
+            shield_bg = "#DCFCE7"
+            shield_border = "#16A34A"
+            shield_text_color = "#14532D"
         
         st.markdown(f"""
         <div style="background:{shield_bg}; border:2px solid {shield_border}; border-radius:10px; padding:16px 18px; margin:14px 0;">
@@ -298,8 +399,10 @@ def render_account_shield_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
         </div>
         """, unsafe_allow_html=True)
         
-        # Render itemized red flags if scam
-        if analysis["is_scam"]:
+        # Render itemized red flags or guidance
+        if is_empty:
+            st.caption("ℹ️ Click any pre-seeded scenario above or paste a custom message and click **'Verify Message with ScamBuster AI'** to run forensic fraud detection.")
+        elif analysis["is_scam"]:
             st.markdown("##### 🚨 **Detected Red Flags & Policy Violations:**")
             for flag in analysis["red_flags"]:
                 st.markdown(f"""

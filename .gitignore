@@ -48,3 +48,6 @@ Thumbs.db
 
 # Scratchpad & temporary artifacts
 scratch/
+
+# Presenter Notes & Internal Pitch Materials (Ignored from public repo)
+presenter_notes/

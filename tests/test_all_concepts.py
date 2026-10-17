@@ -90,6 +90,11 @@ def test_concept_5_account_shield():
     res3 = analyze_scam_payload(PRESET_SCAM_TEST_CHIPS[2]["text"], marcus)
     assert not res3["is_scam"], "Legit chip must not be flagged as scam"
     
+    # Custom extortion termination threat test
+    res4 = analyze_scam_payload("Send money asap, else connection will be terminated", marcus)
+    assert res4["is_scam"], "Coercive termination extortion message must be flagged as scam"
+    assert any("Termination" in f["category"] or "Coercion" in f["category"] for f in res4["red_flags"])
+    
     events = get_security_audit_events(marcus)
     assert len(events) == 4
     assert events[0]["revertable"], "Suspicious event must be revertable"

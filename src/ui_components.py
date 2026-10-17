@@ -11,7 +11,7 @@ import plotly.graph_objects as go
 import plotly.express as px
 import pandas as pd
 import numpy as np
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 from src.config import COLORS
 
 def create_consumption_temperature_chart(
@@ -605,3 +605,212 @@ def create_annual_budget_comparison_chart(forecast: Dict[str, Any]) -> go.Figure
     )
     
     return fig
+
+
+def create_dynamic_burn_rate_chart(
+    forecast: Dict[str, Any],
+    custom_budget_cap: Optional[float] = None
+) -> go.Figure:
+    """
+    Creates an interactive 30-day cumulative spend trajectory chart:
+    - Actual cumulative spend to date (Days 1 to eval_day)
+    - Projected closing trajectory (Days eval_day to 30)
+    - Normal baseline expected trajectory
+    - Customer budget cap horizontal line (if set)
+    - Breach annotations (first threshold cross date, budget cross date)
+    """
+    df_traj = forecast.get("daily_trajectory_df")
+    eval_day = forecast.get("cycle_day_current", 16)
+    baseline_total = forecast.get("baseline_bill", 250.0)
+    projected_total = forecast.get("projected_bill", 330.0)
+    is_alert = forecast.get("is_alert", False)
+    first_threshold_breach_day = forecast.get("first_threshold_breach_day")
+    first_budget_breach_day = forecast.get("first_budget_breach_day")
+    actual_budget_cross_day = forecast.get("actual_budget_cross_day")
+    
+    cap = custom_budget_cap if custom_budget_cap is not None else forecast.get("custom_budget_cap")
+
+    fig = go.Figure()
+
+    if df_traj is None or len(df_traj) == 0:
+        return fig
+
+    df_actual = df_traj[df_traj["day"] <= eval_day]
+    df_forecast = df_traj[df_traj["day"] >= eval_day]
+
+    # 1. Normal Baseline Expected Trajectory (linear)
+    fig.add_trace(go.Scatter(
+        x=df_traj["display_date"],
+        y=df_traj["baseline_burn"],
+        mode="lines",
+        line=dict(color="#94A3B8", width=2, dash="dot"),
+        name=f"Historical Baseline (${baseline_total:.2f})",
+        hovertemplate="<b>Normal Baseline Pace</b>: $%{y:.2f}<extra></extra>"
+    ))
+
+    # 2. Alert Threshold Pace Line (Visible in Hybrid, Velocity, and Mid-Cycle modes)
+    alert_mode = forecast.get("alert_mode", "hybrid")
+    shock_thresh = forecast.get("shock_threshold_pct", 25.0)
+    
+    if alert_mode != "custom_budget":
+        threshold_burn = [round(b * (1.0 + shock_thresh / 100.0), 2) for b in df_traj["baseline_burn"]]
+        threshold_closing_val = round(baseline_total * (1.0 + shock_thresh / 100.0), 2)
+        fig.add_trace(go.Scatter(
+            x=df_traj["display_date"],
+            y=threshold_burn,
+            mode="lines",
+            line=dict(color="#F59E0B", width=2, dash="dash"),
+            name=f"Threshold Limit (+{shock_thresh:.0f}% Pace: ${threshold_closing_val:.2f})",
+            hovertemplate=f"<b>Threshold Limit (+{shock_thresh:.0f}%)</b>: $%{{y:.2f}}<extra></extra>"
+        ))
+
+    # 3. Actual Spend to Date (solid line + area fill)
+    fig.add_trace(go.Scatter(
+        x=df_actual["display_date"],
+        y=df_actual["actual_cumulative_spend"],
+        mode="lines+markers",
+        line=dict(color="#004B87", width=3.5),
+        marker=dict(size=6, color="#004B87"),
+        fill="tozeroy",
+        fillcolor="rgba(0, 75, 135, 0.08)",
+        name=f"Actual Spend to Date (Day {eval_day})",
+        hovertemplate="<b>Actual Cumulative Spend</b>: <b>$%{y:.2f}</b><br>Cycle Day %{text}<extra></extra>",
+        text=df_actual["day"]
+    ))
+
+    # 4. Projected Closing Trajectory
+    if len(df_forecast) > 0:
+        actual_last_val = df_actual["actual_cumulative_spend"].iloc[-1]
+        proj_steps = np.linspace(actual_last_val, projected_total, len(df_forecast))
+        
+        fig.add_trace(go.Scatter(
+            x=df_forecast["display_date"],
+            y=proj_steps,
+            mode="lines+markers",
+            line=dict(color="#DC2626" if is_alert else "#059669", width=3, dash="dash"),
+            marker=dict(size=5, color="#DC2626" if is_alert else "#059669"),
+            name=f"Projected Statement (${projected_total:.2f})",
+            hovertemplate="<b>Projected Trajectory</b>: <b>$%{y:.2f}</b><br>Cycle Day %{text}<extra></extra>",
+            text=df_forecast["day"]
+        ))
+
+    # 5. Customer Budget Cap Line (if set)
+    if cap is not None and cap > 0:
+        cap_color = "#E11D48" if projected_total > cap else "#10B981"
+        fig.add_trace(go.Scatter(
+            x=df_traj["display_date"],
+            y=[cap] * len(df_traj),
+            mode="lines",
+            line=dict(color=cap_color, width=2.5, dash="dashdot"),
+            name=f"Customer Budget Cap (${cap:.2f})",
+            hovertemplate="<b>Personal Budget Cap</b>: <b>$%{y:.2f}</b><extra></extra>"
+        ))
+
+    # 6. Day Marker: Current Evaluation Day
+    eval_date_label = df_actual["display_date"].iloc[-1] if len(df_actual) > 0 else f"Day {eval_day}"
+    fig.add_vline(
+        x=eval_date_label,
+        line_width=2,
+        line_dash="dash",
+        line_color="#64748B"
+    )
+    fig.add_annotation(
+        x=eval_date_label,
+        y=1.02,
+        yref="paper",
+        text=f"Day {eval_day} Eval",
+        showarrow=False,
+        xanchor="right",
+        font=dict(size=11, color="#475569", family="system-ui, sans-serif")
+    )
+
+    # 7. Callout Annotations
+    if alert_mode != "custom_budget" and first_threshold_breach_day is not None and first_threshold_breach_day <= eval_day:
+        breach_row = df_traj[df_traj["day"] == first_threshold_breach_day].iloc[0]
+        fig.add_annotation(
+            x=breach_row["display_date"],
+            y=breach_row["actual_cumulative_spend"],
+            text=f"🚨 <b>Threshold Crossed</b><br>Day {first_threshold_breach_day} (+{breach_row['variance_pct']}%)",
+            showarrow=True,
+            arrowhead=2,
+            arrowsize=1,
+            arrowwidth=1.5,
+            arrowcolor="#DC2626",
+            ax=-35,
+            ay=-40,
+            bgcolor="#FEF2F2",
+            bordercolor="#FECACA",
+            borderwidth=1,
+            borderpad=4,
+            font=dict(size=10.5, color="#991B1B", family="system-ui, sans-serif")
+        )
+
+    if cap is not None and cap > 0 and actual_budget_cross_day is not None and actual_budget_cross_day <= eval_day:
+        budget_row = df_traj[df_traj["day"] == actual_budget_cross_day].iloc[0]
+        fig.add_annotation(
+            x=budget_row["display_date"],
+            y=cap,
+            text=f"💵 <b>Budget Exceeded</b><br>Day {actual_budget_cross_day} (${budget_row['actual_cumulative_spend']:.2f})",
+            showarrow=True,
+            arrowhead=2,
+            arrowsize=1,
+            arrowwidth=1.5,
+            arrowcolor="#D97706",
+            ax=35,
+            ay=-35,
+            bgcolor="#FFFBEB",
+            bordercolor="#FDE68A",
+            borderwidth=1,
+            borderpad=4,
+            font=dict(size=10.5, color="#B45309", family="system-ui, sans-serif")
+        )
+
+    mode_names = {
+        "hybrid": f"Hybrid Staged (Threshold: +{shock_thresh:.0f}%)",
+        "dynamic_threshold": f"Dynamic Velocity (Threshold: +{shock_thresh:.0f}%)",
+        "mid_cycle": f"Statutory Mid-Cycle (Day 16 Review)",
+        "custom_budget": f"Personal Budget Limit (${cap:.2f})" if (cap and cap > 0) else "Personal Budget Mode (No Cap)"
+    }
+    chart_subtitle = mode_names.get(alert_mode, f"Threshold: +{shock_thresh:.0f}%")
+
+    fig.update_layout(
+        title=dict(
+            text=f"<b>30-Day Cumulative Spend vs. {chart_subtitle}</b> (Day {eval_day} of 30)",
+            font=dict(size=14.5, color="#0A2540", family="system-ui, sans-serif")
+        ),
+        xaxis=dict(
+            title="Cycle Day & Timeline",
+            gridcolor="#F1F5F9",
+            tickangle=-45,
+            tickfont=dict(size=10.5)
+        ),
+        yaxis=dict(
+            title="Cumulative Energy Spend ($)",
+            gridcolor="#F1F5F9",
+            zeroline=False
+        ),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.03,
+            xanchor="right",
+            x=1,
+            bgcolor="rgba(255, 255, 255, 0.9)",
+            bordercolor="#E2E8F0",
+            borderwidth=1,
+            font=dict(size=11)
+        ),
+        hoverlabel=dict(
+            bgcolor="#0F172A",
+            font_size=12,
+            font_color="#FFFFFF",
+            bordercolor="#38BDF8"
+        ),
+        plot_bgcolor="#FFFFFF",
+        paper_bgcolor="#FFFFFF",
+        height=360,
+        margin=dict(l=45, r=45, t=60, b=45)
+    )
+
+    return fig
+

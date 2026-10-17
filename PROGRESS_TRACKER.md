@@ -7,7 +7,7 @@ This document tracks the implementation progress, architectural verification, an
 ## 🚀 Overall Status Summary
 
 - **Total Functional Concepts:** 5 / 5 Complete (100% Implemented & Integrated)
-- **Concept 3 (BillSense Proactive Copilot):** ✅ Production-Ready (Overview with 4 dedicated sub-tabs)
+- **Concept 3 (BillSense Proactive Copilot):** ✅ Production-Ready (Overview with 4 sub-tabs, Dynamic Staged Thresholds, Velocity Crossing, Monthly Budget Setting, and 30-Day Trajectory Burn-Rate Chart)
 - **Concept 4 (AccountHealth Guardian):** ✅ Complete (Health Scoring, 3-Tier Autonomous Cures, Drift Slider)
 - **Concept 5 (AccountShield & ScamBuster):** ✅ Complete (Live Security Audit, 1-Click Rollback, AI Imposter Shield)
 - **Concept 6 (SmartConnect Moving Concierge):** ✅ Complete (5-Stage Stepper, Gas Relight Checklist, Live Tech Map)
@@ -23,7 +23,7 @@ This document tracks the implementation progress, architectural verification, an
 
 | Concept / Module | Primary Source Files | Status | Description & Operational Capabilities |
 | :--- | :--- | :---: | :--- |
-| **Concept 3: BillSense Proactive Copilot** | `src/forecaster.py`, `src/assistance_engine.py`, `src/copilot.py`, `src/ui_components.py` | ✅ Complete | Mid-cycle (Day 16 of 30) bill shock forecasting, dual-fuel AMI telemetry correlation, interactive Plotly waterfall decomposition, peer benchmarking, multi-channel alert simulation, conversational Copilot, and 1-click statutory assistance enrollment (EAP, PIPP Plus, Budget Billing). |
+| **Concept 3: BillSense Proactive Copilot** | `src/forecaster.py`, `src/assistance_engine.py`, `src/copilot.py`, `src/ui_components.py` | ✅ Complete | Dynamic multi-threshold monitoring (Early: >45%, Mid: >25%, Late: >15%), real-time velocity threshold crossing, customer-configurable monthly spending caps, 30-day cumulative burn-rate trajectory chart, dual-fuel AMI telemetry correlation, interactive Plotly waterfall decomposition, peer benchmarking, multi-channel alert simulation, conversational Copilot, and 1-click statutory assistance enrollment (EAP, PIPP Plus, Budget Billing). |
 | **Concept 4: AccountHealth Guardian** | `src/account_health.py` | ✅ Complete | Proactive financial health scoring (0–100), automated 3-tier payment cure options (split payment, 14-day hold, relief hold) with instant credit score recovery ($58 \rightarrow 88$), 12-month interactive ledger, and Budget Billing Drift Recalibration slider. |
 | **Concept 5: AccountShield & ScamBuster** | `src/account_shield.py` | ✅ Complete | Real-time security audit timeline with Geo-IP mismatch alerts, "Not Me – 1-Click Rollback" webhook simulator, and GenAI ScamBuster verification copilot with instant verdict shield and fraud reporting. |
 | **Concept 6: SmartConnect Moving Concierge** | `src/moving_concierge.py` | ✅ Complete | 5-stage visual move activation stepper, interactive in-home gas relight safety checklist (18+ adult, pets, furnace clearance) with photo verification, and live technician ETA map with route slot reschedule/swap. |
@@ -41,7 +41,7 @@ The application navigation is organized according to modern Untitled UI design s
 
 1. **📊 Overview** (Concept 3 – BillSense Proactive Energy Copilot):
    - Scoped Dual Header: Customer Account Overview Card + Temperature & Climate Simulation Popover
-   - Sub-Tab 1: `📊 Customer Overview & Shock Alert` (Mid-cycle shock alert, dual/single meter KPIs, multichannel SMS/Email/Push simulation, account metadata)
+   - Sub-Tab 1: `📊 Customer Overview & Shock Alert` (Interactive simulation controls for detection architecture/threshold/budget/day, dynamic staged alerts, monthly budget cap breach callouts, Plotly 30-day cumulative burn-rate trajectory chart, dual/single meter KPIs, multichannel SMS/Email/Push simulation, account metadata)
    - Sub-Tab 2: `📈 Visual Bill Decomposition` (Interactive dual-axis Plotly telemetry chart, waterfall cost attribution, peer benchmarking, 2,160-interval hourly AMI viewer)
    - Sub-Tab 3: `💬 Conversational Bill Copilot` (GenAI reasoning engine with high-contrast clickable quick chips, full chat history, natural language input)
    - Sub-Tab 4: `🤝 Assistance & Budget Enrollment` (Pre-screened statutory relief programs for Indiana & Ohio, 1-click enrollment, levelized annual budget comparison)
@@ -66,10 +66,35 @@ The application navigation is organized according to modern Untitled UI design s
 - [x] **Concept 5 AccountShield:** Tested security audit timeline, 1-click unauthorized change rollback, and ScamBuster AI analysis.
 - [x] **Concept 6 SmartConnect:** Tested 5-stage mover checklist, gas safety relight steps, and live GPS route swap.
 - [x] **Concept 7 HomePulse:** Tested 22-hour continuous AMI leak telemetry, odor safety decision tree, and meter OCR dial reading.
+- [x] **Dynamic Multi-Threshold & Budget Setting:** Verified 3-tier staged threshold engine (Early >45%, Mid >25%, Late >15%), velocity breach day identification, personal monthly budget cap enforcement, and Plotly burn-rate trajectory chart.
 - [x] **In-Page Sidebar Reliability:** Verified that sidebar stays visible permanently, never collapses, requires zero refreshes, and switches views seamlessly.
 - [x] **Screen & Display Scaling:** Verified 1640px container width fills wide displays with balanced side margins and comfortable sidebar proportions.
 - [x] **Automated Master Test Suite:** Master verification script (`tests/test_all_concepts.py`) executed with **100% of test stages passing across all 5 concepts (0 failures)**.
 
 ---
 
-*(Maintained and updated concurrently with application releases. Last updated: v2.2.0-production-verified)*
+## 📑 Official Presentation & Ideathon Documentation Suite
+
+The project includes purpose-built documentation split specifically for the evaluation panel and presenter:
+
+- 🏛️ **Judges' Executive Evaluation Dossiers (Tracked in `docs/` for Judges):**
+  - Concept 3 (NiSource BillSense): [`docs/BILLSENSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/BILLSENSE_JUDGES_DOSSIER.md)
+  - Concept 4 (AccountHealth Guardian): [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md)
+  - Concept 5 (AccountShield & ScamBuster): [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md)
+  - Concept 6 (SmartConnect Moving Concierge): [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/SMARTCONNECT_JUDGES_DOSSIER.md)
+  - Concept 7 (HomePulse Continuous Safety Hub): [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/HOMEPULSE_JUDGES_DOSSIER.md)
+- 🎙️ **Presenter Notes & Playbooks (Private in `presenter_notes/` - Gitignored):**
+  - Concept 3 Presenter Cheat Sheet: [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md)
+  - Concept 3 Module Guide: [`presenter_notes/BILLSENSE_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_MODULE_GUIDE.md)
+  - Concept 4 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md)
+  - Concept 4 Module Guide: [`presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md)
+  - Concept 5 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md)
+  - Concept 5 Module Guide: [`presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md)
+  - Concept 6 Presenter Cheat Sheet: [`presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md)
+  - Concept 6 Module Guide: [`presenter_notes/SMARTCONNECT_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/SMARTCONNECT_MODULE_GUIDE.md)
+  - Concept 7 Presenter Cheat Sheet: [`presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md)
+  - Concept 7 Module Guide: [`presenter_notes/HOMEPULSE_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/HOMEPULSE_MODULE_GUIDE.md)
+
+---
+
+*(Maintained and updated concurrently with application releases. Last updated: v2.3.0-c7-docs-split-verified)*
