@@ -1,10 +1,10 @@
-# NiSource HomePulse™ Continuous Safety Hub – Master Architecture & Technical Specification Guide
+# Apex HomePulse™ Continuous Safety Hub – Master Architecture & Technical Specification Guide
 
 > **Official Module Guide: Concept 7 – Continuous AMI Leak Detection, Emergency Odor Triage, GIS Radar & Meter OCR**  
-> **Prepared for:** NiSource & TCS AI Ideathon Technical Review & Internal Reference  
-> **Territories:** Northern Indiana Public Service Company (NIPSCO) & Columbia Gas of Ohio  
+> **Prepared for:** Energy AI Ideathon Technical Review & Internal Reference  
+> **Territories:** Apex Power & Gas & Columbia Gas of Ohio  
 > **Version:** 2.3.0 (Production-Verified)  
-> **Source Files:** [`src/home_pulse.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/home_pulse.py) • [`src/suite_shared.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/suite_shared.py) • [`app.py`](file:///d:/TCS%20AI%20ideathon/BillSense/app.py)
+> **Source Files:** [`src/home_pulse.py`](src/home_pulse.py) • [`src/suite_shared.py`](src/suite_shared.py) • [`app.py`](app.py)
 
 ---
 
@@ -26,12 +26,12 @@ src/home_pulse.py
 ├── 1. Continuous Gas Flow Telemetry Visualization
 │   └── create_continuous_flow_chart(customer: Dict, has_anomaly: bool) -> go.Figure
 │       ├── 72-Hour Rolling Interval Slice (df_hourly.iloc[-72:])
-│       ├── Normal Cyclic Gas Usage Bar Trace (Color: NiSource Blue #005A9C)
+│       ├── Normal Cyclic Gas Usage Bar Trace (Color: Apex Blue #005A9C)
 │       ├── Continuous Flow Anomaly Bar Trace (Color: High-Alert Crimson #DC2626)
 │       └── Horizontal Dashed Warning Baseline Annotation (~0.38 CCF/hr Benchmark)
 │
 └── 2. Main Streamlit Component Renderer
-    └── render_home_pulse_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
+    └── render_home_pulse_tab(customer: Dict[str, Any], is_dual_fuel: bool) -> None
         ├── Section 1: High-Urgency Continuous Flow Anomaly Banner (22 Consecutive Hours)
         ├── Section 2: Two-Column Safety Core:
         │   ├── Left Column: 72-Hour Hourly Flow Analysis Chart & Interactive Anomaly Toggle
@@ -112,14 +112,14 @@ graph TD
 
 ## 🗺️ 5. Neighborhood Pipeline Modernization Radar
 
-The pipeline radar visualizes NiSource’s multi-million dollar capital pipe replacement initiatives within a 1.5-mile radius to mitigate customer construction anxiety. Data is cataloged in `src/suite_shared.py::NEIGHBORHOOD_PIPELINE_PROJECTS`:
+The pipeline radar visualizes Apex Energy’s multi-million dollar capital pipe replacement initiatives within a 1.5-mile radius to mitigate customer construction anxiety. Data is cataloged in `src/suite_shared.py::NEIGHBORHOOD_PIPELINE_PROJECTS`:
 
 ```python
 NEIGHBORHOOD_PIPELINE_PROJECTS = [
     {
         "id": "PROJ-CG-882",
         "project_name": "Maple Avenue 8-inch Gas Main Modernization",
-        "contractor": "NiSource Utility Infrastructure Services",
+        "contractor": "Utility Infrastructure Services",
         "distance_miles": 0.3,
         "status": "ACTIVE WORK IN PROGRESS",
         "dates": "Oct 10 – Nov 14, 2026",
@@ -194,7 +194,7 @@ graph LR
 {
   "dispatch_id": "DISP-EMERG-2026-9041",
   "priority": "LEVEL_1_IMMEDIATE_RESPONSE",
-  "operating_company": "NIPSCO",
+  "operating_company": "Apex Power & Gas",
   "hazard_type": "CONTINUOUS_GAS_FLOW_WITH_CONFIRMED_ODOR",
   "service_address": "742 Evergreen Terrace, Gary, IN",
   "smart_meter_id": "GMTR-IN-94210",
@@ -250,4 +250,4 @@ python tests/test_all_concepts.py
 
 ---
 
-*NiSource HomePulse™ Continuous Safety Hub • Master Architecture & Technical Specification Guide • NiSource Customer Intelligence Suite v2.3.0*
+*Apex HomePulse™ Continuous Safety Hub • Master Architecture & Technical Specification Guide • Apex Customer Intelligence Suite v2.3.0*

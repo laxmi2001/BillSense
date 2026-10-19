@@ -1,7 +1,7 @@
-# NiSource Customer Intelligence Suite – Multi-Concept Integration Roadmap
+# Apex Customer Intelligence Suite – Multi-Concept Integration Roadmap
 
-**Target Event:** NiSource & TCS AI Ideathon  
-**Operating Companies:** NIPSCO (Northern Indiana) & Columbia Gas (Central/Northern Ohio)  
+**Target Event:** Energy AI Ideathon  
+**Operating Companies:** Apex Power & Gas (Dual-Fuel) & Columbia Gas (Central/Northern Ohio)  
 **Document Status:** Active Implementation Blueprint  
 **Architecture Principle:** Strict Non-Invasive Extensibility (Zero Modification to Concept 3 Code)
 
@@ -9,13 +9,13 @@
 
 ## 1. Executive Vision & Strategic Alignment
 
-Having successfully built and verified **Concept 3: NiSource BillSense™** (Proactive Bill Shock & Energy Assistance Copilot), the platform is expanding to encompass **Concepts 4, 5, 6, and 7** from `NiSource_AI_Ideathon_proposals.md`. 
+Having successfully built and verified **Concept 3: Apex BillSense™** (Proactive Bill Shock & Energy Assistance Copilot), the platform is expanding to encompass **Concepts 4, 5, 6, and 7** from `AI_Ideathon_proposals.md`. 
 
-These five concepts naturally coalesce into a unified **NiSource 360 Customer Intelligence & Safety Platform**:
+These five concepts naturally coalesce into a unified **Apex 360 Customer Intelligence & Safety Platform**:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
-│              NiSource 360 Customer Intelligence & Safety Platform               │
+│              Apex 360 Customer Intelligence & Safety Platform               │
 ├─────────────────┬──────────────────┬─────────────────┬───────────────┬──────────┤
 │    Concept 3    │    Concept 4     │    Concept 5    │   Concept 6   │Concept 7 │
 │    BillSense    │  AccountHealth   │  AccountShield  │ SmartConnect  │HomePulse │
@@ -28,15 +28,15 @@ These five concepts naturally coalesce into a unified **NiSource 360 Customer In
 1. **Preservation of Concept 3:** Existing files (`app.py`, `src/assistance_engine.py`, `src/config.py`, `src/copilot.py`, `src/data_generator.py`, `src/forecaster.py`, `src/ui_components.py`, `src/weather_service.py`) will **remain 100% untouched**.
 2. **Independent Execution:** Running `streamlit run app.py` will continue to run the standalone Concept 3 application at all times without deviation.
 3. **Modular Subsystems:** Concepts 4–7 will be built as independent modules within `src/`, exposing clean rendering and calculation hooks.
-4. **Unified Platform Suite (`nisource_suite.py`):** A master portal application that wraps all concepts into an authentic NIPSCO/Columbia Gas enterprise header with shared persona state, responsive sub-navigation, and live theme locking.
+4. **Unified Platform Suite (`energy_suite.py`):** A master portal application that wraps all concepts into an authentic Apex Power & Gas/Columbia Gas enterprise header with shared persona state, responsive sub-navigation, and live theme locking.
 
 ---
 
 ## 2. Scope & Technical Specifications for Concepts 4 – 7
 
-### Concept 4: NiSource AccountHealth & Financial Guardian
+### Concept 4: Apex AccountHealth & Financial Guardian
 * **Business Pillar:** Collections, Delinquency Mitigation, Bad Debt Reduction & Shutoff Prevention.
-* **Target Personas:** Marcus Vance (NIPSCO – past due $148.20, disconnect risk), Elena Rodriguez (Columbia Gas – past due $89.50).
+* **Target Personas:** Marcus Vance (Apex Power & Gas – past due $148.20, disconnect risk), Elena Rodriguez (Columbia Gas – past due $89.50).
 * **Deliverable Module:** `src/account_health.py`
 * **Functional Scope:**
   - **Account Health Score Engine (0–100):** Weighted multi-factor algorithm factoring arrears balance, past-due aging, payment reliability history, and budget billing drift balance.
@@ -53,27 +53,27 @@ These five concepts naturally coalesce into a unified **NiSource 360 Customer In
 
 ---
 
-### Concept 5: NiSource AccountShield & ScamBuster
+### Concept 5: Apex AccountShield & ScamBuster
 * **Business Pillar:** Cyber Security, Zero-Trust Identity & Utility Impersonation Defense.
-* **Target Personas:** Sarah Jenkins (Columbia Gas), Marcus Vance (NIPSCO), and simulated vulnerable elderly customer archetypes.
+* **Target Personas:** Sarah Jenkins (Columbia Gas), Marcus Vance (Apex Power & Gas), and simulated vulnerable elderly customer archetypes.
 * **Deliverable Module:** `src/account_shield.py`
 * **Functional Scope:**
   - **Live Account Activity & Audit Feed:** Chronological security timeline detailing account modifications (e.g., ACH direct debit banking changes, paperless email redirection, authorized contact edits, password resets).
   - **Geo-IP Anomaly Tagging:** Visual alert badges identifying abnormal IP locations (e.g., *"Direct debit bank changed from Dallas, TX – unrecognized IP 198.51.100.44"*).
   - **"Not Me – 1-Click Rollback":** Instant security webhook simulation that freezes unauthorized modifications, rolls banking credentials back to verified defaults (e.g., Chase ending in ...4102), and issues a one-time verification security PIN.
   - **GenAI ScamBuster Verification Copilot:** An interactive portal where customers paste suspicious SMS messages, upload email body text, or describe high-pressure calls:
-    - Pre-seeded test chips: Urgent 45-min Zelle shutoff threat, overpayment refund phishing link, legitimate NiSource service reminder.
+    - Pre-seeded test chips: Urgent 45-min Zelle shutoff threat, overpayment refund phishing link, legitimate Apex Energy service reminder.
     - Multi-factor verification engine checking:
-      1. Legitimate NiSource balance records (customer actually owes $0.00 or is current).
-      2. Regulatory compliance rules (NiSource NEVER demands Zelle, Venmo, CashApp, or GreenDot prepaid cards).
+      1. Legitimate Apex Energy balance records (customer actually owes $0.00 or is current).
+      2. Regulatory compliance rules (Apex Energy NEVER demands Zelle, Venmo, CashApp, or GreenDot prepaid cards).
       3. Official disconnect protocol timing rules (statutory 14-day notice required by law).
     - Big Red Shield vs. Green Shield verdict report with instant call-center report button.
 
 ---
 
-### Concept 6: NiSource SmartConnect & Moving Concierge
+### Concept 6: Apex SmartConnect & Moving Concierge
 * **Business Pillar:** Customer Onboarding, Turn-On Safety, Field Logistics & Truck Roll Efficiency.
-* **Target Personas:** New Resident Moving to Columbus, OH (Columbia Gas) or Merrillville, IN (NIPSCO).
+* **Target Personas:** New Resident Moving to Columbus, OH (Columbia Gas) or Gary, IN (Apex Power & Gas).
 * **Deliverable Module:** `src/moving_concierge.py`
 * **Functional Scope:**
   - **5-Stage Visual Service Activation Stepper:**
@@ -90,9 +90,9 @@ These five concepts naturally coalesce into a unified **NiSource 360 Customer In
 
 ---
 
-### Concept 7: NiSource HomePulse – Continuous Safety Anomaly & Infrastructure Hub
+### Concept 7: Apex HomePulse – Continuous Safety Anomaly & Infrastructure Hub
 * **Business Pillar:** Asset Safety, Life Safety Leak Detection & Neighborhood Infrastructure Transparency.
-* **Target Personas:** All residential smart-meter accounts across NIPSCO and Columbia Gas.
+* **Target Personas:** All residential smart-meter accounts across Apex Power & Gas and Columbia Gas.
 * **Deliverable Module:** `src/home_pulse.py`
 * **Functional Scope:**
   - **Continuous Gas Flow Safety Anomaly Detector:**
@@ -103,7 +103,7 @@ These five concepts naturally coalesce into a unified **NiSource 360 Customer In
     - **IF YES (Emergency Protocol):** Full-screen red evacuation alert, guidance not to operate light switches or phones inside, direct 1-tap call to 24/7 gas emergency hotlines (1-800-634-3524 / 1-800-344-4077), and automatic priority field dispatch.
     - **IF NO (Appliance Malfunction Protocol):** Step-by-step diagnostic checklist for runaway space heaters or leaking water heater tanks with 1-click priority technician dispatch.
   - **Neighborhood Pipeline Work Transparency Radar:**
-    - Interactive map showing active and planned Columbia Gas / NIPSCO gas main replacement and modernization projects within a 1-mile radius.
+    - Interactive map showing active and planned Columbia Gas / Apex Power & Gas gas main replacement and modernization projects within a 1-mile radius.
     - Details: Project scope, contractor, schedule, and confirmation of zero customer service interruption to reduce community panic calls.
   - **AI Computer Vision Meter Dial OCR Self-Read:**
     - Simulated meter dial photo upload/selector with 4-dial and 5-dial index displays.
@@ -123,7 +123,7 @@ flowchart TD
         SS["src/suite_shared.py (New Shared State & Mock Feeds)"]
     end
 
-    subgraph Concept3["Concept 3: NiSource BillSense (Existing Code - UNTOUCHED)"]
+    subgraph Concept3["Concept 3: Apex BillSense (Existing Code - UNTOUCHED)"]
         C3_Forecaster["src/forecaster.py"]
         C3_Assistance["src/assistance_engine.py"]
         C3_Copilot["src/copilot.py"]
@@ -139,7 +139,7 @@ flowchart TD
     end
 
     subgraph UnifiedRunner["Unified Platform Entrypoint"]
-        Suite["nisource_suite.py (Master NiSource 360 Customer Suite)"]
+        Suite["energy_suite.py (Master Apex 360 Customer Suite)"]
     end
 
     DataLayer --> Concept3
@@ -165,7 +165,7 @@ To ensure seamless multi-concept coherence:
 ### Phase 1: Shared State & Foundation Layer
 - [x] Create `src/suite_shared.py` providing shared data feeds, mock event logs, moving milestones, and leak telemetry.
 - [x] Ensure full backwards compatibility; verify `streamlit run app.py` continues to execute with zero warnings.
-- [x] Verified unit imports & data generators across NIPSCO and Columbia Gas archetypes.
+- [x] Verified unit imports & data generators across Apex Power & Gas and Columbia Gas archetypes.
 
 ### Phase 2: Concept 4 – AccountHealth & Financial Guardian
 - [x] Build `src/account_health.py`:
@@ -205,8 +205,8 @@ To ensure seamless multi-concept coherence:
 - [x] Integrated into main application portal `app.py` as Tab 8.
 
 ### Phase 6: Unified Platform Suite & Final Validation
-- [x] Build `nisource_suite.py` unifying Concepts 3, 4, 5, 6, and 7:
-  - [x] Unified executive header with NiSource / NIPSCO / Columbia Gas branding.
+- [x] Build `energy_suite.py` unifying Concepts 3, 4, 5, 6, and 7:
+  - [x] Unified executive header with Apex Energy / Apex Power & Gas / Columbia Gas branding.
   - [x] Global customer account switcher and weather scenario synchronization.
   - [x] Clean multi-concept navigation bar with instant responsiveness.
   - [x] Strict light theme lock, WCAG contrast compliance, and mobile responsive containers.
@@ -224,7 +224,7 @@ To ensure seamless multi-concept coherence:
 | **Module Compilation** | All new `src/*.py` modules | Clean compilation via `python -m compileall .` (Exit Code 0). |
 | **Persona State Uniformity** | Cross-concept state switching | Switching to Marcus Vance updates all 5 concept views consistently. |
 | **Interactive Event Triggers** | Buttons, sliders, modals, forms | 1-Click Payment Cure, 1-Click Rollback, Reschedule Swap, and Emergency Dispatch update session state cleanly. |
-| **Dual-Server Operational Test** | Both entrypoints | Both `streamlit run app.py` and `streamlit run nisource_suite.py` run concurrently without port or resource contention. |
+| **Dual-Server Operational Test** | Both entrypoints | Both `streamlit run app.py` and `streamlit run energy_suite.py` run concurrently without port or resource contention. |
 
 ---
 

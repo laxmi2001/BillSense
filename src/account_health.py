@@ -1,5 +1,5 @@
 """
-NiSource Customer Intelligence Suite – Concept 4: AccountHealth & Financial Guardian
+Customer Intelligence Suite – Concept 4: AccountHealth & Financial Guardian
 Module: src/account_health.py
 
 Implements autonomous delinquency mitigation, real-time account health scoring (0-100),
@@ -92,8 +92,8 @@ def generate_cure_plans(customer: Dict[str, Any]) -> List[Dict[str, Any]]:
     Evaluates utility credit guidelines and synthesizes 3 tailored self-cure plans.
     """
     past_due = float(customer.get("past_due", 148.20))
-    company = customer.get("company", "NIPSCO")
-    is_nipsco = company == "NIPSCO"
+    company = customer.get("company", "APEX")
+    is_apex = (company == "APEX")
     
     # Plan A: 3-Month Split
     down_payment = min(50.0, round(past_due * 0.35, 2))
@@ -101,7 +101,7 @@ def generate_cure_plans(customer: Dict[str, Any]) -> List[Dict[str, Any]]:
     monthly_installment = round(remaining_balance / 2.0, 2)
     
     # Plan C: Program Name
-    relief_program = "Indiana EAP & Hardship Hold" if is_nipsco else "Ohio PIPP Plus / HEAP Hold"
+    relief_program = "Indiana EAP & Hardship Hold" if is_apex else "Ohio PIPP Plus / HEAP Hold"
     
     return [
         {
@@ -342,9 +342,9 @@ def create_budget_drift_chart(
 # 3. Main Streamlit Component Renderer
 # =============================================================================
 
-def render_account_health_tab(customer: Dict[str, Any], is_nipsco: bool) -> None:
+def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = True) -> None:
     """
-    Renders the complete Concept 4: NiSource AccountHealth & Financial Guardian view.
+    Renders the complete Concept 4: AccountHealth & Financial Guardian view.
     """
     # Read session state
     cure_active = st.session_state.get("c4_active_plan") is not None
@@ -466,7 +466,7 @@ def render_account_health_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
 
     with col_cure:
         st.markdown("#### ⚡ **Autonomous Payment Recovery Portal**")
-        st.caption("Self-service utility payment solutions approved by NiSource credit policy. No call center agent required.")
+        st.caption("Self-service utility payment solutions approved by standard credit policy. No call center agent required.")
         
         for plan in health["cure_plans"]:
             is_this_plan_active = st.session_state.get("c4_active_plan") == plan["id"]

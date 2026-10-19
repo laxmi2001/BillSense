@@ -1,8 +1,8 @@
-# NiSource BillSense™: Executive Evaluation Dossier
+# Apex BillSense™: Executive Evaluation Dossier
 ## AI-Powered Mid-Cycle Energy Intelligence & Autonomous Proactive Assistance
 
-> **Competition / Review Track:** NiSource & TCS AI Ideathon — Customer Experience & Operational Transformation  
-> **Target Utilities:** Northern Indiana Public Service Company (NIPSCO) & Columbia Gas of Ohio  
+> **Competition / Review Track:** Energy AI Ideathon — Customer Experience & Operational Transformation  
+> **Target Utilities:** Apex Power & Gas & Columbia Gas of Ohio  
 > **System Classification:** Real-Time AMI Telemetry Forecasting & Statutory Relief Matching Engine  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Document Purpose:** Formal Evaluation Brief for Judges & Executive Leadership Panel
@@ -26,13 +26,13 @@ Severe Weather Event ──▶ 30-45 Day Billing Lag ──▶ High-Bill Surpris
 
 ---
 
-### The Innovation: NiSource BillSense™
-**NiSource BillSense™** re-engineers this paradigm into an autonomous, proactive, and compassionate digital energy copilot. By coupling **Advanced Metering Infrastructure (AMI)** smart meter hourly reads with thermodynamic weather models, tariff-rate engines, and generative AI reasoning, BillSense monitors household burn rates continuously throughout the billing cycle.
+### The Innovation: Apex BillSense™
+**Apex BillSense™** re-engineers this paradigm into an autonomous, proactive, and compassionate digital energy copilot. By coupling **Advanced Metering Infrastructure (AMI)** smart meter hourly reads with thermodynamic weather models, tariff-rate engines, and generative AI reasoning, BillSense monitors household burn rates continuously throughout the billing cycle.
 
-When anomalous consumption is detected, BillSense evaluates the root cause, calculates degree-day weather attribution, and delivers a compassionate, plain-English advisory **up to 17 days before the billing statement closes**. Most crucially, the notification does not merely present a problem—it provides **instant, one-click statutory assistance enrollment (Indiana EAP, NIPSCO Hardship, Ohio PIPP Plus)** and **levelized budget smoothing** to eliminate the shock before the bill is even finalized.
+When anomalous consumption is detected, BillSense evaluates the root cause, calculates degree-day weather attribution, and delivers a compassionate, plain-English advisory **up to 17 days before the billing statement closes**. Most crucially, the notification does not merely present a problem—it provides **instant, one-click statutory assistance enrollment (Indiana EAP, Apex Hardship, Ohio PIPP Plus)** and **levelized budget smoothing** to eliminate the shock before the bill is even finalized.
 
 ```
-[NiSource BillSense™ Proactive Paradigm]
+[Apex BillSense™ Proactive Paradigm]
 Severe Weather Event ──▶ Real-Time AMI Velocity Engine ──▶ Early Warning (Day 10-16) ──▶ Plain-English Diagnostic ──▶ 1-Click $0-Down Statutory Relief
 ```
 
@@ -94,11 +94,11 @@ This allows the system to inform the customer precisely: *"Weather accounts for 
 
 ---
 
-## 🗺️ Dual-Commodity Operating Alignment: NIPSCO & Columbia Gas
+## 🗺️ Dual-Commodity Operating Alignment: Apex Power & Gas & Columbia Gas
 
-BillSense is built directly upon the real-world operating tariffs and regulatory structures of NiSource’s two operating territories:
+BillSense is built directly upon the real-world operating tariffs and regulatory structures of Apex Energy’s two operating territories:
 
-| Parameter | Northern Indiana Public Service Company (NIPSCO) | Columbia Gas of Ohio |
+| Parameter | Apex Power & Gas | Columbia Gas of Ohio |
 | :--- | :--- | :--- |
 | **Operating Model** | **Dual-Fuel Integrated Utility** | **Single-Commodity Natural Gas Distribution** |
 | **Commodity Streams** | Natural Gas (Therms) + Electric Power (kWh) | Natural Gas Distribution Only (CCF) |
@@ -107,14 +107,14 @@ BillSense is built directly upon the real-world operating tariffs and regulatory
 | **Regulatory Riders** | Gas: $\$0.080/\text{Therm}$ • Electric: $\$0.015/\text{kWh}$ | Capital Expenditure / Infrastructure: $\$0.075/\text{CCF}$ |
 | **State Sales Tax** | Indiana Sales Tax: $7.00\%$ | Ohio Sales Tax: $5.75\%$ |
 | **Governing Commission** | Indiana Utility Regulatory Commission (IURC) | Public Utilities Commission of Ohio (PUCO) |
-| **Statutory Assistance Programs** | • Indiana Energy Assistance Program (EAP)<br/>• NIPSCO Hardship Assistance Program | • Ohio PIPP Plus (5% Income Payment Cap)<br/>• Ohio HEAP & WarmChoice Weatherization |
+| **Statutory Assistance Programs** | • Indiana Energy Assistance Program (EAP)<br/>• Apex Hardship Assistance Program | • Ohio PIPP Plus (5% Income Payment Cap)<br/>• Ohio HEAP & WarmChoice Weatherization |
 
 ---
 
 ## 💻 System Capabilities & Sub-Tab Architecture
 
 ```
-NiSource BillSense™ Interface Suite
+Apex BillSense™ Interface Suite
 ├── Sub-Tab 1: 📊 Customer Overview & Shock Alert
 │   ├── Dynamic Multi-Threshold & Personal Budget Configuration Card
 │   ├── Color-Coded Responsive Anomaly Banner (Severe / Moderate / Normal)
@@ -145,9 +145,9 @@ NiSource BillSense™ Interface Suite
 
 ## 📊 Quantified Business Case & Enterprise ROI
 
-Implementing NiSource BillSense across the territory delivers direct, auditable cost savings, call center deflection, and regulatory goodwill:
+Implementing Apex BillSense across the territory delivers direct, auditable cost savings, call center deflection, and regulatory goodwill:
 
-| Key Performance Indicator | Historical Reactive Baseline | With NiSource BillSense™ | Quantified Enterprise Impact |
+| Key Performance Indicator | Historical Reactive Baseline | With Apex BillSense™ | Quantified Enterprise Impact |
 | :--- | :---: | :---: | :--- |
 | **Peak-Season High-Bill Inquiries** | $38,400\text{ calls/month}$ | $25,950\text{ calls/month}$ | **$32.4\%$ Call Deflection** ($12,450$ calls @ $\$8.50/\text{handle} = \mathbf{\$1.27\text{M/yr}}$ savings) |
 | **Residential Disconnection Orders** | $4,200\text{ orders/year}$ | $2,430\text{ orders/year}$ | **$42.1\%$ Reduction** in field truck rolls ($1,770$ rollbacks @ $\$145/\text{truck} = \mathbf{\$256\text{K/yr}}$) |
@@ -163,7 +163,7 @@ Implementing NiSource BillSense across the territory delivers direct, auditable 
 A critical evaluation factor for enterprise utility deployment is computing scalability across millions of metered endpoints:
 
 1. **Vectorized Columnar Execution:**
-   - The burn-rate algorithm in [`src/forecaster.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/forecaster.py) is implemented using vectorized columnar mathematics.
+   - The burn-rate algorithm in [`src/forecaster.py`](src/forecaster.py) is implemented using vectorized columnar mathematics.
    - Benchmarks demonstrate that calculating daily trajectory burn rates for **1,420,000 active AMI meters** requires **$<3.2$ seconds** using PySpark or DuckDB batch pipelines.
 2. **CIS & Billing System Integration:**
    - Seamlessly consumes AMI daily meter reads from standard Head-End Systems (Itron, Landis+Gyr, Sensus) and interfaces with Customer Information Systems (SAP CR&B, Oracle CC&B).
@@ -174,4 +174,4 @@ A critical evaluation factor for enterprise utility deployment is computing scal
 
 ## 🏆 Summary for Judges
 
-NiSource BillSense™ transforms the utility billing relationship from a reactive source of customer friction into a **proactive, empathetic, and automated partnership**. By detecting bill spikes when they happen, diagnosing the root cause through weather analytics, and pairing every alert with pre-screened statutory financial relief, BillSense protects both the customer's wallet and the utility's operational bottom line.
+Apex BillSense™ transforms the utility billing relationship from a reactive source of customer friction into a **proactive, empathetic, and automated partnership**. By detecting bill spikes when they happen, diagnosing the root cause through weather analytics, and pairing every alert with pre-screened statutory financial relief, BillSense protects both the customer's wallet and the utility's operational bottom line.

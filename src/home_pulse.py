@@ -1,5 +1,5 @@
 """
-NiSource Customer Intelligence Suite – Concept 7: HomePulse Continuous Safety Hub
+Customer Intelligence Suite – Concept 7: HomePulse Continuous Safety Hub
 Module: src/home_pulse.py
 
 Implements continuous gas flow anomaly detection over hourly AMI telemetry (runaway appliances/leaks),
@@ -106,12 +106,12 @@ def create_continuous_flow_chart(
 # 2. Main Streamlit Component Renderer
 # =============================================================================
 
-def render_home_pulse_tab(customer: Dict[str, Any], is_nipsco: bool) -> None:
+def render_home_pulse_tab(customer: Dict[str, Any], is_dual_fuel: bool = True) -> None:
     """
-    Renders the complete Concept 7: NiSource HomePulse Continuous Safety Hub view.
+    Renders the complete Concept 7: HomePulse Continuous Safety Hub view.
     """
-    comp_name = "NIPSCO" if is_nipsco else "Columbia Gas of Ohio"
-    gas_hotline = "1-800-634-3524" if is_nipsco else "1-800-344-4077"
+    comp_name = "Apex Power & Gas" if is_dual_fuel else "Columbia Gas of Ohio"
+    gas_hotline = "1-800-634-3524" if is_dual_fuel else "1-800-344-4077"
     
     # State values
     leak_active = st.session_state.get("c7_continuous_leak_active", True)
@@ -330,4 +330,4 @@ def render_home_pulse_tab(customer: Dict[str, Any], is_nipsco: bool) -> None:
                 st.rerun()
 
     st.markdown("---")
-    st.caption("NiSource HomePulse™ Safety & Infrastructure Hub • Real-time AMI Telemetry & Asset Transparency.")
+    st.caption("HomePulse™ Safety & Infrastructure Hub • Real-time AMI Telemetry & Asset Transparency.")

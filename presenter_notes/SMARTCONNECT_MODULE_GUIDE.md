@@ -1,10 +1,10 @@
-# NiSource SmartConnect™ Moving Concierge – Master Architecture & Technical Specification Guide
+# Apex SmartConnect™ Moving Concierge – Master Architecture & Technical Specification Guide
 
 > **Official Module Guide: Concept 6 – Autonomous Mover Lifecycle, Safety Checklist & Dynamic Route Optimization**  
-> **Prepared for:** NiSource & TCS AI Ideathon Technical Review & Internal Reference  
-> **Territories:** Northern Indiana Public Service Company (NIPSCO) & Columbia Gas of Ohio  
+> **Prepared for:** Energy AI Ideathon Technical Review & Internal Reference  
+> **Territories:** Apex Power & Gas & Columbia Gas of Ohio  
 > **Version:** 2.3.0 (Production-Verified)  
-> **Source Files:** [`src/moving_concierge.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/moving_concierge.py) • [`src/suite_shared.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/suite_shared.py) • [`app.py`](file:///d:/TCS%20AI%20ideathon/BillSense/app.py)
+> **Source Files:** [`src/moving_concierge.py`](src/moving_concierge.py) • [`src/suite_shared.py`](src/suite_shared.py) • [`app.py`](app.py)
 
 ---
 
@@ -24,15 +24,15 @@ The **SmartConnect™ Moving Concierge** module re-architects the utility reloca
 src/moving_concierge.py
 │
 ├── 1. Visual Route & Geospatial Telemetry Helper
-│   └── create_technician_route_map(is_nipsco: bool) -> go.Figure
-│       ├── Dual-Territory Coordinates (NIPSCO: Gary/Merrillville, IN vs. Columbia Gas: Columbus, OH)
+│   └── create_technician_route_map(is_dual_fuel: bool) -> go.Figure
+│       ├── Dual-Territory Coordinates (Apex Power & Gas: Gary, IN vs. Columbia Gas: Columbus, OH)
 │       ├── Route Line Corridor Trace (Scatter mode="lines", #005A9C, dash="dot")
 │       ├── En-Route Prior Stops Marker Trace (Green for completed, Amber for active tech position)
 │       ├── Customer Residence Destination Marker Trace (Red Star #DC2626)
 │       └── Custom Layout & Telemetry Subheading Annotations
 │
 └── 2. Main Streamlit Component Renderer
-    └── render_moving_concierge_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
+    └── render_moving_concierge_tab(customer: Dict[str, Any], is_dual_fuel: bool) -> None
         ├── Section 1: Service Move Header Callout (Destination & Order #NI-MOVE-2026-742)
         ├── Section 2: 5-Stage Visual Activation Stepper
         │   └── Dynamic milestone state evaluator (Completed ✓ / Active 📍 / Pending ⏳)
@@ -59,8 +59,8 @@ The `create_technician_route_map` function provides dynamic, interactive geospat
 
 ### 1. Dual-Territory Geospatial Configurations
 ```python
-if is_nipsco:
-    # Gary / Merrillville, IN coordinates
+if is_dual_fuel:
+    # Gary, IN coordinates
     lats = [41.5300, 41.5550, 41.5934]
     lons = [-87.3300, -87.3500, -87.3464]
     stop_names = [
@@ -68,7 +68,7 @@ if is_nipsco:
         "Stop 2: 53rd Ave (In Progress - 2 Stops Away)",
         "Destination: 742 Evergreen Terrace (Your Residence - ETA 20 min)"
     ]
-    city_name = "Gary / Merrillville, IN"
+    city_name = "Gary, IN"
 else:
     # Columbus, OH coordinates
     lats = [39.9400, 39.9650, 39.9820]
@@ -140,7 +140,7 @@ st.session_state["c6_slot_select"]        # Active dropdown selection
 
 ## 🔌 6. Enterprise Integration Architecture (SAP IS-U, WFM, GIS, AMI)
 
-In production deployment, SmartConnect interfaces with NiSource's core enterprise platforms:
+In production deployment, SmartConnect interfaces with Apex Energy's core enterprise platforms:
 
 ```mermaid
 graph LR
@@ -168,7 +168,7 @@ graph LR
 {
   "transaction_id": "TXN-2026-MOVE-8819",
   "dispatch_reference": "SWAP-4410",
-  "operating_company": "NIPSCO",
+  "operating_company": "Apex Power & Gas",
   "service_order_id": "ORD-NI-MOVE-2026-742",
   "customer_account": "94210-9",
   "technician_id": "GT-4821",
@@ -208,11 +208,11 @@ def test_concept_6_smart_connect():
     assert TECHNICIAN_DISPATCH_INFO["stops_away"] == 2
     
     # 4. Verify Dual-Territory Plotly Map Generation
-    fig_map_in = create_technician_route_map(is_nipsco=True)
+    fig_map_in = create_technician_route_map(is_dual_fuel=True)
     assert fig_map_in is not None
     assert len(fig_map_in.data) == 3 # Line, Prior Stops, Destination
     
-    fig_map_oh = create_technician_route_map(is_nipsco=False)
+    fig_map_oh = create_technician_route_map(is_dual_fuel=False)
     assert fig_map_oh is not None
     assert len(fig_map_oh.data) == 3
     print("  [OK] Concept 6 Passed (5-Stage Stepper, Safety Checklist, Live GPS Route Map)")
@@ -226,4 +226,4 @@ python tests/test_all_concepts.py
 
 ---
 
-*NiSource SmartConnect™ Moving Concierge • Master Architecture & Technical Specification Guide • NiSource Customer Intelligence Suite v2.3.0*
+*Apex SmartConnect™ Moving Concierge • Master Architecture & Technical Specification Guide • Apex Customer Intelligence Suite v2.3.0*

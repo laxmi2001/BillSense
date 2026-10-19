@@ -1,6 +1,6 @@
 """
-NiSource BillSense - Dynamic Customer & 3-Month AMI Telemetry Generator
-Generates realistic dynamic customer accounts across NIPSCO and Columbia Gas territories,
+BillSense - Dynamic Customer & 3-Month AMI Telemetry Generator
+Generates realistic dynamic customer accounts across Apex Power and Columbia Gas territories,
 along with 3 months (90 days x 24 hours = 2,160 readings) of smart meter (AMI) telemetry.
 """
 
@@ -11,12 +11,12 @@ from typing import Dict, Any, List, Optional
 from src.config import OPERATING_TERRITORIES, get_fpl_annual
 from src.weather_service import generate_90day_temperature_series
 
-# Pre-seeded Diverse Customer Archetypes across NIPSCO and Columbia Gas
+# Pre-seeded Diverse Customer Archetypes across Apex Power and Columbia Gas
 BASE_CUSTOMER_SEEDS = [
     {
         "id": "CUST-IN-001",
         "name": "Marcus Vance",
-        "company": "NIPSCO",
+        "company": "APEX",
         "city": "Gary, IN",
         "zip": "46404",
         "fuel_type": "Dual Fuel (Gas & Electric)",
@@ -58,8 +58,8 @@ BASE_CUSTOMER_SEEDS = [
     {
         "id": "CUST-IN-003",
         "name": "David Miller",
-        "company": "NIPSCO",
-        "city": "Merrillville, IN",
+        "company": "APEX",
+        "city": "Gary, IN",
         "zip": "46410",
         "fuel_type": "Dual Fuel (Gas & Electric)",
         "has_dual_meters": True,
@@ -100,7 +100,7 @@ BASE_CUSTOMER_SEEDS = [
     {
         "id": "CUST-IN-005",
         "name": "Robert Chen",
-        "company": "NIPSCO",
+        "company": "APEX",
         "city": "Hammond, IN",
         "zip": "46320",
         "fuel_type": "Dual Fuel (Gas & Electric)",
@@ -169,11 +169,11 @@ def create_custom_customer(
     fpl_100 = get_fpl_annual(household_size)
     fpl_pct = round((annual_income / fpl_100) * 100, 1)
     
-    zip_code = "46404" if company == "NIPSCO" else "43215"
+    zip_code = "46404" if company == "APEX" else "43215"
     cust_id = f"CUST-CUSTOM-{np.random.randint(1000, 9999)}"
     
-    has_dual = (company == "NIPSCO" and "Electric" in fuel_type and "Gas" in fuel_type)
-    gas_meter = f"GMTR-{'IN' if company == 'NIPSCO' else 'OH'}-{np.random.randint(100000, 999999)}" if "Gas" in fuel_type else None
+    has_dual = (company == "APEX" and "Electric" in fuel_type and "Gas" in fuel_type)
+    gas_meter = f"GMTR-{'IN' if company == 'APEX' else 'OH'}-{np.random.randint(100000, 999999)}" if "Gas" in fuel_type else None
     elec_meter = f"EMTR-IN-{np.random.randint(100000, 999999)}" if "Electric" in fuel_type else None
     gas_sa = f"SA-GAS-{np.random.randint(10000, 99999)}" if gas_meter else None
     elec_sa = f"SA-ELEC-{np.random.randint(10000, 99999)}" if elec_meter else None
@@ -288,7 +288,7 @@ def generate_customer_ami_telemetry(
             day_elec_total += h_elec
             
             # Costs
-            if company_key == "NIPSCO":
+            if company_key == "APEX":
                 h_gas_cost = h_gas * (rates["gas"]["delivery_charge_per_therm"] + rates["gas"]["commodity_gcr_per_therm"] + rates["gas"]["regulatory_rider_per_therm"])
                 h_elec_cost = h_elec * (rates["electric"]["delivery_charge_per_kwh"] + rates["electric"]["fuel_cost_per_kwh"] + rates["electric"]["regulatory_rider_per_kwh"]) if "Electric" in customer["fuel_type"] else 0.0
             else:  # Columbia Gas

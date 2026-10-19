@@ -1,5 +1,5 @@
 """
-NiSource Customer Intelligence Suite – Concept 6: SmartConnect & Moving Concierge
+Customer Intelligence Suite – Concept 6: SmartConnect & Moving Concierge
 Module: src/moving_concierge.py
 
 Implements seamless service move transitions, 5-stage activation tracking,
@@ -25,13 +25,13 @@ from src.suite_shared import (
 # 1. Visual Route & Territory Map Helper
 # =============================================================================
 
-def create_technician_route_map(is_nipsco: bool) -> go.Figure:
+def create_technician_route_map(is_dual_fuel: bool = True) -> go.Figure:
     """
     Renders an interactive route map showing service technician en-route
     to the customer's move-in residence with prior completed stops.
     """
-    if is_nipsco:
-        # Gary / Merrillville, IN coordinates
+    if is_dual_fuel:
+        # Gary, IN coordinates
         lats = [41.5300, 41.5550, 41.5934]
         lons = [-87.3300, -87.3500, -87.3464]
         stop_names = [
@@ -40,7 +40,7 @@ def create_technician_route_map(is_nipsco: bool) -> go.Figure:
             "Destination: 742 Evergreen Terrace (Your Residence - ETA 20 min)"
         ]
         center_lat, center_lon = 41.56, -87.34
-        city_name = "Gary / Merrillville, IN"
+        city_name = "Gary, IN"
     else:
         # Columbus, OH coordinates
         lats = [39.9400, 39.9650, 39.9820]
@@ -118,11 +118,11 @@ def create_technician_route_map(is_nipsco: bool) -> go.Figure:
 # 2. Main Streamlit Component Renderer
 # =============================================================================
 
-def render_moving_concierge_tab(customer: Dict[str, Any], is_nipsco: bool) -> None:
+def render_moving_concierge_tab(customer: Dict[str, Any], is_dual_fuel: bool = True) -> None:
     """
-    Renders the complete Concept 6: NiSource SmartConnect & Moving Concierge view.
+    Renders the complete Concept 6: SmartConnect & Moving Concierge view.
     """
-    company_name = "NIPSCO" if is_nipsco else "Columbia Gas of Ohio"
+    company_name = "Apex Power & Gas" if is_dual_fuel else "Columbia Gas of Ohio"
     
     # State values
     checklist_state = st.session_state.get("c6_checklist", {item["id"]: item["checked"] for item in SAFETY_CHECKLIST_DEFAULTS})
@@ -262,7 +262,7 @@ def render_moving_concierge_tab(customer: Dict[str, Any], is_nipsco: bool) -> No
 
     with col_dispatch:
         st.markdown("#### 🚐 **Day-of-Service Live Technician ETA & Route Tracking**")
-        st.caption("Live GPS location of assigned NiSource field technician. Dynamic reschedule eliminates missed appointments.")
+        st.caption("Live GPS location of assigned field technician. Dynamic reschedule eliminates missed appointments.")
         
         disp = TECHNICIAN_DISPATCH_INFO
         
@@ -287,7 +287,7 @@ def render_moving_concierge_tab(customer: Dict[str, Any], is_nipsco: bool) -> No
         """, unsafe_allow_html=True)
         
         # Live interactive route map
-        fig_map = create_technician_route_map(is_nipsco)
+        fig_map = create_technician_route_map(is_dual_fuel)
         st.plotly_chart(fig_map, use_container_width=True, config={"displayModeBar": False})
         
         # Dynamic Route Reschedule & Swap
@@ -313,4 +313,4 @@ def render_moving_concierge_tab(customer: Dict[str, Any], is_nipsco: bool) -> No
                 st.rerun()
 
     st.markdown("---")
-    st.caption("NiSource SmartConnect™ Moving Concierge • Operating under Columbia Gas & NIPSCO In-Home Safety Inspection Protocol.")
+    st.caption("SmartConnect™ Moving Concierge • Operating under Columbia Gas & Apex Power In-Home Safety Inspection Protocol.")

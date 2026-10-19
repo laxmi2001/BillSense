@@ -1,24 +1,24 @@
-# NiSource BillSense & 360 Customer Intelligence Platform
+# Apex BillSense & 360 Customer Intelligence Platform
 
 [![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B.svg)](https://streamlit.io/)
 [![Plotly](https://img.shields.io/badge/Plotly-5.20%2B-3F4F75.svg)](https://plotly.com/)
 [![Status](https://img.shields.io/badge/Status-Production--Ready%20Demo-success.svg)]()
-[![Territory](https://img.shields.io/badge/Territory-NIPSCO%20%26%20Columbia%20Gas-004B87.svg)]()
+[![Territory](https://img.shields.io/badge/Territory-Apex%20%26%20Columbia%20Gas-004B87.svg)]()
 [![Test Suite](https://img.shields.io/badge/Tests-100%25%20Passing-brightgreen.svg)]()
 
-> **NiSource & TCS AI Ideathon Master Prototype**  
+> **Energy AI Ideathon Master Prototype**  
 > *"Transforming utility customer operations from reactive billing complaints and emergency calls into proactive, compassionate, and AI-guided energy intelligence."*
 
 > 📑 **Ideathon Presentation & Evaluation Documentation:**  
 > - 🏛️ **Judges' Executive Evaluation Dossiers (Tracked in `docs/` for Judges):**  
->   - [`docs/BILLSENSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/BILLSENSE_JUDGES_DOSSIER.md) *(Concept 3: Proactive Energy & Assistance Copilot)*  
->   - [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md) *(Concept 4: AccountHealth Guardian & True-Up Recalibration)*  
->   - [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md) *(Concept 5: AccountShield & ScamBuster Imposter Defense)*  
+>   - [`docs/BILLSENSE_JUDGES_DOSSIER.md`](docs/BILLSENSE_JUDGES_DOSSIER.md) *(Concept 3: Proactive Energy & Assistance Copilot)*  
+>   - [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md) *(Concept 4: AccountHealth Guardian & True-Up Recalibration)*  
+>   - [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md) *(Concept 5: AccountShield & ScamBuster Imposter Defense)*  
 > - 🎙️ **Presenter Notes & Playbooks (Private in `presenter_notes/`):**  
->   - [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md)  
->   - [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md)  
->   - [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md)  
+>   - [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md)  
+>   - [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md)  
+>   - [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md)  
 
 ---
 
@@ -26,17 +26,17 @@
 
 Historically, utility customers interact with their provider only during friction points: opening a shocking monthly bill 30 days after an extreme freeze, suspecting a billing or meter error, falling into arrears, falling prey to utility imposter scams, enduring moving friction, or worrying about gas odors.
 
-The **NiSource 360 Customer Intelligence & Safety Platform** unifies **Concepts 3, 4, 5, 6, and 7** from the NiSource AI Ideathon into a single, cohesive, production-grade utility portal. It leverages Smart Meter (AMI) hourly telemetry, thermal physics, live weather data, and proactive Generative AI to deliver continuous reassurance, safety, and financial control:
+The **Apex 360 Customer Intelligence & Safety Platform** unifies **Concepts 3, 4, 5, 6, and 7** from the Energy AI Ideathon into a single, cohesive, production-grade utility portal. It leverages Smart Meter (AMI) hourly telemetry, thermal physics, live weather data, and proactive Generative AI to deliver continuous reassurance, safety, and financial control:
 
 1. **📊 Concept 3: BillSense™ Proactive Energy Copilot (Overview)**
    - Dynamic multi-threshold monitoring (Early: >45%, Mid: >25%, Late: >15%) and real-time velocity crossing detection.
    - Customer-configurable monthly spending caps with automated overage alerts.
    - 30-day cumulative spend burn-rate trajectory Plotly chart with baseline and budget limit overlays.
-   - Independent commodity decomposition for NIPSCO dual-fuel (Gas Therms vs. Electric kWh) and Columbia Gas single-meter (CCF).
+   - Independent commodity decomposition for Apex dual-fuel (Gas Therms vs. Electric kWh) and Columbia Gas single-meter (CCF).
    - Interactive Plotly visualizations (dual-axis telemetry, cost waterfall, neighborhood peer benchmarks).
    - Multichannel proactive notifications (SMS, Email, Mobile Push).
    - Conversational AI Copilot with hourly diurnal leak verification.
-   - 1-click statutory assistance enrollment (Indiana EAP, NIPSCO Hardship, Ohio PIPP Plus, HEAP, WarmChoice).
+   - 1-click statutory assistance enrollment (Indiana EAP, Apex Hardship, Ohio PIPP Plus, HEAP, WarmChoice).
 2. **💳 Concept 4: AccountHealth & Financial Guardian**
    - Real-time Account Health Score (0–100) based on on-time payments, AMI variance, and baseload stability.
    - Autonomous 3-tier payment cure engine (Split Due Date, 14-Day Winter Hold, Relief Hold) with instant credit restoration ($58 \rightarrow 88$).
@@ -60,7 +60,7 @@ The **NiSource 360 Customer Intelligence & Safety Platform** unifies **Concepts 
 ## 🏛️ System Architecture
 
 ```
-                                [NiSource Enterprise Core]
+                                [Apex Enterprise Core]
                                             │
                ┌────────────────────────────┼────────────────────────────┐
                ▼                            ▼                            ▼
@@ -91,13 +91,13 @@ BillSense Copilot    Financial Guardian  & ScamBuster        Moving Concierge   
 - **Dynamic Multi-Threshold & Velocity Crossing Engine:** Evaluates daily AMI burn rate with staged thresholds (Early Cycle Days 1–9: $>45\%$, Mid-Cycle Days 10–20: $>25\%$, Late-Cycle Days 21–28: $>15\%$) to trigger alerts the moment surges occur rather than waiting for Day 16.
 - **Personal Monthly Budget Cap Setting:** Allows customers/operators to configure a custom monthly spending limit (e.g. $\$220.00$) with real-time breach detection and proactive mitigation pathways.
 - **30-Day Cumulative Trajectory Burn-Rate Chart:** Interactive Plotly visualization showing actual spend to date, projected month-end bill, historical baseline pace, personal budget cap line, and breach day callouts.
-- **Dual-Commodity Disaggregation:** Demonstrates independent gas heating surges vs. electric baseload for NIPSCO, or gas distribution for Columbia Gas.
+- **Dual-Commodity Disaggregation:** Demonstrates independent gas heating surges vs. electric baseload for Apex Power & Gas, or gas distribution for Columbia Gas.
 - **Interactive Plotly Visualizations:**
   - Dual-axis consumption vs. ambient temperature with spline interpolation and danger bands ($<32^\circ\text{F}$ freeze, $>85^\circ\text{F}$ cooling).
   - Cost driver waterfall decomposition (Baseline $\rightarrow$ Weather Surge $\rightarrow$ Baseload Variance $\rightarrow$ Projected Statement).
   - Neighborhood peer benchmarking and 12-month levelized budget smoothing.
 - **Multi-Model Copilot Reasoning:** Zero-latency built-in engine, local Ollama (`llama-3.2:3b`), or OpenAI proxy.
-- **1-Click Official Assistance:** Pre-screens eligibility for Indiana (EAP, NIPSCO Hardship) and Ohio (PIPP Plus, HEAP, WarmChoice) with instant confirmation certificates and disconnection moratorium holds.
+- **1-Click Official Assistance:** Pre-screens eligibility for Indiana (EAP, Apex Hardship) and Ohio (PIPP Plus, HEAP, WarmChoice) with instant confirmation certificates and disconnection moratorium holds.
 
 ### 💳 Concept 4: AccountHealth Guardian (`src/account_health.py`)
 - **Real-Time Health Scoring (0–100):** Visual circular score meter evaluating on-time history, seasonal bill variance, and baseload trends.
@@ -223,12 +223,12 @@ http://localhost:8501
 BillSense/
 ├── app.py                             # Master application integrating Concepts 3–7 with Untitled UI sidebar
 ├── app_concept3_pure.py               # Pristine standalone runner for Concept 3 baseline
-├── nisource_suite.py                  # Multi-concept executive runner
+├── energy_suite.py                  # Multi-concept executive runner
 ├── requirements.txt                   # Production dependency manifest
 ├── README.md                          # Master documentation, architecture & pitch guide
 ├── PROGRESS_TRACKER.md                # Real-time implementation and verification log
 ├── INTEGRATION_ROADMAP.md             # Multi-concept architectural specification
-├── NiSource_AI_Ideathon_proposals.md  # Original 7-concept ideathon proposal document
+├── AI_Ideathon_proposals.md  # Original 7-concept ideathon proposal document
 ├── Keys.txt                           # Optional API key storage
 ├── docs/                             # Judges' Executive Evaluation Dossiers (Public & Tracked in Git)
 │   ├── BILLSENSE_JUDGES_DOSSIER.md
@@ -251,7 +251,7 @@ BillSense/
 │   └── test_all_concepts.py           # Automated test harness for Concepts 3, 4, 5, 6, and 7
 └── src/
     ├── __init__.py                    # Module namespace package
-    ├── config.py                      # NiSource brand colors, rate tariffs, FPL & SMI data
+    ├── config.py                      # Apex Energy brand colors, rate tariffs, FPL & SMI data
     ├── weather_service.py             # Open-Meteo live API + scenario temperature generator
     ├── data_generator.py              # Customer roster, building thermal model & AMI telemetry
     ├── forecaster.py                  # Mid-cycle bill shock projection & proactive alert payloads
@@ -271,11 +271,11 @@ BillSense/
 
 | Concept / Innovation | 🏛️ Judges' Executive Evaluation Dossier (Tracked in `docs/`) | 🎙️ Presenter Notes & Cue Cards (`presenter_notes/` - Gitignored) | 📘 Master Architecture & Module Guide (`presenter_notes/` - Gitignored) |
 | :--- | :--- | :--- | :--- |
-| **Concept 3: BillSense™ Copilot** | [`docs/BILLSENSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/BILLSENSE_JUDGES_DOSSIER.md) | [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/BILLSENSE_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_MODULE_GUIDE.md) |
-| **Concept 4: AccountHealth Guardian** | [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md) | [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md) |
-| **Concept 5: AccountShield & ScamBuster** | [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md) | [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md) |
-| **Concept 6: SmartConnect Moving Concierge** | [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/SMARTCONNECT_JUDGES_DOSSIER.md) | [`presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/SMARTCONNECT_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/SMARTCONNECT_MODULE_GUIDE.md) |
-| **Concept 7: HomePulse Continuous Safety** | [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/HOMEPULSE_JUDGES_DOSSIER.md) | [`presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/HOMEPULSE_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/HOMEPULSE_MODULE_GUIDE.md) |
+| **Concept 3: BillSense™ Copilot** | [`docs/BILLSENSE_JUDGES_DOSSIER.md`](docs/BILLSENSE_JUDGES_DOSSIER.md) | [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/BILLSENSE_MODULE_GUIDE.md`](presenter_notes/BILLSENSE_MODULE_GUIDE.md) |
+| **Concept 4: AccountHealth Guardian** | [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md) | [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md`](presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md) |
+| **Concept 5: AccountShield & ScamBuster** | [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md) | [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md`](presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md) |
+| **Concept 6: SmartConnect Moving Concierge** | [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](docs/SMARTCONNECT_JUDGES_DOSSIER.md) | [`presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md`](presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/SMARTCONNECT_MODULE_GUIDE.md`](presenter_notes/SMARTCONNECT_MODULE_GUIDE.md) |
+| **Concept 7: HomePulse Continuous Safety** | [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](docs/HOMEPULSE_JUDGES_DOSSIER.md) | [`presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md) | [`presenter_notes/HOMEPULSE_MODULE_GUIDE.md`](presenter_notes/HOMEPULSE_MODULE_GUIDE.md) |
 
 ---
 
@@ -294,7 +294,7 @@ BillSense/
 ### Minute 3: Security Defense & ScamBuster (Concept 5)
 - **Problem:** Seniors and vulnerable residents are targeted by utility disconnection scams and credential theft.
 - **Action:** Click **🛡️ AccountShield & ScamBuster** in the sidebar.
-- **Demo:** Highlight the **Live Security Audit Timeline** flagging a Geo-IP anomaly from Ashburn, VA. Click **Not Me – 1-Click Rollback** to immediately lock the session and restore settings. In the **ScamBuster AI Copilot**, test the sample threat: *"NIPSCO shutoff in 30 minutes, pay via Zelle"* $\rightarrow$ show the immediate **🚨 High-Risk Imposter Scam Verdict**.
+- **Demo:** Highlight the **Live Security Audit Timeline** flagging a Geo-IP anomaly from Ashburn, VA. Click **Not Me – 1-Click Rollback** to immediately lock the session and restore settings. In the **ScamBuster AI Copilot**, test the sample threat: *"Apex Power & Gas shutoff in 30 minutes, pay via Zelle"* $\rightarrow$ show the immediate **🚨 High-Risk Imposter Scam Verdict**.
 
 ### Minute 4: Frictionless Moving Concierge (Concept 6)
 - **Problem:** Relocations cause billing overlap, missed gas relights, and technician arrival uncertainty.
@@ -313,8 +313,8 @@ BillSense/
 | Version | Target Components | Description of Updates |
 | :---: | :--- | :--- |
 | **v1.0.0** | `src/`, `app.py` | Complete base implementation of Concept 3 (3-month AMI generation, Day 16 forecaster, assistance screener, Smart Built-in Copilot). |
-| **v1.1.0** | `src/data_generator.py`, `src/forecaster.py` | Dual-Meter Architecture Integration: Distinct Gas (`GMTR-IN-...`) and Electric (`EMTR-IN-...`) smart meters for NIPSCO. |
-| **v1.4.0** | `app.py` | NIPSCO Official Portal Layout: 24/7 hotline ribbon, branded navbar, breadcrumb trail, and 4-column corporate footer. |
+| **v1.1.0** | `src/data_generator.py`, `src/forecaster.py` | Dual-Meter Architecture Integration: Distinct Gas (`GMTR-IN-...`) and Electric (`EMTR-IN-...`) smart meters for Apex Power & Gas. |
+| **v1.4.0** | `app.py` | Apex Power & Gas Official Portal Layout: 24/7 hotline ribbon, branded navbar, breadcrumb trail, and 4-column corporate footer. |
 | **v1.5.0** | `app.py` | Integrated header account switcher, modal customer profile synthesis, and embedded weather popover. |
 | **v2.0.0** | `src/`, `tests/` | **Multi-Concept Expansion (Concepts 4–7):** Built AccountHealth Guardian, AccountShield & ScamBuster, SmartConnect Moving Concierge, HomePulse Continuous Safety Hub, and master verification suite. |
 | **v2.1.0** | `app.py` | **Untitled UI Modern In-Page Sticky Sidebar:** Replaced collapsible drawer with permanent in-page sticky navigation card (`st.columns`), eliminating disappearing sidebar glitches. Segregated Concept 3 into 4 sub-tabs under Overview. |
@@ -323,4 +323,4 @@ BillSense/
 ---
 
 ## 📄 License & Attribution
-Developed for the **NiSource & TCS AI Ideathon**. Designed specifically for NiSource operating companies (**Columbia Gas of Ohio** and **NIPSCO**). All rights reserved.
+Developed for the **Energy AI Ideathon**. Designed specifically for Apex Energy operating companies (**Columbia Gas of Ohio** and **Apex Power & Gas**). All rights reserved.

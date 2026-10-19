@@ -1,4 +1,4 @@
 """
-NiSource BillSense - Core Package
+BillSense - Core Package
 """
 __version__ = "1.0.0"

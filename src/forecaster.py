@@ -1,5 +1,5 @@
 """
-NiSource BillSense - Dynamic Multi-Threshold Monitoring & Bill Shock Forecaster
+BillSense - Dynamic Multi-Threshold Monitoring & Bill Shock Forecaster
 Calculates mid-cycle projections, continuous threshold-crossing triggers,
 customer budget cap tracking, and multi-channel proactive notifications.
 """
@@ -30,7 +30,7 @@ def calculate_mid_cycle_forecast(
     
     customer = telemetry["customer"]
     company_key = customer["company"]
-    company_info = OPERATING_TERRITORIES[company_key]
+    company_info = OPERATING_TERRITORIES.get(company_key, OPERATING_TERRITORIES.get("APEX"))
     rates = company_info["rates"]
     df_daily = telemetry["daily_df"]
     
@@ -63,7 +63,7 @@ def calculate_mid_cycle_forecast(
     def compute_gas_cost(gas_vol: float) -> Dict[str, float]:
         if "Gas" not in customer["fuel_type"] or gas_vol <= 0:
             return {"fixed_charge": 0.0, "delivery_charge": 0.0, "commodity_supply": 0.0, "regulatory_riders": 0.0, "taxes": 0.0, "total": 0.0}
-        if company_key == "NIPSCO":
+        if company_key == "APEX":
             r_gas = rates["gas"]
             fixed = r_gas["customer_charge"]
             delivery = gas_vol * r_gas["delivery_charge_per_therm"]
@@ -375,27 +375,27 @@ def calculate_mid_cycle_forecast(
         conservation_tip = "Adjust your nighttime heating thermostat by 3°F to save up to $18 before the cycle closes."
         
     # Notification Payloads (Dynamic & Mode-Aware)
-    company_name_short = "NIPSCO" if company_key == "NIPSCO" else "Columbia Gas"
+    company_name_short = "Apex Power" if company_key == "APEX" else "Columbia Gas"
     
     if budget_is_alert and custom_budget_cap is not None:
         sms_text = (
             f"🚨 {company_name_short} Budget Alert: Your projected bill for cycle ending "
             f"{(pd.to_datetime('today') + pd.Timedelta(days=days_remaining)).strftime('%b %d')} is ${projected_total:.2f}, "
             f"trending ${budget_breach_amount:.2f} over your ${custom_budget_cap:.2f} budget cap due to {weather_driver_phrase}. "
-            f"Tap to view options & lock levelized billing: billsense.nisource.com/c/{customer['id']}"
+            f"Tap to view options & lock levelized billing: billsense.utility.com/c/{customer['id']}"
         )
     elif first_threshold_breach_day is not None and first_threshold_breach_day < eval_day:
         sms_text = (
             f"🚨 {company_name_short} Velocity Alert: Bill trending +{shock_pct}% above baseline detected on Cycle Day {first_threshold_breach_day} of 30 "
             f"(Threshold: {shock_threshold_pct}%). Projected statement: ${projected_total:.2f}. "
-            f"{days_remaining} days remaining to mitigate: billsense.nisource.com/c/{customer['id']}"
+            f"{days_remaining} days remaining to mitigate: billsense.utility.com/c/{customer['id']}"
         )
     else:
         sms_text = (
             f"🚨 {company_name_short} Proactive Alert: Your projected bill for cycle ending "
             f"{(pd.to_datetime('today') + pd.Timedelta(days=days_remaining)).strftime('%b %d')} is ${projected_total:.2f} "
             f"({'+' if shock_pct > 0 else ''}{shock_pct}% vs normal ${baseline_total:.2f}) due to {weather_driver_phrase}. "
-            f"Tap here to explore $0-down relief: billsense.nisource.com/c/{customer['id']}"
+            f"Tap here to explore $0-down relief: billsense.utility.com/c/{customer['id']}"
         )
     
     budget_email_line = f"\n• Personal Monthly Budget Cap: ${custom_budget_cap:.2f} (Status: +${budget_breach_amount:.2f} Over Budget)" if (budget_is_alert and custom_budget_cap is not None) else ""

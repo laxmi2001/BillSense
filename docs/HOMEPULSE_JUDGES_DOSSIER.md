@@ -1,8 +1,8 @@
-# NiSource HomePulse™ Continuous Safety Hub: Executive Evaluation Dossier
+# Apex HomePulse™ Continuous Safety Hub: Executive Evaluation Dossier
 ## 22-Hour Continuous Gas Flow Anomaly Detection, Guided Odor Triage, Infrastructure Transparency & AI Meter Dial OCR
 
-> **Competition / Review Track:** NiSource & TCS AI Ideathon — Customer Safety, Grid Resiliency & Operational Excellence  
-> **Target Utilities:** Northern Indiana Public Service Company (NIPSCO) & Columbia Gas of Ohio (3.3M Customers)  
+> **Competition / Review Track:** Energy AI Ideathon — Customer Safety, Grid Resiliency & Operational Excellence  
+> **Target Utilities:** Apex Power & Gas & Columbia Gas of Ohio (3.3M Customers)  
 > **System Classification:** Autonomous Natural Gas Safety Intelligence, Emergency Triage & Asset Transparency Engine  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Document Purpose:** Formal Evaluation Brief for Judges & Executive Leadership Panel
@@ -15,7 +15,7 @@
 Natural gas distribution is the lifeblood of Midwestern winter heating, but gas safety anomalies carry high stakes. In conventional utility operations, consumption data is aggregated and inspected only once every 30 days when generating the monthly bill:
 1. **The Undetected Sub-Dial Leak & Runaway Appliance:** A hairline crack in an interior gas pipe, a stuck water heater temperature and pressure (T&P) relief valve, or a malfunctioning space heater burns gas uninterrupted at $\sim 0.38\text{ CCF/hour}$. Over a single month, this silent runaway condition wastes **273.6 CCF** (over **$380.00 in unbudgeted charges**), while creating dangerous risks of carbon monoxide accumulation, structure fire, or catastrophic explosion.
 2. **Panic-Driven Call Center Surges During Odor Incidents:** When customers suspect an odor, panic causes dangerous behaviors (e.g., flipping electric light switches or using landlines inside the dwelling, creating ignition sparks). Conversely, unsure residents often delay reporting for hours. Call centers receive over **120,000 gas odor inquiries annually**, many of which are non-gas odors (sewer, decaying vegetation) that tie up critical 911/emergency dispatch lines.
-3. **Neighborhood Construction Anxiety:** NiSource invests hundreds of millions annually replacing vintage bare-steel and cast-iron mains with modern polyethylene pipe under federal PHMSA mandates. However, untracked backhoes and trenching crews outside residential homes spark acute neighborhood panic (*"Is there a gas leak on my street?"*), flooding local dispatch desks.
+3. **Neighborhood Construction Anxiety:** Apex Energy invests hundreds of millions annually replacing vintage bare-steel and cast-iron mains with modern polyethylene pipe under federal PHMSA mandates. However, untracked backhoes and trenching crews outside residential homes spark acute neighborhood panic (*"Is there a gas leak on my street?"*), flooding local dispatch desks.
 4. **The Estimated Billing Friction Trap:** Inaccessible meters (locked gates, snowdrifts, protective pets) force utilities to generate estimated bills. When the true reading occurs, customers experience billing whiplash, triggering formal regulatory complaints (IURC/PUCO) and requiring manual off-cycle reread truck rolls ($65.00 to $85.00 each).
 
 ```
@@ -25,8 +25,8 @@ Continuous Interior Leak ──▶ 30-Day Monthly Billing Blindspot ──▶ $4
 
 ---
 
-### The Innovation: NiSource HomePulse™ Continuous Safety Hub
-**NiSource HomePulse™ Continuous Safety Hub** transforms the smart meter (AMI) into an active, round-the-clock safety sentinel:
+### The Innovation: Apex HomePulse™ Continuous Safety Hub
+**Apex HomePulse™ Continuous Safety Hub** transforms the smart meter (AMI) into an active, round-the-clock safety sentinel:
 - **22-Hour Continuous AMI Gas Flow Anomaly Detector:** Continuously monitors hourly smart meter intervals over a rolling 72-hour window. Detects the definitive physical signature of a leak or runaway appliance: **the complete absence of normal diurnal cycling** (furnace firing and shutting off). Identifies flatline consumption during overnight minimum baseload hours (1:00 AM – 5:00 AM) and issues real-time proactive safety warnings.
 - **Guided Safety & Emergency Diagnostic Protocol:** An interactive, evidence-based triage decision tree. Immediately screens for mercaptan odorant (*"Do you smell rotten eggs?"*). If affirmative, it triggers an emergency evacuation command, inhibits dangerous indoor electrical actions, and dispatches an emergency crew (`#CREW-GAS-911`) with priority sirens. If negative, it routes the customer to structured appliance troubleshooting and schedules priority daytime inspections.
 - **Neighborhood Pipeline Modernization Radar:** A hyper-local infrastructure transparency feed displaying active, upcoming, and completed capital replacement projects within a 1.5-mile radius, detailing contractor names, timelines, and exact customer impact (*"Zero service interruption. Street shoulder work only"*).
@@ -98,7 +98,7 @@ Natural gas (methane, $\text{CH}_4$) is naturally colorless and odorless. Regula
 ## 💻 System Capabilities & Interactive Components
 
 ```
-NiSource HomePulse™ Continuous Safety Hub Interface
+Apex HomePulse™ Continuous Safety Hub Interface
 ├── Section 1: ⚠️ High-Urgency Continuous Flow Anomaly Banner
 │   ├── Anomaly Detection Headline (22 Consecutive Hours Detected)
 │   ├── Smart Meter Hourly Burn Telemetry (~0.38 CCF/hour)
@@ -135,7 +135,7 @@ NiSource HomePulse™ Continuous Safety Hub Interface
 
 ## 💰 Quantified Enterprise Business Case & ROI
 
-The business value of NiSource HomePulse™ is modeled across NiSource’s gas customer base of **3.3 million meters**:
+The business value of Apex HomePulse™ is modeled across Apex Energy’s gas customer base of **3.3 million meters**:
 
 | Strategic Value Driver | Baseline Traditional Metric | HomePulse™ Optimized Metric | Annual Enterprise Impact |
 | :--- | :--- | :--- | :--- |
@@ -169,8 +169,8 @@ HomePulse adheres to federal and state utility mandates governing pipeline safet
 | **2. Technical Depth & Robustness** | **10 / 10** | High-performance Plotly interval bar charts, flatline noise-injection algorithms, dual-path state-driven triage trees, and 4-dial clockwork OCR plausibility logic. |
 | **3. Measurable ROI & Utility Economics** | **10 / 10** | Quantified **$4.39M annual enterprise impact** ($2.36M in avoided reread truck rolls + $922K in contact center call deflection + $1.1M in fuel waste recovery). |
 | **4. Operational Feasibility & Compliance** | **10 / 10** | 100% compliant with PHMSA Title 49 CFR Part 192, NFPA 54, IURC 170 IAC 5-1, and PUCO Chapter 4901:1-13 standards; direct enhancement of public safety. |
-| **5. NiSource Multi-Territory Readiness** | **10 / 10** | Seamlessly maps localized 24/7 hotlines, regulatory bodies, and emergency response teams for both NIPSCO (Indiana) and Columbia Gas (Ohio). |
+| **5. Apex Energy Multi-Territory Readiness** | **10 / 10** | Seamlessly maps localized 24/7 hotlines, regulatory bodies, and emergency response teams for both Apex Power & Gas (Indiana) and Columbia Gas (Ohio). |
 
 ---
 
-*NiSource HomePulse™ Continuous Safety Hub • Operating under PHMSA Title 49 CFR Part 192 & NiSource Integrity Management Protocol • NiSource Customer Intelligence Suite v2.3.0*
+*Apex HomePulse™ Continuous Safety Hub • Operating under PHMSA Title 49 CFR Part 192 & Pipeline Integrity Management Protocol • Apex Customer Intelligence Suite v2.3.0*

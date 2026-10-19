@@ -1,7 +1,7 @@
 """
-NiSource BillSense – Proactive Bill Shock & Energy Assistance Copilot
-NiSource & TCS AI Ideathon Functional Prototype
-Operating Companies: NIPSCO (Northern Indiana) & Columbia Gas (Ohio)
+BillSense – Proactive Bill Shock & Energy Assistance Copilot
+Energy Customer Intelligence Platform Prototype
+Operating Companies: Apex Power & Gas (Dual-Fuel) & Columbia Gas (Ohio)
 """
 
 import streamlit as st
@@ -35,13 +35,13 @@ from src.ui_components import (
 # Streamlit Page Setup & Styling
 # -------------------------------------------------------------
 st.set_page_config(
-    page_title="NiSource BillSense | Proactive Energy Copilot",
+    page_title="BillSense | Proactive Energy Copilot",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
 
-# Custom CSS for Authentic NIPSCO Website / Customer Portal UI
+# Custom CSS for Customer Portal UI
 st.markdown("""
 <style>
     /* -------------------------------------------------------------
@@ -183,7 +183,7 @@ st.markdown("""
         color: #004B87 !important;
     }
 
-    /* Active tab gets ONLY clean NIPSCO Blue bottom line */
+    /* Active tab gets ONLY clean Brand Blue bottom line */
     .stTabs button[data-baseweb="tab"][aria-selected="true"] {
         color: #004B87 !important;
         background-color: #EFF6FF !important;
@@ -281,9 +281,9 @@ st.markdown("""
     }
     
     /* -------------------------------------------------------------
-       NIPSCO HEADER & HERO ACCOUNT CARD
+       PORTAL HEADER & HERO ACCOUNT CARD
        ------------------------------------------------------------- */
-    .nipsco-topbar {
+    .portal-topbar {
         background-color: #002D54 !important;
         color: #E2E8F0 !important;
         padding: 7px 20px !important;
@@ -294,32 +294,32 @@ st.markdown("""
         border-radius: 8px 8px 0 0 !important;
         border-bottom: 1px solid rgba(255,255,255,0.1) !important;
     }
-    .nipsco-parent-tag {
+    .portal-parent-tag {
         font-weight: 700 !important;
         letter-spacing: 0.5px !important;
         color: #93C5FD !important;
     }
-    .nipsco-hotline {
+    .portal-hotline {
         color: #FDE047 !important;
         font-weight: 600 !important;
     }
-    .nipsco-top-link {
+    .portal-top-link {
         color: #E2E8F0 !important;
         text-decoration: none !important;
     }
-    .nipsco-top-link:hover {
+    .portal-top-link:hover {
         color: #FFFFFF !important;
         text-decoration: underline !important;
     }
     
     /* -------------------------------------------------------------
-       NIPSCO NAVBAR & HEADER DROPDOWN (ELEVATED "POP-UP" VISUAL LOOK)
+       PORTAL NAVBAR & HEADER DROPDOWN (ELEVATED "POP-UP" VISUAL LOOK)
        ------------------------------------------------------------- */
-    div[data-testid="stHorizontalBlock"]:has(.nipsco-popup-dropdown) {
+    div[data-testid="stHorizontalBlock"]:has(.portal-popup-dropdown) {
         align-items: center !important;
     }
 
-    div[data-testid="stHorizontalBlock"]:has(.nipsco-navbar-left) {
+    div[data-testid="stHorizontalBlock"]:has(.portal-navbar-left) {
         background-color: #FFFFFF !important;
         padding: 8px 22px !important;
         border-bottom: 3px solid #004B87 !important;
@@ -329,18 +329,18 @@ st.markdown("""
         border-radius: 0 !important;
     }
     
-    .nipsco-navbar-left {
+    .portal-navbar-left {
         display: flex !important;
         align-items: center !important;
         gap: 28px !important;
     }
-    .nipsco-nav-menu {
+    .portal-nav-menu {
         display: flex !important;
         align-items: center !important;
         gap: 22px !important;
         flex-wrap: wrap !important;
     }
-    .nipsco-nav-link {
+    .portal-nav-link {
         font-size: 13.5px !important;
         font-weight: 600 !important;
         color: #374151 !important;
@@ -348,7 +348,7 @@ st.markdown("""
         text-decoration: none !important;
         white-space: nowrap !important;
     }
-    .nipsco-nav-link-active {
+    .portal-nav-link-active {
         color: #004B87 !important;
         border-bottom: 3px solid #0072CE !important;
         padding-bottom: 5px !important;
@@ -358,16 +358,16 @@ st.markdown("""
        ELEVATED "POP-UP" VISUAL LOOK FOR BOTH DROPDOWNS
        (Customer Profile & Weather Simulation Dropdowns)
        ------------------------------------------------------------- */
-    .nipsco-popup-dropdown {
+    .portal-popup-dropdown {
         display: flex !important;
         justify-content: flex-end !important;
         width: 100% !important;
     }
-    .nipsco-popup-dropdown div[data-testid="stSelectbox"] {
+    .portal-popup-dropdown div[data-testid="stSelectbox"] {
         margin-bottom: 0 !important;
         width: 100% !important;
     }
-    .nipsco-popup-dropdown div[data-baseweb="select"] > div {
+    .portal-popup-dropdown div[data-baseweb="select"] > div {
         background: #FFFFFF !important;
         border: 1.5px solid #0072CE !important;
         border-radius: 22px !important;
@@ -382,18 +382,18 @@ st.markdown("""
         padding-left: 14px !important;
         padding-right: 10px !important;
     }
-    .nipsco-popup-dropdown div[data-baseweb="select"] > div:hover {
+    .portal-popup-dropdown div[data-baseweb="select"] > div:hover {
         border-color: #003366 !important;
         background-color: #F8FAFC !important;
         box-shadow: 0 6px 18px rgba(0, 75, 135, 0.24), 0 2px 5px rgba(0, 0, 0, 0.1) !important;
         transform: translateY(-1.5px) !important;
     }
-    .nipsco-popup-dropdown div[data-baseweb="select"] * {
+    .portal-popup-dropdown div[data-baseweb="select"] * {
         color: #004B87 !important;
         font-weight: 700 !important;
         font-size: 13px !important;
     }
-    .nipsco-popup-dropdown div[data-baseweb="select"] svg {
+    .portal-popup-dropdown div[data-baseweb="select"] svg {
         fill: #0072CE !important;
     }
 
@@ -422,7 +422,7 @@ st.markdown("""
     }
 
     /* Breadcrumbs Bar Row with Directly Stacked Weather Dropdown Below Profile */
-    div[data-testid="stHorizontalBlock"]:has(.nipsco-breadcrumbs-container) {
+    div[data-testid="stHorizontalBlock"]:has(.portal-breadcrumbs-container) {
         background-color: #EAEEF3 !important;
         padding: 6px 18px !important;
         border-radius: 0 0 6px 6px !important;
@@ -431,17 +431,17 @@ st.markdown("""
         align-items: center !important;
         margin-bottom: 18px !important;
     }
-    .nipsco-breadcrumbs-container {
+    .portal-breadcrumbs-container {
         font-size: 12px !important;
         color: #64748B !important;
     }
-    .nipsco-breadcrumbs-container a {
+    .portal-breadcrumbs-container a {
         color: #004B87 !important;
         text-decoration: none !important;
         font-weight: 500 !important;
     }
 
-    .nipsco-account-card {
+    .portal-account-card {
         background-color: #FFFFFF !important;
         border: 1px solid #D8DFE6 !important;
         border-left: 6px solid #004B87 !important;
@@ -456,7 +456,7 @@ st.markdown("""
         gap: 16px !important;
         color: #334155 !important;
     }
-    .official-nipsco-badge {
+    .official-portal-badge {
         background-color: #004B87 !important;
         color: #FFFFFF !important;
         padding: 3px 10px !important;
@@ -468,8 +468,8 @@ st.markdown("""
         line-height: 1.4 !important;
         box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
     }
-    .official-nipsco-badge,
-    .official-nipsco-badge * {
+    .official-portal-badge,
+    .official-portal-badge * {
         color: #FFFFFF !important;
     }
     .nac-ami-status {
@@ -868,9 +868,9 @@ st.markdown("""
     }
 
     /* -------------------------------------------------------------
-       NIPSCO FOOTER (HIGH CONTRAST ON DARK NAVY)
+       PORTAL FOOTER (HIGH CONTRAST ON DARK NAVY)
        ------------------------------------------------------------- */
-    .nipsco-portal-footer {
+    .portal-portal-footer {
         background-color: #002D54 !important;
         color: #E2E8F0 !important;
         padding: 36px 26px 24px 26px !important;
@@ -879,13 +879,13 @@ st.markdown("""
         font-size: 13px !important;
         box-shadow: 0 4px 12px rgba(0, 45, 84, 0.15) !important;
     }
-    .nipsco-portal-footer,
-    .nipsco-portal-footer p,
-    .nipsco-portal-footer div,
-    .nipsco-portal-footer span {
+    .portal-portal-footer,
+    .portal-portal-footer p,
+    .portal-portal-footer div,
+    .portal-portal-footer span {
         color: #CBD5E1 !important;
     }
-    .nipsco-portal-footer h4,
+    .portal-portal-footer h4,
     .npf-col h4 {
         color: #FFFFFF !important;
         font-size: 14px !important;
@@ -906,7 +906,7 @@ st.markdown("""
         margin: 0 !important;
     }
     .npf-col li,
-    .nipsco-portal-footer li {
+    .portal-portal-footer li {
         margin-bottom: 10px !important;
         color: #E2E8F0 !important;
         font-size: 13px !important;
@@ -933,18 +933,18 @@ st.markdown("""
         font-weight: 600 !important;
     }
     .npf-col a,
-    .nipsco-portal-footer a {
+    .portal-portal-footer a {
         color: #93C5FD !important;
         text-decoration: none !important;
         transition: color 0.15s ease !important;
     }
     .npf-col a:hover,
-    .nipsco-portal-footer a:hover {
+    .portal-portal-footer a:hover {
         color: #FFFFFF !important;
         text-decoration: underline !important;
     }
     .npf-bottom,
-    .nipsco-portal-footer .npf-bottom {
+    .portal-portal-footer .npf-bottom {
         border-top: 1px solid rgba(255,255,255,0.18) !important;
         padding-top: 18px !important;
         margin-top: 16px !important;
@@ -956,7 +956,7 @@ st.markdown("""
         gap: 10px !important;
     }
     .npf-bottom div,
-    .nipsco-portal-footer .npf-bottom div {
+    .portal-portal-footer .npf-bottom div {
         color: #CBD5E1 !important;
     }
 </style>
@@ -1027,11 +1027,11 @@ def render_synthesis_modal():
             new_name = st.text_input("Account Holder Name:", value="Jordan Hayes")
             new_comp = st.selectbox(
                 "Operating Utility Company:",
-                ["NIPSCO", "COLUMBIA_GAS"],
-                format_func=lambda x: "NIPSCO (Northern Indiana Dual-Fuel)" if x == "NIPSCO" else "Columbia Gas of Ohio (Natural Gas Only)"
+                ["APEX", "COLUMBIA_GAS"],
+                format_func=lambda x: "Apex Power & Gas (Dual-Fuel Division)" if x == "APEX" else "Columbia Gas of Ohio (Natural Gas Only)"
             )
-            new_city = "Gary, IN" if new_comp == "NIPSCO" else "Columbus, OH"
-            new_fuel = "Dual Fuel (Gas & Electric)" if new_comp == "NIPSCO" else "Natural Gas Distribution"
+            new_city = "Gary, IN" if new_comp == "APEX" else "Columbus, OH"
+            new_fuel = "Dual Fuel (Gas & Electric)" if new_comp == "APEX" else "Natural Gas Distribution"
             new_sqft = st.slider("Home Square Footage:", min_value=900, max_value=4500, value=2100, step=50, help="Conditioned floor area affecting thermal heating/cooling degree load.")
             new_insul = st.selectbox("Building Envelope & Insulation:", [
                 "Poor / Vintage 1968 (Drafty, High Heat Loss)",
@@ -1082,12 +1082,12 @@ def render_synthesis_modal():
 # -------------------------------------------------------------
 with st.sidebar:
     st.image(
-        "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/nipsco-logo.png",
+        "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/portal-logo.png",
         width=170
     )
     st.markdown("""
     <div style="margin-top:-8px; margin-bottom:12px;">
-        <span style="font-size:11px; font-weight:700; color:#004B87; text-transform:uppercase; letter-spacing:0.5px;">A NISOURCE COMPANY</span>
+        <span style="font-size:11px; font-weight:700; color:#004B87; text-transform:uppercase; letter-spacing:0.5px;">REGULATED ENERGY UTILITY</span>
         <div style="font-size:15px; font-weight:700; color:#002D54; margin-top:2px;">BillSense™ Copilot Portal</div>
         <div style="font-size:12px; color:#64748B;">Executive & CSR Demonstration Controls</div>
     </div>
@@ -1168,19 +1168,19 @@ else:  # polar_vortex
     root_cause_text = f"Sustained sub-zero arctic freeze (overnight low of {sim_low_temp:.1f}°F) in {customer['city']} driving heating runtimes up"
 
 # -------------------------------------------------------------
-# NIPSCO Official Website & Customer Portal Header Structure
+# Official Website & Customer Portal Header Structure
 # -------------------------------------------------------------
-is_nipsco = (customer["company"] == "NIPSCO")
-comp_short = "NIPSCO" if is_nipsco else "Columbia Gas"
+is_apex = (customer["company"] == "APEX")
+comp_short = "Apex Power" if is_apex else "Columbia Gas"
 company_name = comp_meta["company_name"]
-parent_tag = "A NiSource Company | Northern Indiana Territory" if is_nipsco else "A NiSource Company | Central & Northern Ohio Territory"
-gas_hotline = "1-800-634-3524" if is_nipsco else "1-800-344-4077"
-elec_hotline_html = '<span style="color:#64748B;">|</span> <span class="nipsco-hotline">⚡ Power Outage: <strong>1-800-264-7726</strong></span>' if is_nipsco else ''
-outage_url = "https://www.nipsco.com/outages" if is_nipsco else "https://www.columbiagasohio.com/outages"
-safety_url = "https://www.nipsco.com/safety" if is_nipsco else "https://www.columbiagasohio.com/safety"
-logo_img_url = "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/nipsco-logo.png"
+parent_tag = "Apex Energy Solutions | Dual-Fuel Service Territory" if is_apex else "Central & Northern Ohio Territory"
+gas_hotline = "1-800-634-3524" if is_apex else "1-800-344-4077"
+elec_hotline_html = '<span style="color:#64748B;">|</span> <span class="portal-hotline">⚡ Power Outage: <strong>1-800-264-7726</strong></span>' if is_apex else ''
+outage_url = "https://www.apexenergy.com/outages" if is_apex else "https://www.columbiagasohio.com/outages"
+safety_url = "https://www.apexenergy.com/safety" if is_apex else "https://www.columbiagasohio.com/safety"
+logo_img_url = "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/portal-logo.png"
 
-# Meter badges HTML with NIPSCO portal styling
+# Meter badges HTML with portal styling
 if customer.get("has_dual_meters"):
     meter_badges_html = (
         f'<span class="nac-meter-badge-gas">🔥 Natural Gas Meter: <strong>{customer.get("gas_meter_id")}</strong> ({customer.get("gas_sa_id")})</span> '
@@ -1194,28 +1194,28 @@ else:
     service_type_tag = "Residential Natural Gas Distribution"
 
 # 1. Top Utility Ribbon (Strictly flush-left HTML string to prevent Markdown indented-code-block parsing)
-topbar_html = f"""<div class="nipsco-topbar">
-<div class="nipsco-topbar-left">
-<span class="nipsco-parent-tag">{parent_tag}</span>
+topbar_html = f"""<div class="portal-topbar">
+<div class="portal-topbar-left">
+<span class="portal-parent-tag">{parent_tag}</span>
 <span style="color:#64748B;">|</span>
 <span>Residential Customer Portal</span>
 </div>
-<div class="nipsco-topbar-right">
-<span class="nipsco-hotline">🚨 24/7 Gas Emergency: <strong>{gas_hotline}</strong></span>
+<div class="portal-topbar-right">
+<span class="portal-hotline">🚨 24/7 Gas Emergency: <strong>{gas_hotline}</strong></span>
 {elec_hotline_html}
 <span style="color:#64748B;">|</span>
-<a href="{outage_url}" target="_blank" class="nipsco-top-link">Outage Map</a>
+<a href="{outage_url}" target="_blank" class="portal-top-link">Outage Map</a>
 <span style="color:#64748B;">|</span>
-<a href="{safety_url}" target="_blank" class="nipsco-top-link">Safety & 811</a>
+<a href="{safety_url}" target="_blank" class="portal-top-link">Safety & 811</a>
 <span style="color:#64748B;">|</span>
-<span class="nipsco-top-link">Español</span>
+<span class="portal-top-link">Español</span>
 </div>
 </div>"""
 st.markdown(topbar_html, unsafe_allow_html=True)
 
 # 2. Main Navigation Bar with Integrated Account Switcher (Header Section)
-if is_nipsco:
-    logo_brand_html = f'<img src="{logo_img_url}" alt="NIPSCO Logo" style="height:40px; display:block;">'
+if is_apex:
+    logo_brand_html = '<div style="display:flex; align-items:center; gap:10px;"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#004B87"/><path d="M22 6 L12 21 L19 21 L18 34 L28 19 L21 19 Z" fill="#FFC72C"/></svg><div><div style="font-size:19px; font-weight:800; color:#004B87; line-height:1.1; letter-spacing:-0.4px;">Apex Power<span style="font-size:12px; font-weight:600; color:#0072CE; margin-left:5px;">& Gas</span></div><div style="font-size:10px; font-weight:600; color:#64748B; text-transform:uppercase; letter-spacing:0.8px;">Apex Energy Systems</div></div></div>'
 else:
     logo_brand_html = (
         '<div style="display:flex; align-items:center; gap:10px;">'
@@ -1226,7 +1226,7 @@ else:
         '</svg>'
         '<div>'
         '<div style="font-size:19px; font-weight:800; color:#004B87; line-height:1.1; letter-spacing:-0.4px;">Columbia Gas<span style="font-size:12px; font-weight:600; color:#0072CE; margin-left:5px;">of Ohio</span></div>'
-        '<div style="font-size:10px; font-weight:600; color:#64748B; text-transform:uppercase; letter-spacing:0.8px;">A NiSource Company</div>'
+        '<div style="font-size:10px; font-weight:600; color:#64748B; text-transform:uppercase; letter-spacing:0.8px;">Regulated Gas Utility</div>'
         '</div>'
         '</div>'
     )
@@ -1236,9 +1236,9 @@ account_options = [c["id"] for c in roster] + [SYNTHESIS_ACTION_KEY]
 
 def format_account_label(cid):
     if cid == SYNTHESIS_ACTION_KEY:
-        return "➕ Synthesize Custom Profile..."
+        return "➕ Add Custom Account..."
     c = customer_map[cid]
-    return f"🟢 {c['name']} | #{c['id']}"
+    return f"{c['name']} (#{c['id']})"
 
 def on_account_change():
     selected = st.session_state.header_account_selector
@@ -1255,20 +1255,20 @@ if st.session_state.get("header_account_selector") == SYNTHESIS_ACTION_KEY:
 nav_c1, nav_c2 = st.columns([2.9, 1.35], vertical_alignment="center")
 with nav_c1:
     st.markdown(f"""
-    <div class="nipsco-navbar-left">
-        <div class="nipsco-logo-container">
+    <div class="portal-navbar-left">
+        <div class="portal-logo-container">
             {logo_brand_html}
         </div>
-        <div class="nipsco-nav-menu">
-            <span class="nipsco-nav-link nipsco-nav-link-active">My Account</span>
-            <span class="nipsco-nav-link">Bills & Payments</span>
-            <span class="nipsco-nav-link">Outage Center</span>
-            <span class="nipsco-nav-link">Safety & 811</span>
+        <div class="portal-nav-menu">
+            <span class="portal-nav-link portal-nav-link-active">My Account</span>
+            <span class="portal-nav-link">Bills & Payments</span>
+            <span class="portal-nav-link">Outage Center</span>
+            <span class="portal-nav-link">Safety & 811</span>
         </div>
     </div>
     """, unsafe_allow_html=True)
 with nav_c2:
-    st.markdown('<div class="nipsco-popup-dropdown">', unsafe_allow_html=True)
+    st.markdown('<div class="portal-popup-dropdown">', unsafe_allow_html=True)
     st.selectbox(
         "Account Profile Switcher",
         options=account_options,
@@ -1286,9 +1286,9 @@ if st.session_state.get("show_synthesis_modal", False):
     render_synthesis_modal()
 
 # 3. Clean Full-Width Breadcrumbs Bar
-site_domain = "nipsco.com" if is_nipsco else "columbiagasohio.com"
+site_domain = "apexenergy.com" if is_apex else "columbiagasohio.com"
 st.markdown(f"""
-<div class="nipsco-breadcrumbs-container">
+<div class="portal-breadcrumbs-container">
     <a href="#">{site_domain}</a> &nbsp;›&nbsp;
     <a href="#">My Account</a> &nbsp;›&nbsp;
     <a href="#">Billing & Telemetry</a> &nbsp;›&nbsp;
@@ -1314,10 +1314,10 @@ def format_weather_label(scen_key):
 ac_c1, ac_c2 = st.columns([2.9, 1.35], vertical_alignment="center")
 with ac_c1:
     st.markdown(f"""
-    <div class="nipsco-account-card" style="height:100%; margin-bottom:0;">
+    <div class="portal-account-card" style="height:100%; margin-bottom:0;">
         <div style="flex: 1;">
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                <span class="official-nipsco-badge">OFFICIAL {comp_short.upper()} PORTAL</span>
+                <span class="official-portal-badge">OFFICIAL {comp_short.upper()} PORTAL</span>
                 <span class="nac-ami-status">● Smart Meter AMI Connected (Hourly Automated Telemetry)</span>
             </div>
             <h2 class="nac-title">{comp_short} BillSense™ Proactive Energy Copilot</h2>
@@ -1424,7 +1424,7 @@ with tab1:
         </div>
         """, unsafe_allow_html=True)
         
-    # KPI Metric Cards (Independent Meter Cards for Dual-Fuel NIPSCO)
+    # KPI Metric Cards (Independent Meter Cards for Dual-Fuel Apex Power)
     if customer.get("has_dual_meters"):
         m1, m2, m3, m4 = st.columns(4)
         with m1:
@@ -1492,7 +1492,7 @@ with tab1:
     
     # Multichannel Proactive Alert Simulator
     st.markdown("#### 📲 **Simulated Multichannel Customer Communications**")
-    st.write("NiSource BillSense triggers compassionate, plain-English notifications 14 days before statement issuance:")
+    st.write("BillSense triggers compassionate, plain-English notifications 14 days before statement issuance:")
     
     msg_tab1, msg_tab2, msg_tab3 = st.tabs(["💬 SMS Text Message", "✉️ Proactive Email Alert", "📱 Mobile Push Notification"])
     
@@ -1531,9 +1531,9 @@ with tab1:
 with tab2:
     st.markdown("### 📊 Interactive Visual Bill Decomposition")
     
-    # Meter View Switcher for Dual-Fuel NIPSCO
+    # Meter View Switcher for Dual-Fuel Apex Power
     if customer.get("has_dual_meters"):
-        st.caption("NIPSCO dual-fuel customers have separate physical meters for Natural Gas and Electricity. Select a meter stream to inspect:")
+        st.caption("Dual-fuel customers have separate physical meters for Natural Gas and Electricity. Select a meter stream to inspect:")
         meter_stream_selection = st.radio(
             "Select Telemetry Stream:",
             options=[
@@ -1634,7 +1634,7 @@ with tab3:
 # =============================================================
 with tab4:
     st.markdown("### 🤝 1-Click Official Energy Assistance & Budgeting")
-    st.write("Official statutory programs for NIPSCO (Indiana) and Columbia Gas (Ohio) evaluated in real-time.")
+    st.write("Official statutory programs for Apex Power (Indiana) and Columbia Gas (Ohio) evaluated in real-time.")
     
     # Active Enrollment Banner if already enrolled
     if st.session_state.active_enrollment:
@@ -1686,7 +1686,7 @@ with tab4:
 # TAB 5: Executive Operations Hub
 # =============================================================
 with tab5:
-    st.markdown("### 🏢 NiSource Executive Operations & CSR Dispatch Hub")
+    st.markdown("### 🏢 Executive Operations & CSR Dispatch Hub")
     st.caption("Territory-wide macro analytics demonstrating call center deflection, proactive intervention reach, and ROI.")
     
     kpi1, kpi2, kpi3, kpi4 = st.columns(4)
@@ -1694,7 +1694,7 @@ with tab5:
         st.metric(
             label="Total Active AMI Meters Monitored",
             value="1,420,000",
-            delta="NIPSCO + Columbia Gas"
+            delta="Apex Power + Columbia Gas"
         )
     with kpi2:
         st.metric(
@@ -1724,7 +1724,7 @@ with tab5:
     with op_col1:
         st.markdown("#### 🗺️ **Territory Variance Distribution**")
         df_territory = pd.DataFrame([
-            {"Territory": "NIPSCO - Northern Indiana", "Meters Monitored": 850000, "High Shock Flagged": 22400, "Deflection %": "34.1%", "EAP Grants Processed": "$2.8M"},
+            {"Territory": "Apex Power & Gas", "Meters Monitored": 850000, "High Shock Flagged": 22400, "Deflection %": "34.1%", "EAP Grants Processed": "$2.8M"},
             {"Territory": "Columbia Gas - Central Ohio", "Meters Monitored": 570000, "High Shock Flagged": 16050, "Deflection %": "30.5%", "PIPP Plus Enrollments": "4,120"}
         ])
         st.dataframe(df_territory, hide_index=True, use_container_width=True)
@@ -1738,15 +1738,15 @@ with tab5:
         """)
 
 # -------------------------------------------------------------
-# NIPSCO Official Portal Footer
+# Official Portal Footer
 # -------------------------------------------------------------
-footer_company = "Northern Indiana Public Service Company LLC (NIPSCO)" if is_nipsco else "Columbia Gas of Ohio, Inc."
-gas_emergency_phone = "1-800-634-3524" if is_nipsco else "1-800-344-4077"
-elec_emergency_phone = "1-800-264-7726 (1-800-2-NIPSCO)" if is_nipsco else "N/A (Gas Distribution Territory)"
-service_territory = "Northern Indiana" if is_nipsco else "Central & Northern Ohio"
+footer_company = "Apex Power & Gas LLC" if is_apex else "Columbia Gas of Ohio, Inc."
+gas_emergency_phone = "1-800-634-3524" if is_apex else "1-800-344-4077"
+elec_emergency_phone = "1-800-264-7726 (1-800-2-POWER)" if is_apex else "N/A (Gas Distribution Territory)"
+service_territory = "Apex Dual-Fuel Territory" if is_apex else "Central & Northern Ohio"
 
 st.markdown(f"""
-<div class="nipsco-portal-footer">
+<div class="portal-portal-footer">
     <div class="npf-grid">
         <div class="npf-col">
             <h4>🚨 24/7 Emergency Hotlines</h4>
@@ -1771,7 +1771,7 @@ st.markdown(f"""
             <h4>🤝 Energy Assistance & Grants</h4>
             <ul>
                 <li><a href="#">Indiana EAP / LIHEAP Grants ($300-$650)</a></li>
-                <li><a href="#">NIPSCO Hardship Fund (Crisis Shutoff Hold)</a></li>
+                <li><a href="#">Customer Hardship Fund (Crisis Shutoff Hold)</a></li>
                 <li><a href="#">Ohio PIPP Plus (5% Income Capped Gas)</a></li>
                 <li><a href="#">Columbia Gas WarmChoice Free Insulation</a></li>
                 <li><a href="#">Home Energy Assessment & Weatherization</a></li>
@@ -1784,16 +1784,16 @@ st.markdown(f"""
                 <li><a href="#">Official Gas & Electric Tariffs and Riders</a></li>
                 <li><a href="#">Privacy Notice & Terms of Use</a></li>
                 <li><a href="#">Customer Rights & Disconnection Moratorium</a></li>
-                <li><a href="#">NiSource Corporate Sustainability (NYSE: NI)</a></li>
+                <li><a href="#">Corporate Sustainability (NYSE: APX)</a></li>
             </ul>
         </div>
     </div>
     <div class="npf-bottom">
         <div>
-            © 2026 {footer_company} • A NiSource Company • Serving {service_territory}
+            © 2026 {footer_company} • Serving {service_territory}
         </div>
         <div>
-            NiSource BillSense™ Proactive Copilot • Built for NiSource & TCS AI Ideathon
+            BillSense™ Proactive Copilot • Energy Customer Intelligence Platform
         </div>
     </div>
 </div>

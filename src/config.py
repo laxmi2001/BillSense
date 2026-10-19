@@ -1,15 +1,16 @@
 """
-NiSource BillSense - Configuration & Official Utility Metadata
-Contains official NiSource operating company rates, branding, and assistance program guidelines
-for NIPSCO (Indiana) and Columbia Gas (Ohio).
+BillSense - Configuration & Official Utility Metadata
+Contains operating company rates, branding, and assistance program guidelines
+for Apex Power & Gas (Indiana) and Columbia Gas (Ohio).
 """
 
 from typing import Dict, Any
 
-# NiSource Official Design Palette
+# Design Palette
 COLORS = {
-    "nisource_navy": "#0A2540",
-    "nipsco_blue": "#004B87",
+    "brand_navy": "#0A2540",
+    "brand_blue": "#004B87",
+    "primary_blue": "#004B87",
     "columbia_blue": "#005A9C",
     "accent_cyan": "#00A3E0",
     "energy_green": "#28A745",
@@ -24,15 +25,15 @@ COLORS = {
 
 # Geolocation Coordinates for Real-Time Weather
 OPERATING_TERRITORIES = {
-    "NIPSCO": {
-        "company_name": "Northern Indiana Public Service Company (NIPSCO)",
+    "APEX": {
+        "company_name": "Apex Power & Gas",
         "state": "IN",
         "primary_city": "Gary, IN",
         "lat": 41.5934,
         "lon": -87.3464,
-        "secondary_cities": ["Merrillville, IN", "Hammond, IN", "Valparaiso, IN", "South Bend, IN"],
+        "secondary_cities": ["Gary, IN", "Hammond, IN", "Valparaiso, IN", "South Bend, IN"],
         "primary_fuel": "Dual Fuel (Gas & Electric)",
-        "brand_color": COLORS["nipsco_blue"],
+        "brand_color": COLORS["brand_blue"],
         "rates": {
             "gas": {
                 "customer_charge": 14.50,       # Monthly fixed base charge ($)
@@ -51,8 +52,8 @@ OPERATING_TERRITORIES = {
         },
         "official_assistance_programs": [
             {
-                "id": "nipsco_budget_plan",
-                "name": "NIPSCO Equal Payment Budget Plan",
+                "id": "apex_budget_plan",
+                "name": "Apex Equal Payment Budget Plan",
                 "description": "Levelizes your 12-month annual energy costs into predictable, equal monthly payments. Spreads high winter heating spikes over 12 months.",
                 "eligibility_type": "Universal (All Residential Customers)",
                 "income_limit_pct_fpl": None,
@@ -70,8 +71,8 @@ OPERATING_TERRITORIES = {
                 "type": "Government Grant"
             },
             {
-                "id": "nipsco_hardship",
-                "name": "NIPSCO Customer Hardship Program",
+                "id": "apex_hardship",
+                "name": "Customer Hardship Assistance Program",
                 "description": "Partnered with local community agencies for customers experiencing sudden financial hardship or medical crisis.",
                 "eligibility_type": "Hardship / Crisis Review",
                 "income_limit_pct_fpl": 250,
@@ -80,8 +81,8 @@ OPERATING_TERRITORIES = {
                 "type": "Utility Crisis Fund"
             },
             {
-                "id": "nipsco_flexible_arrangement",
-                "name": "NIPSCO Flexible Payment Arrangement",
+                "id": "apex_flexible_arrangement",
+                "name": "Flexible Payment Arrangement",
                 "description": "Spreads your current overdue or spike balance across 3 to 6 monthly installments with zero late fees and active shutoff hold.",
                 "eligibility_type": "Universal Residential",
                 "income_limit_pct_fpl": None,

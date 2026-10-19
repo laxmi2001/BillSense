@@ -1,5 +1,5 @@
 """
-NiSource BillSense - Multi-Model Conversational Copilot Engine
+BillSense - Multi-Model Conversational Copilot Engine
 Provides compassionate, plain-English bill explanations, meter safety checks,
 and assistance program guidance using:
 1. Smart Built-in Engine (deterministic, zero-latency, recommended for pitches)
@@ -33,7 +33,7 @@ def generate_smart_builtin_response(
     degrees-days, and assistance options with zero external API dependencies.
     """
     company_key = customer["company"]
-    company_name = "NIPSCO" if company_key == "NIPSCO" else "Columbia Gas of Ohio"
+    company_name = "Apex Power & Gas" if company_key == "APEX" else "Columbia Gas of Ohio"
     fuel_name = "natural gas heating" if "Gas" in customer["fuel_type"] else "electric cooling"
     
     q_lower = query.lower()
@@ -186,7 +186,7 @@ def query_copilot(
     """
     if backend == "ollama":
         system_prompt = (
-            f"You are the NiSource BillSense Customer Copilot representing {customer['company']}. "
+            f"You are the BillSense Customer Copilot representing {customer['company']}. "
             f"Customer: {customer['name']} in {customer['city']}. "
             f"Current projected bill is ${forecast['projected_bill']:.2f} (+{forecast['shock_pct']}% shock vs baseline ${forecast['baseline_bill']:.2f}). "
             f"Extreme freezing weather caused {forecast['weather_attribution_pct']}% of the increase. "

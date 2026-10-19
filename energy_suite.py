@@ -1,7 +1,7 @@
 """
-NiSource 360 Customer Intelligence & Safety Platform (Executive Suite)
-NiSource & TCS AI Ideathon Functional Prototype
-Operating Companies: NIPSCO (Northern Indiana) & Columbia Gas (Ohio)
+Customer Intelligence & Safety Platform (Executive Suite)
+Energy Customer Intelligence Platform Prototype
+Operating Companies: Apex Power & Gas (Dual-Fuel) & Columbia Gas (Ohio)
 
 Unified platform executive runner presenting Concepts 3, 4, 5, 6, and 7.
 """
@@ -19,7 +19,7 @@ from src.moving_concierge import render_moving_concierge_tab
 from src.home_pulse import render_home_pulse_tab
 
 st.set_page_config(
-    page_title="NiSource 360 Customer Intelligence Suite | TCS AI Ideathon",
+    page_title="Customer Intelligence & Safety Suite",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -58,7 +58,7 @@ st.markdown("""
 # -------------------------------------------------------------
 st.markdown("""
 <div style="background-color:#002D54; color:#FFFFFF; padding:8px 22px; font-size:13px; font-weight:600; display:flex; justify-content:space-between; align-items:center; border-radius:6px; margin-bottom:12px;">
-    <span>⚡ <b>NiSource Customer Intelligence & Safety Suite</b> • Serving NIPSCO (Indiana) & Columbia Gas (Ohio)</span>
+    <span>⚡ <b>Customer Intelligence & Safety Suite</b> • Serving Apex Power & Gas (Indiana) & Columbia Gas (Ohio)</span>
     <span>🚨 <b>24/7 Gas Emergency:</b> 1-800-634-3524 (IN) | 1-800-344-4077 (OH) &nbsp;|&nbsp; <b>Call 811</b> Before You Dig</span>
 </div>
 """, unsafe_allow_html=True)
@@ -79,15 +79,15 @@ with nav_c1:
             <path d="M20 15 C21 19 24 21.5 24 24.5 C24 26.7 22.2 28.5 20 28.5 C17.8 28.5 16 26.7 16 24.5 C16 21.5 19 19 20 15 Z" fill="#00A3E0"/>
         </svg>
         <div>
-            <h2 style="margin:0; color:#002D54; font-size:22px; line-height:1.1;">NiSource 360 Customer Intelligence Platform</h2>
-            <div style="font-size:13px; color:#64748B;">TCS AI Ideathon Unified Prototype • Concepts 3, 4, 5, 6 & 7 Integrated</div>
+            <h2 style="margin:0; color:#002D54; font-size:22px; line-height:1.1;">Customer Intelligence & Safety Platform</h2>
+            <div style="font-size:13px; color:#64748B;">Energy AI Innovation Prototype • Concepts 3, 4, 5, 6 & 7 Integrated</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
 with nav_c2:
     selected_idx = st.selectbox(
-        "Active Customer Persona (Synchronized Cross-Platform):",
+        "Active Customer Account:",
         range(len(roster)),
         format_func=lambda i: customer_labels[i],
         index=0,
@@ -95,13 +95,13 @@ with nav_c2:
     )
 
 customer = roster[selected_idx]
-is_nipsco = customer["company"] == "NIPSCO"
+is_apex = (customer["company"] == "APEX")
 
 # Customer Metadata Chip Bar
 st.markdown(f"""
 <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 16px; margin:10px 0 16px 0; display:flex; flex-wrap:wrap; gap:22px; font-size:13px;">
     <div><b>Customer:</b> <span style="color:#004B87;">{customer['name']}</span></div>
-    <div><b>Operating Territory:</b> <span>{'Northern Indiana (NIPSCO)' if is_nipsco else 'Central Ohio (Columbia Gas)'}</span></div>
+    <div><b>Operating Territory:</b> <span>{'Apex Dual-Fuel (Apex Power & Gas)' if is_apex else 'Central Ohio (Columbia Gas)'}</span></div>
     <div><b>Service Address:</b> <span>{customer['city']} {customer['zip']}</span></div>
     <div><b>Past-Due Balance:</b> <span style="color:{'#DC2626' if customer['past_due'] > 0 else '#059669'}; font-weight:700;">${customer['past_due']:.2f}</span></div>
     <div><b>Household Income:</b> <span>${customer['annual_income']:,}/yr (Size: {customer['household_size']})</span></div>
@@ -124,19 +124,19 @@ s_tab1, s_tab2, s_tab3, s_tab4, s_tab5, s_tab6 = st.tabs([
 # SUITE TAB 1: Concept 3 BillSense
 # =============================================================
 with s_tab1:
-    st.markdown("### ⚡ **Concept 3: NiSource BillSense™ – Proactive Bill Shock & Energy Assistance**")
-    st.info("💡 **Concept 3 is running live in the main application portal.** You can view its full 5 interactive tabs (AMI dual-axis telemetry, decomposition waterfall, conversational copilot, statutory assistance screener) right inside `app.py`.")
+    st.markdown("### ⚡ **Concept 3: BillSense™ – Proactive Bill Shock & Energy Assistance**")
+    st.info("💡 **Concept 3 is running live in the main application portal.** You can view its streamlined customer-centric tabs (Bill Overview & Early Warning, Bill Assistant, and Payment Assistance & Budget Options) right inside `app.py`.")
     st.markdown(f"""
     <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:18px; margin-top:10px;">
         <h4 style="margin:0 0 8px 0; color:#004B87;">BillSense™ Core Highlights for {customer['name']}:</h4>
         <ul>
-            <li><b>Mid-Cycle Bill Shock Forecaster:</b> Detects polar vortex weather surge on Day 16 before cycle closes.</li>
+            <li><b>Mid-Cycle Bill Shock Forecaster:</b> Detects polar vortex weather surges on Day 16 before the cycle closes.</li>
             <li><b>Independent Commodity Variance:</b> Gas vs. Electric independent attribution.</li>
-            <li><b>Statutory Assistance Screening:</b> Evaluated for Indiana EAP, NIPSCO Hardship, Ohio PIPP Plus, and WarmChoice.</li>
+            <li><b>Statutory Assistance Screening:</b> Evaluated for Indiana EAP, Hardship Fund, Ohio PIPP Plus, and WarmChoice.</li>
             <li><b>Multi-Channel Notification Previews:</b> Instant SMS, Email, and Push notification dispatches.</li>
         </ul>
         <p style="margin-top:12px; font-size:13px; color:#64748B;">
-            <i>Run <code>streamlit run app.py</code> to test all 5 detailed sub-tabs of BillSense.</i>
+            <i>Run <code>streamlit run app.py</code> to test all detailed sub-tabs of BillSense.</i>
         </p>
     </div>
     """, unsafe_allow_html=True)
@@ -145,36 +145,36 @@ with s_tab1:
 # SUITE TAB 2: Concept 4 AccountHealth Guardian
 # =============================================================
 with s_tab2:
-    render_account_health_tab(customer, is_nipsco)
+    render_account_health_tab(customer, is_apex)
 
 # =============================================================
 # SUITE TAB 3: Concept 5 AccountShield & ScamBuster
 # =============================================================
 with s_tab3:
-    render_account_shield_tab(customer, is_nipsco)
+    render_account_shield_tab(customer, is_apex)
 
 # =============================================================
 # SUITE TAB 4: Concept 6 SmartConnect Moving Concierge
 # =============================================================
 with s_tab4:
-    render_moving_concierge_tab(customer, is_nipsco)
+    render_moving_concierge_tab(customer, is_apex)
 
 # =============================================================
 # SUITE TAB 5: Concept 7 HomePulse Continuous Safety Hub
 # =============================================================
 with s_tab5:
-    render_home_pulse_tab(customer, is_nipsco)
+    render_home_pulse_tab(customer, is_apex)
 
 # =============================================================
 # SUITE TAB 6: Executive Platform 360 & ROI Matrix
 # =============================================================
 with s_tab6:
-    st.markdown("### 🏢 **NiSource Customer Intelligence Suite – Master Evaluation & ROI Matrix**")
+    st.markdown("### 🏢 **Customer Intelligence Suite – Master Evaluation & ROI Matrix**")
     st.caption("Consolidated impact metrics across all 5 integrated customer & safety concepts.")
     
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        st.metric("Total Meters Monitored", "1,420,000", "NIPSCO & Columbia Gas")
+        st.metric("Total Meters Monitored", "1,420,000", "Apex Power & Columbia Gas")
     with k2:
         st.metric("Inbound Call Deflection", "32.4%", "12,450 Calls Deflected")
     with k3:
@@ -223,4 +223,4 @@ with s_tab6:
 # Footer
 # -------------------------------------------------------------
 st.markdown("---")
-st.caption("NiSource Customer Intelligence & Safety Platform • Built for NiSource & TCS AI Ideathon • Operating Companies: NIPSCO & Columbia Gas.")
+st.caption("Customer Intelligence & Safety Platform • Operating Companies: Apex Power & Columbia Gas.")

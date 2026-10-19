@@ -1,8 +1,8 @@
-# NiSource AccountShield & ScamBuster™: Executive Evaluation Dossier
+# Apex AccountShield & ScamBuster™: Executive Evaluation Dossier
 ## Zero-Trust Account Security Audit, 1-Click Rollback & GenAI Imposter Fraud Defense
 
-> **Competition / Review Track:** NiSource & TCS AI Ideathon — Customer Experience & Digital Trust Transformation  
-> **Target Utilities:** Northern Indiana Public Service Company (NIPSCO) & Columbia Gas of Ohio  
+> **Competition / Review Track:** Energy AI Ideathon — Customer Experience & Digital Trust Transformation  
+> **Target Utilities:** Apex Power & Gas & Columbia Gas of Ohio  
 > **System Classification:** Autonomous Account Takeover (ATO) Mitigation & Utility Imposter Threat Intelligence Engine  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Document Purpose:** Formal Evaluation Brief for Judges & Executive Leadership Panel
@@ -24,8 +24,8 @@ Credential Compromise / Coercive SMS ──▶ Silent Banking Hijack / Urgent Sc
 
 ---
 
-### The Innovation: NiSource AccountShield & ScamBuster™
-**NiSource AccountShield & ScamBuster™** re-architects utility cybersecurity into an accessible, real-time customer shield:
+### The Innovation: Apex AccountShield & ScamBuster™
+**Apex AccountShield & ScamBuster™** re-architects utility cybersecurity into an accessible, real-time customer shield:
 - **Zero-Trust Activity Audit Feed:** Maintains an immutable, chronological event ledger of all profile, banking, and notification modifications with real-time **Geo-IP anomaly detection** (e.g., flagging a Dallas, TX bank edit on an Indiana account).
 - **"Not Me? – 1-Click Rollback":** If a customer spots an unfamiliar banking edit, a single click triggers an automated webhook rollback—instantly restoring their verified banking institution (e.g., Chase Bank `...4102`), invalidating suspicious sessions, placing a temporary security hold, and dispatching a two-factor verification PIN.
 - **GenAI ScamBuster™ Verification Copilot:** An intelligent natural language security assistant. Customers can paste any suspicious SMS, phishing email, or phone script to cross-reference with live utility threat taxonomies and real-time billing records to receive an instant forensic verdict.
@@ -60,20 +60,20 @@ graph TD
     
     D1 & D2 & D3 & D4 & D5 --> E["Instant Forensic Verdict (Scam vs. Legitimate)"]
     E --> F["Itemized Red Flags & Policy Citations"]
-    E --> G["Direct Dispatch to NiSource Corporate Fraud Unit"]
+    E --> G["Direct Dispatch to Corporate Fraud Unit"]
 ```
 
 ### 1. Forensic ScamBuster™ Threat Detection Taxonomy
 The ScamBuster engine analyzes incoming message payloads across five rigorous security vectors:
 
 1. **Unauthorized Payment Rails (`FORBIDDEN_PAYMENT_KEYWORDS`):**
-   - Utility Golden Rule: Regulated utilities (NIPSCO & Columbia Gas) **never** demand payment via peer-to-peer apps (Zelle, Venmo, CashApp), wire services (Western Union, MoneyGram), cryptocurrency (Bitcoin), or prepaid cards (Vanilla Visa, GreenDot, retail gift cards).
+   - Utility Golden Rule: Regulated utilities (Apex Power & Gas & Columbia Gas) **never** demand payment via peer-to-peer apps (Zelle, Venmo, CashApp), wire services (Western Union, MoneyGram), cryptocurrency (Bitcoin), or prepaid cards (Vanilla Visa, GreenDot, retail gift cards).
 2. **Coercive False Urgency (`SUSPICIOUS_URGENCY_KEYWORDS`):**
    - Flags predatory countdowns ("45 minutes", "immediate disconnect", "crew in area", "today"). State utility statutes (IURC / PUCO) legally require minimum 14-day written notices prior to any service termination.
 3. **Unlawful Disconnection & Extortion Threats (`DISCONNECTION_THREAT_KEYWORDS`):**
    - Identifies threats such as `"connection will be terminated"`, `"power will be cut"`, or `"meter removal"`. Any message coupling immediate payment demands with service termination without statutory docket citations is classified as extortion.
 4. **Phishing Domain & Regex URL Verification (`PHISHING_URL_PATTERNS`):**
-   - Inspects URL links, aggressively blocking malicious TLDs (`.xyz`, `.claim`, `.info`, `.top`) and verifying that links only point to official utility origins: `nipsco.com`, `columbiagasohio.com`, or `nisource.com`.
+   - Inspects URL links, aggressively blocking malicious TLDs (`.xyz`, `.claim`, `.info`, `.top`) and verifying that links only point to official utility origins: `apexenergy.com`, `columbiagasohio.com`, or `utility.com`.
 5. **Real-Time CIS Account State Verification:**
    - Cross-references the customer's actual utility account balance. If a scam SMS claims *"You owe $189.20 and crew is dispatched"*, ScamBuster cross-references the customer's real record, proving: *"Your actual balance is $0.00 with ZERO service actions scheduled."*
 
@@ -82,14 +82,14 @@ The ScamBuster engine analyzes incoming message payloads across five rigorous se
 ## 💻 System Capabilities & Interactive Components
 
 ```
-NiSource AccountShield & ScamBuster™ Interface
+Apex AccountShield & ScamBuster™ Interface
 ├── Section 1: 🛡️ Top Zero-Trust Protection Banner
 │   ├── Audit Engine Live Status Indicator
 │   └── Instant Incident Rollback Confirmation Banner with Active PIN Verification
 │
 ├── Section 2: 📜 Live Account Activity & Audit Feed (Left Column)
 │   ├── Chronological Mutation Timeline (Direct Debit, Paperless Billing, Contacts, Passwords)
-│   ├── Real-Time Geo-IP Anomaly Highlighting (e.g., Dallas, TX vs. Merrillville, IN)
+│   ├── Real-Time Geo-IP Anomaly Highlighting (e.g., Dallas, TX vs. Gary, IN)
 │   ├── "Not Me? – 1-Click Rollback" Action Button (Reverts to Chase ...4102)
 │   └── Presentation Demo Reset Controller
 │
@@ -100,7 +100,7 @@ NiSource AccountShield & ScamBuster™ Interface
     ├── High-Contrast Forensic Verdict Banner (Scam / Phishing / Verified Legitimate / Awaiting)
     ├── Itemized Regulatory Policy Violations & Red Flag Cards
     └── Rapid Incident Response Dispatchers:
-        ├── "🚩 Report to NiSource Fraud Unit" (Automated Corporate Security Dispatch)
+        ├── "🚩 Report to Corporate Fraud Unit" (Automated Corporate Security Dispatch)
         └── "📞 Call Official 24/7 CSR Line" (Direct Verified Helpline)
 ```
 
@@ -133,4 +133,4 @@ Deploying AccountShield & ScamBuster territory-wide delivers massive reductions 
 
 ## 🏆 Summary for Judges
 
-NiSource AccountShield & ScamBuster™ empowers customers with enterprise-grade cyber defense disguised as intuitive digital convenience. By giving customers the power to undo unauthorized account modifications in **under two seconds** and independently verify fraudulent communications with **ScamBuster AI**, NiSource restores digital sovereignty to its customers and shuts down predatory fraudsters before they can steal a single dollar.
+Apex AccountShield & ScamBuster™ empowers customers with enterprise-grade cyber defense disguised as intuitive digital convenience. By giving customers the power to undo unauthorized account modifications in **under two seconds** and independently verify fraudulent communications with **ScamBuster AI**, Apex Energy restores digital sovereignty to its customers and shuts down predatory fraudsters before they can steal a single dollar.

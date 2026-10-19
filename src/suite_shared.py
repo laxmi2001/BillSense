@@ -1,5 +1,5 @@
 """
-NiSource Customer Intelligence Suite – Shared State & Foundation Layer
+Customer Intelligence Suite – Shared State & Foundation Layer
 Module: src/suite_shared.py
 
 Provides common data structures, mock event streams, moving concierge state,
@@ -19,7 +19,7 @@ import numpy as np
 CONCEPTS_METADATA = {
     "concept_3": {
         "id": "concept_3",
-        "title": "Concept 3: NiSource BillSense™",
+        "title": "Concept 3: BillSense™",
         "tagline": "Proactive Bill Shock Forecaster & Energy Assistance Copilot",
         "icon": "⚡",
         "pillar": "Customer Experience & Affordability",
@@ -225,8 +225,8 @@ def get_security_audit_events(customer: Dict[str, Any]) -> List[Dict[str, Any]]:
             "timestamp": (now - timedelta(days=14)).strftime("%b %d, %Y at %I:%M %p"),
             "event_type": "Authorized Contact Added",
             "actor": "CSR Telephone Assisted",
-            "ip_address": "Internal NiSource CSR Console",
-            "location": "Merrillville Operations Center",
+            "ip_address": "Internal Utility CSR Console",
+            "location": "Regional Operations Center",
             "is_suspicious": False,
             "severity": "INFO",
             "details": "Authorized contact 'Spouse / Secondary' added for bill inquiries.",
@@ -258,7 +258,7 @@ PRESET_SCAM_TEST_CHIPS = [
         "is_scam": True,
         "verdict": "CONFIRMED UTILITY IMPERSONATION SCAM",
         "explanation": (
-            "1. NiSource operating companies (NIPSCO & Columbia Gas) NEVER demand payment via Zelle, CashApp, Venmo, or prepaid gift cards.\n"
+            "1. Regulated utility operating companies NEVER demand payment via Zelle, CashApp, Venmo, or prepaid gift cards.\n"
             "2. Utilities are required by law to send written disconnection notices at least 14 days in advance; field shutoffs are never ordered on 45 minutes notice.\n"
             "3. Your actual account balance is $0.00 or already covered by standard payment arrangements."
         )
@@ -266,24 +266,24 @@ PRESET_SCAM_TEST_CHIPS = [
     {
         "id": "scam_overpayment_phish",
         "title": "🎣 Fake Overpayment Refund Link Phishing",
-        "snippet": "NiSource Alert: You have an unclaimed overpayment refund of $94.20. Click http://nisource-refund-claim.xyz to deposit into bank account.",
-        "text": "NiSource Billing Update: Account Audit indicates an overpayment credit of $94.20 on your latest statement. Direct deposit claim expires in 24 hours. Click secure portal: http://nisource-refund-claim.xyz to verify your routing and account number.",
+        "snippet": "Apex Alert: You have an unclaimed overpayment refund of $94.20. Click http://apex-refund-claim.xyz to deposit into bank account.",
+        "text": "Apex Billing Update: Account Audit indicates an overpayment credit of $94.20 on your latest statement. Direct deposit claim expires in 24 hours. Click secure portal: http://apex-refund-claim.xyz to verify your routing and account number.",
         "is_scam": True,
         "verdict": "CONFIRMED PHISHING FRAUD",
         "explanation": (
-            "1. NiSource never issues refunds via third-party web domains like '.xyz'. All genuine utility links use official domains: 'nipsco.com' or 'columbiagasohio.com'.\n"
-            "2. Overpayment balances are automatically credited to your next monthly bill statement—NiSource will never ask you to re-enter your banking credentials on an external site."
+            "1. Utility providers never issue refunds via third-party web domains like '.xyz'. All genuine utility links use official domains: 'apexenergy.com' or 'columbiagasohio.com'.\n"
+            "2. Overpayment balances are automatically credited to your next monthly bill statement—we will never ask you to re-enter your banking credentials on an external site."
         )
     },
     {
         "id": "legit_statement_notice",
         "title": "✅ Legitimate Official Utility Reminder",
-        "snippet": "NIPSCO Notice: Your monthly statement is ready to view. Scheduled AutoPay will process on Oct 24 for $112.40.",
-        "text": "NIPSCO Notification: Your monthly billing statement for Account # 94210-9 is now available online. Your scheduled AutoPay payment of $112.40 will process on October 24, 2026. View statement securely at nipsco.com or on the NIPSCO Mobile App.",
+        "snippet": "Apex Notice: Your monthly statement is ready to view. Scheduled AutoPay will process on Oct 24 for $112.40.",
+        "text": "Apex Notification: Your monthly billing statement for Account # 94210-9 is now available online. Your scheduled AutoPay payment of $112.40 will process on October 24, 2026. View statement securely at apexenergy.com or on the Apex Mobile App.",
         "is_scam": False,
-        "verdict": "VERIFIED LEGITIMATE NISOURCE NOTIFICATION",
+        "verdict": "VERIFIED LEGITIMATE UTILITY NOTIFICATION",
         "explanation": (
-            "1. Points to official 'nipsco.com' portal without demanding third-party apps.\n"
+            "1. Points to official 'apexenergy.com' portal without demanding third-party apps.\n"
             "2. Accurately references standard AutoPay scheduled processing with advance notice.\n"
             "3. Contains no coercive or threatening language."
         )
@@ -422,7 +422,7 @@ NEIGHBORHOOD_PIPELINE_PROJECTS = [
     {
         "id": "PROJ-CG-882",
         "project_name": "Maple Avenue 8-inch Gas Main Modernization",
-        "contractor": "NiSource Utility Infrastructure Services",
+        "contractor": "Apex Utility Infrastructure Services",
         "distance_miles": 0.3,
         "status": "ACTIVE WORK IN PROGRESS",
         "dates": "Oct 10 – Nov 14, 2026",
@@ -444,7 +444,7 @@ NEIGHBORHOOD_PIPELINE_PROJECTS = [
     {
         "id": "PROJ-CG-744",
         "project_name": "5th Street Gas Service Line Replacements",
-        "contractor": "NiSource In-House Operations",
+        "contractor": "Apex In-House Operations",
         "distance_miles": 1.4,
         "status": "COMPLETED & SAFETY VERIFIED",
         "dates": "Completed Oct 08, 2026",

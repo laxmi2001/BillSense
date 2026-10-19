@@ -1,6 +1,6 @@
 """
-NiSource BillSense - Official Assistance & Energy Payment Relief Engine
-Evaluates customer eligibility for official NIPSCO (Indiana) and Columbia Gas (Ohio) programs:
+BillSense - Official Assistance & Energy Payment Relief Engine
+Evaluates customer eligibility for official programs:
 - Budget Payment Plans (12-month levelized billing)
 - Indiana EAP / LIHEAP (IHCDA state grants)
 - Ohio PIPP Plus (5% monthly income cap with debt forgiveness)
@@ -31,15 +31,15 @@ def evaluate_assistance_eligibility(customer: Dict[str, Any], forecast: Dict[str
     results = []
     
     # ----------------------------------------------------
-    # NIPSCO (Indiana) Programs
+    # Indiana Programs (Apex Power & Gas)
     # ----------------------------------------------------
-    if company_key == "NIPSCO":
-        # 1. NIPSCO Budget Plan (Universal)
+    if company_key == "APEX":
+        # 1. Budget Plan (Universal)
         budget_installment = round(baseline_bill * 1.05, 2)
         immediate_savings = round(projected_bill - budget_installment, 2)
         results.append({
-            "id": "nipsco_budget_plan",
-            "name": "NIPSCO Equal Payment Budget Plan",
+            "id": "apex_budget_plan",
+            "name": "Equal Payment Budget Plan",
             "type": "Budgeting",
             "target_service": "Consolidated Statement (Levelizes both Gas & Electric Contracts)",
             "is_eligible": True,
@@ -78,18 +78,18 @@ def evaluate_assistance_eligibility(customer: Dict[str, Any], forecast: Dict[str
             "statutory_rule": f"Household income (${annual_income:,.0f}) is {fpl_pct}% of FPL (Statutory limit: <= 60% State Median Income: ${indiana_smi_60:,.0f}).",
             "action_label": "Submit Pre-Screened EAP Application",
             "key_benefits": [
-                f"${grant_amount:.0f} direct cash credit credited to your NIPSCO utility account.",
+                f"${grant_amount:.0f} direct cash credit credited to your utility account.",
                 "Moratorium shutoff protection from December 1 through March 15.",
                 "Never has to be repaid."
             ]
         })
         
-        # 3. NIPSCO Customer Hardship Program
+        # 3. Customer Hardship Program
         is_hardship_eligible = (fpl_pct <= 250.0) or (past_due > 0.0)
         hardship_grant = min(400.0, max(150.0, round(past_due + (projected_bill - baseline_bill), 2)))
         results.append({
-            "id": "nipsco_hardship",
-            "name": "NIPSCO Hardship Fund",
+            "id": "apex_hardship",
+            "name": "Customer Hardship Fund",
             "type": "Crisis Relief",
             "target_service": "Emergency Past-Due & Shutoff Protection Fund",
             "is_eligible": is_hardship_eligible,
@@ -104,15 +104,15 @@ def evaluate_assistance_eligibility(customer: Dict[str, Any], forecast: Dict[str
             "key_benefits": [
                 f"Applies up to ${hardship_grant:.0f} directly against overdue or spike balances.",
                 "Immediate 30-day hold on any disconnection work orders.",
-                "Pairable with the NIPSCO Budget Plan."
+                "Pairable with the Budget Plan."
             ]
         })
         
         # 4. Flexible 3-to-6 Month Payment Agreement
         split_3mo = round((projected_bill + past_due) / 3.0, 2)
         results.append({
-            "id": "nipsco_flexible_arrangement",
-            "name": "NIPSCO Flexible Payment Arrangement",
+            "id": "apex_flexible_arrangement",
+            "name": "Flexible Payment Arrangement",
             "type": "Installment Plan",
             "target_service": "Consolidated Account Installments (Gas + Electric)",
             "is_eligible": True,
@@ -241,7 +241,7 @@ def simulate_enrollment(customer: Dict[str, Any], forecast: Dict[str, Any], prog
     and updated account financial parameters.
     """
     company_key = customer["company"]
-    company_name = "NIPSCO" if company_key == "NIPSCO" else "Columbia Gas of Ohio"
+    company_name = "Apex Power & Gas" if company_key == "APEX" else "Columbia Gas of Ohio"
     
     programs = evaluate_assistance_eligibility(customer, forecast)
     selected_prog = next((p for p in programs if p["id"] == program_id), programs[0])

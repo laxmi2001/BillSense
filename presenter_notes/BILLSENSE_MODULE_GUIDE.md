@@ -1,13 +1,13 @@
-# NiSource BillSense™ – Module Architecture, Simulation Guide & Presenter Playbook
+# Apex BillSense™ – Module Architecture, Simulation Guide & Presenter Playbook
 
 > **Official Module Guide: Concept 3 – Proactive Energy & Assistance Copilot**  
-> **Prepared for:** NiSource & TCS AI Ideathon Presentation & Executive Review  
-> **Territories:** Northern Indiana Public Service Company (NIPSCO) & Columbia Gas of Ohio  
+> **Prepared for:** Energy AI Ideathon Presentation & Executive Review  
+> **Territories:** Apex Power & Gas & Columbia Gas of Ohio  
 > **Version:** 2.3.0 (Production-Verified)  
 > 
 > 📑 **Dedicated Sub-Documents:**  
-> - 🏛️ **Judges' Dossier & Executive Brief:** [`docs/BILLSENSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/BILLSENSE_JUDGES_DOSSIER.md)  
-> - 🎙️ **Presenter Cheat Sheet & Live Demo Playbook:** [`docs/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/BILLSENSE_PRESENTER_CHEAT_SHEET.md)  
+> - 🏛️ **Judges' Dossier & Executive Brief:** [`docs/BILLSENSE_JUDGES_DOSSIER.md`](docs/BILLSENSE_JUDGES_DOSSIER.md)  
+> - 🎙️ **Presenter Cheat Sheet & Live Demo Playbook:** [`docs/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](docs/BILLSENSE_PRESENTER_CHEAT_SHEET.md)  
 
 ---
 
@@ -25,14 +25,14 @@ Extreme Weather Event ──▶ 30-Day Delay ──▶ Customer Opens $350 Bill 
 ```
 
 ### The BillSense Solution: Proactive, Compassionate Mid-Cycle Energy Intelligence
-**NiSource BillSense™** re-architects customer billing by leveraging **Smart Meter (AMI) hourly telemetry**, thermal physics, live weather correlation, and proactive Generative AI:
+**Apex BillSense™** re-architects customer billing by leveraging **Smart Meter (AMI) hourly telemetry**, thermal physics, live weather correlation, and proactive Generative AI:
 - Continuously monitors daily burn rate throughout the billing cycle.
 - Diagnoses the root cause (separating weather degree-day demand from baseload spikes).
 - Sends compassionate, plain-English notifications **up to 17 days before the statement closes**.
 - Pairs the diagnostic warning with **$0-down statutory relief** (EAP, PIPP Plus) and **Levelized Budget Smoothing** to neutralize the financial shock before it occurs.
 
 ```
-[NiSource BillSense Model]
+[Apex BillSense Model]
 Extreme Weather Event ──▶ Real-Time AMI Telemetry ──▶ Staged Velocity Alert (Day 10-16) ──▶ Plain-English Alert ──▶ 1-Click $0-Down Grant/Budget Lock
 ```
 
@@ -40,17 +40,17 @@ Extreme Weather Event ──▶ Real-Time AMI Telemetry ──▶ Staged Velocit
 
 ## 🏛️ 2. Operating Territories & Dual-Commodity Architecture
 
-BillSense is built directly upon the official operating tariffs, rate structures, and customer profiles of NiSource’s two flagship utilities:
+BillSense is built directly upon the official operating tariffs, rate structures, and customer profiles of Apex Energy’s two flagship utilities:
 
 ```mermaid
 graph TD
-    A["NiSource Enterprise Core"] --> B["NIPSCO (Northern Indiana)"]
+    A["Apex Enterprise Core"] --> B["Apex Power & Gas (Dual-Fuel)"]
     A --> C["Columbia Gas of Ohio"]
     
     B --> B1["Dual-Fuel Architecture"]
     B1 --> B2["Gas Meter: GMTR-IN-842109 (Therms)"]
     B1 --> B3["Electric Smart Meter: EMTR-IN-310482 (kWh)"]
-    B --> B4["Statutory Relief: Indiana EAP, NIPSCO Hardship"]
+    B --> B4["Statutory Relief: Indiana EAP, Apex Hardship"]
     
     C --> C1["Single-Commodity Distribution"]
     C1 --> C2["Gas Meter: GMTR-OH-592184 (CCF)"]
@@ -59,7 +59,7 @@ graph TD
 
 ### Commodity & Rate Structure Summary
 
-| Dimension | NIPSCO (Northern Indiana Territory) | Columbia Gas of Ohio (Central/Northern OH) |
+| Dimension | Apex Power & Gas (Dual-Fuel Territory) | Columbia Gas of Ohio (Central/Northern OH) |
 | :--- | :--- | :--- |
 | **Service Model** | **Dual-Fuel Integrated** (Gas Heating + Electric Service) | **Natural Gas Distribution Only** |
 | **Gas Units** | Therms (1 Therm = 100,000 BTU) | CCF (1 CCF = 100 Cubic Feet ≈ 1.037 Therms) |
@@ -74,7 +74,7 @@ graph TD
 
 ## ⚡ 3. Dynamic Multi-Threshold Monitoring & Budget Engine
 
-The core forecasting engine ([`src/forecaster.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/forecaster.py)) replaces static mid-cycle reviews with a multi-tiered, continuous monitoring architecture.
+The core forecasting engine ([`src/forecaster.py`](src/forecaster.py)) replaces static mid-cycle reviews with a multi-tiered, continuous monitoring architecture.
 
 ### A. Four Detection Architectures
 
@@ -153,7 +153,7 @@ $$\text{Projected Statement}(d) = \text{Actual Spend}(d) + \left(\frac{\text{Act
 ---
 
 ### Sub-Tab B: Visual Bill Decomposition
-- **Meter Stream Switcher (Dual-Fuel NIPSCO Accounts):**
+- **Meter Stream Switcher (Dual-Fuel Apex Power & Gas Accounts):**
   - Allows isolating **Natural Gas Meter** (`GMTR-IN-842109` in Therms) vs. **Electric Smart Meter** (`EMTR-IN-310482` in kWh) vs. **Consolidated Costs ($)**.
 - **Dual-Axis Consumption vs. Temperature Chart:**
   - Correlates daily meter volume with ambient temperature.
@@ -187,7 +187,7 @@ $$\text{Projected Statement}(d) = \text{Actual Spend}(d) + \left(\frac{\text{Act
 ### Sub-Tab D: Assistance & Budget Enrollment
 - **Statutory Programs Matrix:**
   - **Indiana EAP (Low-Income Home Energy Assistance):** Up to $\$650$ seasonal grant for households $\le 60\%$ State Median Income.
-  - **NIPSCO Hardship Program:** Up to $\$400$ annual grant for emergency shutoff prevention.
+  - **Apex Hardship Program:** Up to $\$400$ annual grant for emergency shutoff prevention.
   - **Ohio PIPP Plus (Percentage of Income Payment Plan):** Caps gas bill at **$5\%$ of monthly household income** (e.g. $\$65.00/\text{mo}$ installment for a family earning $\$15,600/\text{yr}$), freezing past debt.
   - **Ohio HEAP & WarmChoice:** Emergency weatherization grants.
 - **1-Click Enrollment Experience:**
@@ -203,9 +203,9 @@ Use these step-by-step presentation pathways to demonstrate the full power and i
 
 ---
 
-### Scenario A: The NIPSCO Polar Vortex Dual-Fuel Surge (Marcus Vance)
+### Scenario A: The Apex Power & Gas Polar Vortex Dual-Fuel Surge (Marcus Vance)
 
-> **Customer Profile:** Marcus Vance | Gary, IN | NIPSCO Dual-Fuel | Older 1968 Ranch Home (Poor Insulation) | Annual Income: $\$48,000$
+> **Customer Profile:** Marcus Vance | Gary, IN | Apex Dual-Fuel | Older 1968 Ranch Home (Poor Insulation) | Annual Income: $\$48,000$
 
 1. **Setup:**
    - In the top header dropdown, ensure **Marcus Vance** is selected.
@@ -252,7 +252,7 @@ Use these step-by-step presentation pathways to demonstrate the full power and i
 
 1. **Setup:**
    - In the header dropdown, switch account to **🟢 Sarah Jenkins | #COL-449182**.
-   - Note the seamless utility branding shift from **NIPSCO Blue** to **Columbia Gas of Ohio** with PUCO statutory rules.
+   - Note the seamless utility branding shift from **Apex Navy Blue** to **Columbia Gas of Ohio** with PUCO statutory rules.
 2. **Presenting Assistance Pre-Screening:**
    - Head to Sub-Tab 4 (**Assistance & Budget Enrollment**).
    - Point out that because Sarah earns $100\%$ of the Federal Poverty Level, BillSense automatically identifies her eligibility for **Ohio PIPP Plus**.
@@ -277,7 +277,7 @@ Use these step-by-step presentation pathways to demonstrate the full power and i
 
 ## 📈 6. Business Impact & Measurable Ideathon ROI
 
-Implementing NiSource BillSense delivers quantifiable operational benefits across core utility metrics:
+Implementing Apex BillSense delivers quantifiable operational benefits across core utility metrics:
 
 ```mermaid
 graph LR
@@ -297,7 +297,7 @@ graph LR
     D --> D3["$3.8M bad-debt expense deflection"]
 ```
 
-| Performance Metric | Historical Baseline | With NiSource BillSense | Financial & Operational ROI |
+| Performance Metric | Historical Baseline | With Apex BillSense | Financial & Operational ROI |
 | :--- | :---: | :---: | :--- |
 | **Peak Season High-Bill Inquiries** | 38,400 calls/month | 25,950 calls/month | **32.4% Deflection** ($12,450$ calls deflected @ $\$8.50/\text{call} = \mathbf{\$1.27\text{M/yr}}$ savings) |
 | **Disconnection Work Orders** | 4,200 orders/yr | 2,430 orders/yr | **42.1% Reduction** in field truck rolls ($1,770$ rollbacks @ $\$145/\text{truck} = \mathbf{\$256\text{K/yr}}$) |
@@ -318,4 +318,4 @@ A common question in utility AI evaluations is: *Will evaluating multi-threshold
 
 ---
 
-*(NiSource BillSense™ – Transforming utility operations into compassionate energy intelligence. Version 2.3.0)*
+*(Apex BillSense™ – Transforming utility operations into compassionate energy intelligence. Version 2.3.0)*

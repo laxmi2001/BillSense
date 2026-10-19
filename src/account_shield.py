@@ -1,5 +1,5 @@
 """
-NiSource Customer Intelligence Suite – Concept 5: AccountShield & ScamBuster
+Customer Intelligence Suite – Concept 5: AccountShield & ScamBuster
 Module: src/account_shield.py
 
 Implements zero-trust account security audit logging, "Not Me – 1-Click Rollback"
@@ -52,13 +52,13 @@ DISCONNECTION_THREAT_KEYWORDS = [
 
 PHISHING_URL_PATTERNS = [
     r"https?://[^\s/$.?#].[^\s]*\.(xyz|top|biz|info|claim|refund|online|site)",
-    r"https?://(?!www\.nipsco\.com|nipsco\.com|www\.columbiagasohio\.com|columbiagasohio\.com|www\.nisource\.com|nisource\.com)[^\s]+"
+    r"https?://(?!www\.apexenergy\.com|apexenergy\.com|www\.columbiagasohio\.com|columbiagasohio\.com|www\.utility\.com)[^\s]+"
 ]
 
 
 def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Evaluates suspicious message text against NiSource security policies,
+    Evaluates suspicious message text against utility security policies,
     statutory disconnection guidelines, and customer ledger records.
     """
     if not text or not text.strip():
@@ -82,7 +82,7 @@ def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
         red_flags.append({
             "category": "Illegal Payment Channel Demand",
             "severity": "CRITICAL",
-            "detail": f"Message demands payment via unapproved channel ({', '.join([k.title() for k in found_forbidden])}). Official NiSource policy: NIPSCO and Columbia Gas NEVER accept peer-to-peer apps, gift cards, or crypto."
+            "detail": f"Message demands payment via unapproved channel ({', '.join([k.title() for k in found_forbidden])}). Official utility policy: Energy utilities NEVER accept peer-to-peer apps, gift cards, or crypto."
         })
         
     # 2. Check for coercive, non-statutory urgency
@@ -125,7 +125,7 @@ def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
         red_flags.append({
             "category": "Phishing Domain Detected",
             "severity": "CRITICAL",
-            "detail": "Contains suspicious non-utility URL link. Official utility notices only link to 'nipsco.com' or 'columbiagasohio.com'."
+            "detail": "Contains suspicious non-utility URL link. Official utility notices only link to 'apexenergy.com' or 'columbiagasohio.com'."
         })
         
     # 6. Cross-reference real customer records
@@ -150,10 +150,10 @@ def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
             f"{f'a past-due balance of ${past_due:.2f} under standard arrangement' if past_due > 0 else 'a current balance of $0.00 with ZERO disconnection actions scheduled'}."
         )
     else:
-        verdict_title = "VERIFIED LEGITIMATE NISOURCE NOTIFICATION"
+        verdict_title = "VERIFIED LEGITIMATE UTILITY NOTIFICATION"
         shield_color = "#059669" # Green
         verdict_icon = "✅"
-        real_status_summary = "This message adheres to official NiSource customer communication guidelines and contains no coercive payment threats."
+        real_status_summary = "This message adheres to official utility customer communication guidelines and contains no coercive payment threats."
 
     return {
         "is_scam": is_scam,
@@ -170,11 +170,11 @@ def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
 # 2. Main Streamlit Component Renderer
 # =============================================================================
 
-def render_account_shield_tab(customer: Dict[str, Any], is_nipsco: bool) -> None:
+def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = True) -> None:
     """
-    Renders the complete Concept 5: NiSource AccountShield & ScamBuster view.
+    Renders the complete Concept 5: AccountShield & ScamBuster view.
     """
-    company_name = "NIPSCO" if is_nipsco else "Columbia Gas of Ohio"
+    company_name = "Apex Power & Gas" if is_dual_fuel else "Columbia Gas of Ohio"
     
     # Read rollback session state
     rollback_applied = st.session_state.get("c5_rollback_applied", False)
@@ -209,7 +209,7 @@ def render_account_shield_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
                 <div>
                     <h3 style="margin:0; color:#1E3A8A; font-size:16px;">
-                        🛡️ NiSource AccountShield™ Zero-Trust Protection Active
+                        🛡️ AccountShield™ Zero-Trust Protection Active
                     </h3>
                     <p style="margin:4px 0 0 0; color:#1E40AF; font-size:13px;">
                         Continuously auditing unauthorized credential changes, banking edits, and defending against utility impersonation fraud.
@@ -415,28 +415,28 @@ def render_account_shield_tab(customer: Dict[str, Any], is_nipsco: bool) -> None
             st.write("")
             btn_rep1, btn_rep2 = st.columns([1, 1])
             with btn_rep1:
-                if st.button("🚩 Report to NiSource Fraud Unit", key="btn_rep_fraud", use_container_width=True):
-                    st.toast("Fraud Report #FRD-2026-9041 submitted to NiSource Corporate Security!", icon="✅")
+                if st.button("🚩 Report to Fraud Defense Unit", key="btn_rep_fraud", use_container_width=True):
+                    st.toast("Fraud Report #FRD-2026-9041 submitted to Corporate Security!", icon="✅")
             with btn_rep2:
                 if st.button("📞 Call Official 24/7 CSR Line", key="btn_call_csr", use_container_width=True):
-                    st.info(f"Official Customer Service: **1-800-4-NIPSCO** (1-800-464-7726)" if is_nipsco else "Official Customer Service: **1-800-344-4077**")
+                    st.info("Official Customer Service: **1-800-464-7726** (Apex Customer Service)" if is_dual_fuel else "Official Customer Service: **1-800-344-4077** (Columbia Gas of Ohio)")
         else:
             st.markdown("""
             <div style="background:#FFFFFF; border-left:4px solid #16A34A; border-radius:4px; padding:10px 12px; margin-top:8px;">
                 <div style="font-weight:700; font-size:13px; color:#16A34A;">● Legitimate Utility Channel Characteristics Verified</div>
                 <div style="font-size:12px; color:#334155; margin-top:2px;">
-                    This communication uses official NiSource sender identifiers and does not ask for third-party fund transfers or sensitive credentials.
+                    This communication uses official utility sender identifiers and does not ask for third-party fund transfers or sensitive credentials.
                 </div>
             </div>
             """, unsafe_allow_html=True)
 
     # -------------------------------------------------------------
-    # 3. NiSource Cyber Defense Educational Ribbon
+    # 3. Cyber Defense Educational Ribbon
     # -------------------------------------------------------------
     st.markdown("---")
     st.markdown(f"""
     <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px 18px; font-size:12px; color:#64748B; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span>🔒 <b>NiSource Security Promise:</b> We will never contact you demanding instant payment via Zelle, CashApp, Venmo, or prepaid gift cards.</span>
+        <span>🔒 <b>Utility Security Promise:</b> We will never contact you demanding instant payment via Zelle, CashApp, Venmo, or prepaid gift cards.</span>
         <span>Corporate Cyber Trust Team • Incident Hotline: <b>1-800-555-SAFE</b></span>
     </div>
     """, unsafe_allow_html=True)

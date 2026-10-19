@@ -1,6 +1,6 @@
-# NiSource AI Ideathon: Proposal & Prototype Blueprint
-**Prepared for:** NiSource & TCS AI Ideathon  
-**Target Operating Companies:** Columbia Gas (Gas Distribution) & NIPSCO (Electric & Gas)  
+# Energy AI Ideathon: Proposal & Prototype Blueprint
+**Prepared for:** Energy AI Ideathon  
+**Target Operating Companies:** Columbia Gas (Gas Distribution) & Apex Power & Gas (Electric & Gas)  
 **Document Version:** 2.0  
 
 ---
@@ -9,22 +9,22 @@
 
 Utility companies operate in a capital-intensive, highly regulated, and safety-critical environment. For an AI Ideathon, winning concepts must balance **tangible business impact** (safety, reliability, operating efficiency, customer affordability, and transparency) with a **compelling, working functional prototype** that can be demonstrated live to judges in 3–5 minutes.
 
-This document details **seven production-viable AI concepts** designed for NiSource's operating environment, spanning field operations, pipeline integrity, proactive billing, customer account health, fraud security, moving logistics, and neighborhood safety. Each concept is equipped with business justifications, technical architectures, and step-by-step prototype implementation recipes.
+This document details **seven production-viable AI concepts** designed for Apex Energy's operating environment, spanning field operations, pipeline integrity, proactive billing, customer account health, fraud security, moving logistics, and neighborhood safety. Each concept is equipped with business justifications, technical architectures, and step-by-step prototype implementation recipes.
 
 ---
 
-## Concept 1: NiSource FieldSense – Multimodal Field Operations & Safety Copilot
+## Concept 1: Apex FieldSense – Multimodal Field Operations & Safety Copilot
 
 > **Tagline:** *"Giving every field technician 30 years of utility tribal knowledge and real-time safety compliance in their pocket."*
 
 ### 1. Business Problem
 * **The "Silver Tsunami":** An estimated 30–40% of utility craft technicians and field engineers are approaching retirement over the next 5–10 years. Decades of tribal knowledge regarding legacy equipment variations, regulator stations, and vintage pipe materials are leaving the workforce.
-* **Complex Safety & Compliance Rules:** Technicians must strictly follow OSHA, PHMSA, and NiSource-specific Standard Operating Procedures (SOPs). Flipping through 500-page paper binders or complex PDF intranets on laptops while wearing heavy PPE in freezing winter weather leads to procedural errors, delayed job completion, or safety incidents.
+* **Complex Safety & Compliance Rules:** Technicians must strictly follow OSHA, PHMSA, and Utility-specific Standard Operating Procedures (SOPs). Flipping through 500-page paper binders or complex PDF intranets on laptops while wearing heavy PPE in freezing winter weather leads to procedural errors, delayed job completion, or safety incidents.
 
 ### 2. Proposed AI Solution
 A mobile-optimized **Multimodal Field Assistant** that combines Computer Vision with Retrieval-Augmented Generation (RAG):
 * **Vision-Based Equipment Inspection:** The technician snaps a photo of a gas meter manifold, pressure regulator, or electric transformer. The multimodal AI identifies the make/model, detects visible physical defects (corrosion, improper valve alignments, clearance violations), and verifies installation standards.
-* **Context-Aware SOP RAG:** The technician speaks or types questions naturally (e.g., *"What is the minimum clearance distance from this regulator relief vent to an ignition source?"* or *"Walk me through the purge procedure for this service line."*). The AI answers instantly with exact citations and diagrams from NiSource manuals.
+* **Context-Aware SOP RAG:** The technician speaks or types questions naturally (e.g., *"What is the minimum clearance distance from this regulator relief vent to an ignition source?"* or *"Walk me through the purge procedure for this service line."*). The AI answers instantly with exact citations and diagrams from utility manuals.
 * **Automated Field Work Order Summary:** The AI transcribes the technician's observations and photo evidence, generating a standardized work order completion summary ready to push to IBM Maximo or SAP Work Manager.
 
 ### 3. Business Impact & ROI
@@ -42,7 +42,7 @@ A mobile-optimized **Multimodal Field Assistant** that combines Computer Vision 
    ┌─────────┴────────────────────────┐
    ▼                                  ▼
 [Vision Analysis]           [Vector Database (Chroma/FAISS)]
-(Gemini 1.5 / GPT-4o)        Index of NiSource Gas & Electric SOPs
+(Gemini 1.5 / GPT-4o)        Index of Apex Gas & Electric SOPs
    │                                  │
    └─────────┬────────────────────────┘
              ▼
@@ -59,7 +59,7 @@ A mobile-optimized **Multimodal Field Assistant** that combines Computer Vision 
   * *Image B:* Gas meter with an improper clearance violation (e.g., regulator vent too close to an electric meter/window).
   * *Image C:* Pad-mounted electric transformer with physical damage/corrosion.
 * **Screen 2:** Live Multimodal Inspection:
-  * When Image B is submitted, the AI highlights the clearance violation, quotes NiSource Gas Standards Section 4.2, and alerts the tech.
+  * When Image B is submitted, the AI highlights the clearance violation, quotes Gas Operating Standards Section 4.2, and alerts the tech.
 * **Screen 3:** Audio/Text Q&A:
   * Tech asks: *"What are the mandatory PPE requirements before adjusting this regulator spring?"* AI provides immediate bullet-point guidance.
 * **Screen 4:** Export Button:
@@ -109,7 +109,7 @@ An **Intelligent Damage Prevention & Dispatch Engine**:
 
 ### 5. Prototype MVP Blueprint (Demo Script)
 * **Screen 1:** Executive KPI banner: *"Total 811 Tickets Today: 1,420 | High-Risk Flagged: 38 | Auto-Cleared: 1,180 | Interventions Dispatched: 14"*.
-* **Screen 2:** Live Interactive GIS Map (e.g., Columbus, OH or Merrillville, IN):
+* **Screen 2:** Live Interactive GIS Map (e.g., Columbus, OH or Gary, IN):
   * Pins color-coded: Green (Low Risk), Amber (Medium Risk), Red (Critical Risk).
 * **Screen 3:** Deep Dive Drawer (Click on a Red Pin):
   * Shows ticket details: Excavator = "Tri-State Trenching", Activity = "Directional Boring 10ft deep".
@@ -119,7 +119,7 @@ An **Intelligent Damage Prevention & Dispatch Engine**:
 
 ---
 
-## Concept 3: NiSource BillSense – Proactive Bill Shock & Energy Assistance Copilot
+## Concept 3: Apex BillSense – Proactive Bill Shock & Energy Assistance Copilot
 
 > **Tagline:** *"Transforming the utility-customer relationship from reactive billing complaints into proactive, compassionate energy guidance."*
 
@@ -168,13 +168,13 @@ A **Smart Meter (AMI) Intelligence & Proactive Customer Care Agent**:
   * Dynamic Plotly chart showing daily consumption overlaid with outdoor temperature, clearly demonstrating that usage spiked precisely during sub-zero days.
 * **Screen 3:** Conversational AI Widget:
   * Customer chats: *"Why is my bill so high? Did my meter break?"*
-  * AI responds warmly: *"Your meter is operating normally. Over the weekend of Jan 15-18, temperatures dropped to 4°F, causing heating systems across Northern Indiana to run 65% longer to maintain indoor comfort..."*
+  * AI responds warmly: *"Your meter is operating normally. Over the weekend of Jan 15-18, temperatures dropped to 4°F, causing heating systems across the service region to run 65% longer to maintain indoor comfort..."*
 * **Screen 4:** One-Click Assistance Enrollment:
-  * AI checks eligibility: *"Based on your household profile, you qualify for NIPSCO Budget Plan and Indiana EAP (Energy Assistance Program). Would you like to spread payments over 12 months with one click?"*
+  * AI checks eligibility: *"Based on your household profile, you qualify for Apex Budget Plan and Indiana EAP (Energy Assistance Program). Would you like to spread payments over 12 months with one click?"*
 
 ---
 
-## Concept 4: NiSource AccountHealth & Financial Guardian
+## Concept 4: Apex AccountHealth & Financial Guardian
 
 > **Tagline:** *"Transforming delinquent collections into compassionate, self-service financial empowerment and shutoff prevention."*
 
@@ -234,23 +234,23 @@ A dedicated **Account Health & Payment Recovery Portal**:
 
 ---
 
-## Concept 5: NiSource AccountShield & ScamBuster
+## Concept 5: Apex AccountShield & ScamBuster
 
 > **Tagline:** *"Zero-trust account integrity monitoring and real-time defense against aggressive utility impersonation fraud."*
 
 ### 1. Business Problem
 * **Account Takeover & Unauthorized Changes:** Cyber fraud targeting utility accounts has surged. Unauthorized actors change direct deposit / ACH banking information, divert paperless billing email notifications, or alter service addresses.
-* **Rampant Utility Impersonation Scams:** Scammers routinely call elderly and vulnerable Columbia Gas / NIPSCO customers, claiming: *"Your gas will be shut off in 45 minutes unless you send $250 via Zelle, CashApp, or a prepaid Green Dot card."* Panic-stricken customers inundate call centers with frantic inquiries.
+* **Rampant Utility Impersonation Scams:** Scammers routinely call elderly and vulnerable Columbia Gas / Apex Power & Gas customers, claiming: *"Your gas will be shut off in 45 minutes unless you send $250 via Zelle, CashApp, or a prepaid Green Dot card."* Panic-stricken customers inundate call centers with frantic inquiries.
 
 ### 2. Proposed AI Solution
 A transparent **Account Security Hub & Scam Verification Copilot**:
 * **Live Account Activity & Change Feed:** A transparent, chronological audit trail showing every account change (e.g., *"Direct Debit Bank Account updated on Oct 11 from an unfamiliar IP address"*, *"Authorized Contact added: John Doe"*).
 * **"Not Me – 1-Click Rollback":** If an unauthorized change is spotted, the customer clicks one button to immediately freeze the account, revert the change to previous settings, and trigger a security verification pin.
-* **GenAI "ScamBuster" Verification Agent:** An interactive portal tool where customers can paste suspicious text messages, upload email screenshots, or describe phone calls. The AI cross-checks real NiSource billing databases and delivers an instant verdict:
-  * *"🚨 FAKE ALERT: NiSource never accepts Zelle or prepaid cards. Your actual account balance is $0.00 and your service is in excellent standing."*
+* **GenAI "ScamBuster" Verification Agent:** An interactive portal tool where customers can paste suspicious text messages, upload email screenshots, or describe phone calls. The AI cross-checks real Apex Energy billing databases and delivers an instant verdict:
+  * *"🚨 FAKE ALERT: Apex Energy never accepts Zelle or prepaid cards. Your actual account balance is $0.00 and your service is in excellent standing."*
 
 ### 3. Business Impact & ROI
-* **Customer Trust & Brand Protection:** Positions NiSource as an industry leader in customer cyber protection and digital trust.
+* **Customer Trust & Brand Protection:** Positions Apex Energy as an industry leader in customer cyber protection and digital trust.
 * **Fraud Deflection:** Eliminates costly disputes and ACH bank reversal fees caused by compromised accounts.
 * **Reduction in Emergency Call Surges:** Resolves scam verification inquiries via self-service in seconds rather than tying up emergency CSR agents.
 
@@ -281,11 +281,11 @@ A transparent **Account Security Hub & Scam Verification Copilot**:
 * **Screen 3:** ScamBuster Interactive Input:
   * Demo user pastes a common scam text: *"Columbia Gas Urgent: Immediate shutoff scheduled today due to unpaid bill of $189. Call 800-555-0199 or pay via Zelle."*
 * **Screen 4:** Instant AI Verification Result:
-  * Big red shield: *"Confirmed Scam! Your actual NiSource balance is $0.00. No disconnection notice exists for your account. NiSource never demands instant payment via third-party transfer apps."*
+  * Big red shield: *"Confirmed Scam! Your actual Apex Energy balance is $0.00. No disconnection notice exists for your account. Apex Energy never demands instant payment via third-party transfer apps."*
 
 ---
 
-## Concept 6: NiSource SmartConnect & Moving Concierge
+## Concept 6: Apex SmartConnect & Moving Concierge
 
 > **Tagline:** *"Eliminating the friction of moving with automated service transitions and real-time gas relight safety tracking."*
 
@@ -339,7 +339,7 @@ A dedicated **Move-In / Move-Out Tracking & Safety Concierge**:
 
 ---
 
-## Concept 7: NiSource HomePulse – Continuous Safety Anomaly & Infrastructure Hub
+## Concept 7: Apex HomePulse – Continuous Safety Anomaly & Infrastructure Hub
 
 > **Tagline:** *"Continuous home gas flow monitoring, meter dial self-verification, and neighborhood project transparency."*
 
@@ -351,7 +351,7 @@ A dedicated **Move-In / Move-Out Tracking & Safety Concierge**:
 ### 2. Proposed AI Solution
 A holistic **Home Safety & Neighborhood Operations Transparency Center**:
 * **Continuous Gas Flow Safety Monitor:** Utilizes smart meter (AMI) telemetry to spot non-stop gas flow patterns that deviate from normal cyclic furnace behavior. If continuous flow exceeds 18 hours, it alerts the customer with diagnostic steps (checking water heater overflow or space heaters) and offers an emergency priority safety dispatch.
-* **Neighborhood Pipeline Work Transparency Map:** Displays a live map of planned and active Columbia Gas / NIPSCO infrastructure upgrades within a 1-mile radius:
+* **Neighborhood Pipeline Work Transparency Map:** Displays a live map of planned and active Columbia Gas / Apex Power & Gas infrastructure upgrades within a 1-mile radius:
   * *"Active Project: Main modernization on Maple Ave. Your service will not be interrupted."*
 * **AI Computer Vision Meter Self-Read:** Customers can snap a photo of their gas or electric meter dials; an on-device OCR model reads the index dials instantly, verifies the reading against utility billing bounds, and eliminates estimated bill holds.
 
@@ -395,10 +395,10 @@ The matrix below evaluates all seven concepts across critical ideathon criteria 
 
 | # | Concept Name | Primary Business Pillar | Operating Company | Live Demo "Wow" Factor | Prototype Build Effort | Core Tech Stack | Primary Value Metric |
 | :---: | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| **1** | **FieldSense** | Field Operations & Safety | Columbia Gas & NIPSCO | 🔥 **Exceptional** | 4 – 8 hrs | Streamlit, Vision LLM, RAG | Safety compliance, tribal knowledge retention |
+| **1** | **FieldSense** | Field Operations & Safety | Columbia Gas & Apex Power & Gas | 🔥 **Exceptional** | 4 – 8 hrs | Streamlit, Vision LLM, RAG | Safety compliance, tribal knowledge retention |
 | **2** | **DigSafe AI** | Gas Pipeline Integrity | Columbia Gas | 🗺️ **High** | 4 – 6 hrs | Streamlit, Leaflet/Folium, XGBoost | Third-party strike prevention, capex avoidance |
-| **3** | **BillSense** | Customer Experience & Affordability | Columbia Gas & NIPSCO | 💬 **High** | 3 – 5 hrs | Streamlit, Plotly, Time-series ML, LLM | Call center deflection, bill shock mitigation |
-| **4** | **AccountHealth Guardian** | Account Management & Collections | Columbia Gas & NIPSCO | 💡 **High** | 3 – 5 hrs | Streamlit, Rules Engine, LLM Chat | Shutoff reduction, self-service payment cures |
-| **5** | **AccountShield & ScamBuster** | Cyber Security & Fraud Defense | Columbia Gas & NIPSCO | 🛡️ **High** | 3 – 5 hrs | Streamlit, Event Log, LLM Verifier | Fraud deflection, scam verification |
-| **6** | **SmartConnect Moving Concierge** | Customer Onboarding & Field Logistics | Columbia Gas & NIPSCO | 🚚 **Medium-High**| 4 – 6 hrs | Streamlit, Progress Stepper, Scheduler | Reduced missed appointments, seamless move-in |
-| **7** | **HomePulse Safety Hub** | Asset Safety & Public Transparency | Columbia Gas & NIPSCO | 🔍 **High** | 4 – 6 hrs | Streamlit, AMI Time-Series, Vision OCR | Leak/anomaly detection, dispute elimination |
+| **3** | **BillSense** | Customer Experience & Affordability | Columbia Gas & Apex Power & Gas | 💬 **High** | 3 – 5 hrs | Streamlit, Plotly, Time-series ML, LLM | Call center deflection, bill shock mitigation |
+| **4** | **AccountHealth Guardian** | Account Management & Collections | Columbia Gas & Apex Power & Gas | 💡 **High** | 3 – 5 hrs | Streamlit, Rules Engine, LLM Chat | Shutoff reduction, self-service payment cures |
+| **5** | **AccountShield & ScamBuster** | Cyber Security & Fraud Defense | Columbia Gas & Apex Power & Gas | 🛡️ **High** | 3 – 5 hrs | Streamlit, Event Log, LLM Verifier | Fraud deflection, scam verification |
+| **6** | **SmartConnect Moving Concierge** | Customer Onboarding & Field Logistics | Columbia Gas & Apex Power & Gas | 🚚 **Medium-High**| 4 – 6 hrs | Streamlit, Progress Stepper, Scheduler | Reduced missed appointments, seamless move-in |
+| **7** | **HomePulse Safety Hub** | Asset Safety & Public Transparency | Columbia Gas & Apex Power & Gas | 🔍 **High** | 4 – 6 hrs | Streamlit, AMI Time-Series, Vision OCR | Leak/anomaly detection, dispute elimination |

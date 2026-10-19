@@ -1,18 +1,18 @@
-# 🎙️ NiSource SmartConnect™ Moving Concierge – Presenter Cheat Sheet & Live Demo Playbook
+# 🎙️ Apex SmartConnect™ Moving Concierge – Presenter Cheat Sheet & Live Demo Playbook
 
 > **Document Type:** Live Presentation Notes, Speaker Cue Cards & Demo Script  
 > **Audience:** Presenter / Pitch Team  
 > **Target:** 3-Minute Lightning Pitch or 5-Minute Full Technical Demo  
-> **Module:** Concept 6 (NiSource SmartConnect™ Moving Concierge & Field Dispatch Optimization)  
-> **Companion Document for Judges:** [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/SMARTCONNECT_JUDGES_DOSSIER.md)
+> **Module:** Concept 6 (Apex SmartConnect™ Moving Concierge & Field Dispatch Optimization)  
+> **Companion Document for Judges:** [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](docs/SMARTCONNECT_JUDGES_DOSSIER.md)
 
 ---
 
 ## ⚡ 1. The 30-Second Elevator Hook (Memorize This!)
 
-> *"Judges, moving is universally rated as one of life’s top three most stressful events. But for natural gas utilities like NIPSCO and Columbia Gas, moving is a high-stakes physical safety operation—not a remote software switch. By law, a certified gas technician must physically enter your home to pressure-test the lines and relight your furnace.*  
+> *"Judges, moving is universally rated as one of life’s top three most stressful events. But for natural gas utilities like Apex Power & Gas and Columbia Gas, moving is a high-stakes physical safety operation—not a remote software switch. By law, a certified gas technician must physically enter your home to pressure-test the lines and relight your furnace.*  
 > 
-> *The utility industry’s biggest operational failure point? **Aborted truck rolls**. The technician arrives, but no adult is home, pets are loose, or moving boxes block the basement furnace. That wasted visit costs NiSource **$145 every single time**, burning over $3.8 million a year.*  
+> *The utility industry’s biggest operational failure point? **Aborted truck rolls**. The technician arrives, but no adult is home, pets are loose, or moving boxes block the basement furnace. That wasted visit costs Apex Energy **$145 every single time**, burning over $3.8 million a year.*  
 > 
 > *Today, we built **SmartConnect™ Moving Concierge**. It gives customers a 5-stage milestone stepper, an AI computer vision check that verifies furnace clearance before the van rolls, live Uber-style GPS tracking of their technician, and an industry-first **1-Click Route Slot Swap** so customers whose moving vans are delayed can swap appointment windows with a neighbor in seconds. Let me show you how it works live."*
 
@@ -23,7 +23,7 @@
 Keep these numbers on the tip of your tongue during your presentation and judge Q&A:
 
 * **$145.00:** The utility industry cost of a single aborted field truck roll ("dry run").
-* **180,000:** Annual residential moves across NiSource service territories (12–15% annual mover churn).
+* **180,000:** Annual residential moves across Apex Energy service territories (12–15% annual mover churn).
 * **68.2%:** Reduction in aborted truck rolls achieved by SmartConnect’s pre-visit safety checklist and AI photo verification.
 * **$4.00 Million:** Total annual operational value generated ($2.63M in avoided aborted truck rolls + $1.37M in contact center call deflection).
 * **~20 Minutes:** Live arrival ETA of certified technician Dave Miller (2 stops away).
@@ -82,7 +82,7 @@ Follow this exact sequence while sharing your screen.
      - *Amber marker:* Stop 2 (Tech Current Location – 2 Stops Away)  
      - *Red star:* Destination (742 Evergreen Terrace – Your Residence)  
      - *Dotted blue line:* Live service route corridor.
-  5. *(Optional Power Move):* In the sidebar, toggle between **NIPSCO** and **Columbia Gas** to show how the map dynamically shifts coordinates between Gary/Merrillville, Indiana and Columbus, Ohio!
+  5. *(Optional Power Move):* In the sidebar, toggle between **Apex Power & Gas** and **Columbia Gas** to show how the map dynamically shifts coordinates between Gary, Indiana and Columbus, Ohio!
 * **What to say:**
   > *"Instead of the dread of a vague 4-hour utility arrival window—where the customer is trapped sitting on an empty floor—SmartConnect delivers Uber-like visibility.  
   > Marcus sees technician Dave Miller’s exact location, vehicle ID, contact phone, and a live 20-minute arrival countdown. He knows precisely when Dave is arriving."*
@@ -130,7 +130,7 @@ Follow this exact sequence while sharing your screen.
   > *"The computer vision model detects spatial bounding boxes around the appliance and nearby obstacles. If clearance is less than 36 inches, the UI doesn't fail them; it displays a friendly actionable alert: 'Boxes detected within 18 inches of furnace. Please move boxes to the opposite wall to ensure technician access.'  
   > The customer clears the path, retakes the photo, and gains instant green approval—fixing the problem hours before the technician ever arrives."*
 
-### Q4: "What is the business case and how does NiSource realize $4.0M in value?"
+### Q4: "What is the business case and how does Apex Energy realize $4.0M in value?"
 * **Your Answer:**
   > *"The ROI is derived from two hard-dollar utility operational metrics across 180,000 annual moves:  
   > First, aborted truck rolls: 14.8% of appointments currently fail on first attempt. At $145 per truck roll, that wastes $3.86M. SmartConnect cuts aborted visits by 68.2%, recovering **$2.63M in direct field labor and fuel savings**.  
@@ -139,4 +139,4 @@ Follow this exact sequence while sharing your screen.
 
 ---
 
-*NiSource SmartConnect™ Moving Concierge • Presenter Cheat Sheet & Pitch Playbook • Confidential — For Internal Demo Team Use Only*
+*Apex SmartConnect™ Moving Concierge • Presenter Cheat Sheet & Pitch Playbook • Confidential — For Internal Demo Team Use Only*

@@ -1,7 +1,7 @@
 """
-NiSource BillSense – Proactive Bill Shock & Energy Assistance Copilot
-NiSource & TCS AI Ideathon Functional Prototype
-Operating Companies: NIPSCO (Northern Indiana) & Columbia Gas (Ohio)
+BillSense – Proactive Bill Shock & Energy Assistance Copilot
+Energy Customer Intelligence Platform Prototype
+Operating Companies: Apex Power & Gas (Dual-Fuel) & Columbia Gas (Ohio)
 """
 
 import streamlit as st
@@ -42,7 +42,7 @@ from src.home_pulse import render_home_pulse_tab
 # Streamlit Page Setup & Styling
 # -------------------------------------------------------------
 st.set_page_config(
-    page_title="NiSource BillSense | Proactive Energy Copilot",
+    page_title="BillSense | Proactive Energy Copilot",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -51,7 +51,7 @@ st.set_page_config(
 # Initialize Multi-Concept Suite Session State
 init_suite_session_state(st.session_state)
 
-# Custom CSS for Authentic NIPSCO Website / Customer Portal UI
+# Custom CSS for Customer Portal UI
 st.markdown("""
 <style>
     /* -------------------------------------------------------------
@@ -287,7 +287,7 @@ st.markdown("""
         color: #004B87 !important;
     }
 
-    /* Active tab gets ONLY clean NIPSCO Blue bottom line */
+    /* Active tab gets ONLY clean Brand Blue bottom line */
     .stTabs button[data-baseweb="tab"][aria-selected="true"] {
         color: #004B87 !important;
         background-color: #EFF6FF !important;
@@ -385,9 +385,9 @@ st.markdown("""
     }
     
     /* -------------------------------------------------------------
-       NIPSCO HEADER & HERO ACCOUNT CARD
+       PORTAL HEADER & HERO ACCOUNT CARD
        ------------------------------------------------------------- */
-    .nipsco-topbar {
+    .portal-topbar {
         background-color: #002D54 !important;
         color: #E2E8F0 !important;
         padding: 7px 20px !important;
@@ -398,32 +398,32 @@ st.markdown("""
         border-radius: 8px 8px 0 0 !important;
         border-bottom: 1px solid rgba(255,255,255,0.1) !important;
     }
-    .nipsco-parent-tag {
+    .portal-parent-tag {
         font-weight: 700 !important;
         letter-spacing: 0.5px !important;
         color: #93C5FD !important;
     }
-    .nipsco-hotline {
+    .portal-hotline {
         color: #FDE047 !important;
         font-weight: 600 !important;
     }
-    .nipsco-top-link {
+    .portal-top-link {
         color: #E2E8F0 !important;
         text-decoration: none !important;
     }
-    .nipsco-top-link:hover {
+    .portal-top-link:hover {
         color: #FFFFFF !important;
         text-decoration: underline !important;
     }
     
     /* -------------------------------------------------------------
-       NIPSCO NAVBAR & HEADER DROPDOWN (ELEVATED "POP-UP" VISUAL LOOK)
+       PORTAL NAVBAR & HEADER DROPDOWN (ELEVATED "POP-UP" VISUAL LOOK)
        ------------------------------------------------------------- */
-    div[data-testid="stHorizontalBlock"]:has(.nipsco-popup-dropdown) {
+    div[data-testid="stHorizontalBlock"]:has(.portal-popup-dropdown) {
         align-items: center !important;
     }
 
-    div[data-testid="stHorizontalBlock"]:has(.nipsco-navbar-left) {
+    div[data-testid="stHorizontalBlock"]:has(.portal-navbar-left) {
         background-color: #FFFFFF !important;
         padding: 8px 22px !important;
         border-bottom: 3px solid #004B87 !important;
@@ -433,18 +433,18 @@ st.markdown("""
         border-radius: 0 !important;
     }
     
-    .nipsco-navbar-left {
+    .portal-navbar-left {
         display: flex !important;
         align-items: center !important;
         gap: 28px !important;
     }
-    .nipsco-nav-menu {
+    .portal-nav-menu {
         display: flex !important;
         align-items: center !important;
         gap: 22px !important;
         flex-wrap: wrap !important;
     }
-    .nipsco-nav-link {
+    .portal-nav-link {
         font-size: 13.5px !important;
         font-weight: 600 !important;
         color: #374151 !important;
@@ -452,7 +452,7 @@ st.markdown("""
         text-decoration: none !important;
         white-space: nowrap !important;
     }
-    .nipsco-nav-link-active {
+    .portal-nav-link-active {
         color: #004B87 !important;
         border-bottom: 3px solid #0072CE !important;
         padding-bottom: 5px !important;
@@ -462,16 +462,16 @@ st.markdown("""
        ELEVATED "POP-UP" VISUAL LOOK FOR BOTH DROPDOWNS
        (Customer Profile & Weather Simulation Dropdowns)
        ------------------------------------------------------------- */
-    .nipsco-popup-dropdown {
+    .portal-popup-dropdown {
         display: flex !important;
         justify-content: flex-end !important;
         width: 100% !important;
     }
-    .nipsco-popup-dropdown div[data-testid="stSelectbox"] {
+    .portal-popup-dropdown div[data-testid="stSelectbox"] {
         margin-bottom: 0 !important;
         width: 100% !important;
     }
-    .nipsco-popup-dropdown div[data-baseweb="select"] > div {
+    .portal-popup-dropdown div[data-baseweb="select"] > div {
         background: #FFFFFF !important;
         border: 1.5px solid #0072CE !important;
         border-radius: 22px !important;
@@ -486,18 +486,18 @@ st.markdown("""
         padding-left: 14px !important;
         padding-right: 10px !important;
     }
-    .nipsco-popup-dropdown div[data-baseweb="select"] > div:hover {
+    .portal-popup-dropdown div[data-baseweb="select"] > div:hover {
         border-color: #003366 !important;
         background-color: #F8FAFC !important;
         box-shadow: 0 6px 18px rgba(0, 75, 135, 0.24), 0 2px 5px rgba(0, 0, 0, 0.1) !important;
         transform: translateY(-1.5px) !important;
     }
-    .nipsco-popup-dropdown div[data-baseweb="select"] * {
+    .portal-popup-dropdown div[data-baseweb="select"] * {
         color: #004B87 !important;
         font-weight: 700 !important;
         font-size: 13px !important;
     }
-    .nipsco-popup-dropdown div[data-baseweb="select"] svg {
+    .portal-popup-dropdown div[data-baseweb="select"] svg {
         fill: #0072CE !important;
     }
 
@@ -526,7 +526,7 @@ st.markdown("""
     }
 
     /* Breadcrumbs Bar Row with Directly Stacked Weather Dropdown Below Profile */
-    div[data-testid="stHorizontalBlock"]:has(.nipsco-breadcrumbs-container) {
+    div[data-testid="stHorizontalBlock"]:has(.portal-breadcrumbs-container) {
         background-color: #EAEEF3 !important;
         padding: 6px 18px !important;
         border-radius: 0 0 6px 6px !important;
@@ -535,17 +535,17 @@ st.markdown("""
         align-items: center !important;
         margin-bottom: 18px !important;
     }
-    .nipsco-breadcrumbs-container {
+    .portal-breadcrumbs-container {
         font-size: 12px !important;
         color: #64748B !important;
     }
-    .nipsco-breadcrumbs-container a {
+    .portal-breadcrumbs-container a {
         color: #004B87 !important;
         text-decoration: none !important;
         font-weight: 500 !important;
     }
 
-    .nipsco-account-card {
+    .portal-account-card {
         background-color: #FFFFFF !important;
         border: 1px solid #D8DFE6 !important;
         border-left: 6px solid #004B87 !important;
@@ -560,7 +560,7 @@ st.markdown("""
         gap: 16px !important;
         color: #334155 !important;
     }
-    .official-nipsco-badge {
+    .official-portal-badge {
         background-color: #004B87 !important;
         color: #FFFFFF !important;
         padding: 3px 10px !important;
@@ -572,8 +572,8 @@ st.markdown("""
         line-height: 1.4 !important;
         box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
     }
-    .official-nipsco-badge,
-    .official-nipsco-badge * {
+    .official-portal-badge,
+    .official-portal-badge * {
         color: #FFFFFF !important;
     }
     .nac-ami-status {
@@ -972,9 +972,9 @@ st.markdown("""
     }
 
     /* -------------------------------------------------------------
-       NIPSCO FOOTER (HIGH CONTRAST ON DARK NAVY)
+       PORTAL FOOTER (HIGH CONTRAST ON DARK NAVY)
        ------------------------------------------------------------- */
-    .nipsco-portal-footer {
+    .portal-portal-footer {
         background-color: #002D54 !important;
         color: #E2E8F0 !important;
         padding: 36px 26px 24px 26px !important;
@@ -983,13 +983,13 @@ st.markdown("""
         font-size: 13px !important;
         box-shadow: 0 4px 12px rgba(0, 45, 84, 0.15) !important;
     }
-    .nipsco-portal-footer,
-    .nipsco-portal-footer p,
-    .nipsco-portal-footer div,
-    .nipsco-portal-footer span {
+    .portal-portal-footer,
+    .portal-portal-footer p,
+    .portal-portal-footer div,
+    .portal-portal-footer span {
         color: #CBD5E1 !important;
     }
-    .nipsco-portal-footer h4,
+    .portal-portal-footer h4,
     .npf-col h4 {
         color: #FFFFFF !important;
         font-size: 14px !important;
@@ -1010,7 +1010,7 @@ st.markdown("""
         margin: 0 !important;
     }
     .npf-col li,
-    .nipsco-portal-footer li {
+    .portal-portal-footer li {
         margin-bottom: 10px !important;
         color: #E2E8F0 !important;
         font-size: 13px !important;
@@ -1037,18 +1037,18 @@ st.markdown("""
         font-weight: 600 !important;
     }
     .npf-col a,
-    .nipsco-portal-footer a {
+    .portal-portal-footer a {
         color: #93C5FD !important;
         text-decoration: none !important;
         transition: color 0.15s ease !important;
     }
     .npf-col a:hover,
-    .nipsco-portal-footer a:hover {
+    .portal-portal-footer a:hover {
         color: #FFFFFF !important;
         text-decoration: underline !important;
     }
     .npf-bottom,
-    .nipsco-portal-footer .npf-bottom {
+    .portal-portal-footer .npf-bottom {
         border-top: 1px solid rgba(255,255,255,0.18) !important;
         padding-top: 18px !important;
         margin-top: 16px !important;
@@ -1060,7 +1060,7 @@ st.markdown("""
         gap: 10px !important;
     }
     .npf-bottom div,
-    .nipsco-portal-footer .npf-bottom div {
+    .portal-portal-footer .npf-bottom div {
         color: #CBD5E1 !important;
     }
 </style>
@@ -1131,11 +1131,11 @@ def render_synthesis_modal():
             new_name = st.text_input("Account Holder Name:", value="Jordan Hayes")
             new_comp = st.selectbox(
                 "Operating Utility Company:",
-                ["NIPSCO", "COLUMBIA_GAS"],
-                format_func=lambda x: "NIPSCO (Northern Indiana Dual-Fuel)" if x == "NIPSCO" else "Columbia Gas of Ohio (Natural Gas Only)"
+                ["APEX", "COLUMBIA_GAS"],
+                format_func=lambda x: "Apex Power & Gas (Dual-Fuel Division)" if x == "APEX" else "Columbia Gas of Ohio (Natural Gas Only)"
             )
-            new_city = "Gary, IN" if new_comp == "NIPSCO" else "Columbus, OH"
-            new_fuel = "Dual Fuel (Gas & Electric)" if new_comp == "NIPSCO" else "Natural Gas Distribution"
+            new_city = "Gary, IN" if new_comp == "APEX" else "Columbus, OH"
+            new_fuel = "Dual Fuel (Gas & Electric)" if new_comp == "APEX" else "Natural Gas Distribution"
             new_sqft = st.slider("Home Square Footage:", min_value=900, max_value=4500, value=2100, step=50, help="Conditioned floor area affecting thermal heating/cooling degree load.")
             new_insul = st.selectbox("Building Envelope & Insulation:", [
                 "Poor / Vintage 1968 (Drafty, High Heat Loss)",
@@ -1184,16 +1184,16 @@ def render_synthesis_modal():
 # -------------------------------------------------------------
 # Corporate Metadata & Operating Entity Resolution
 # -------------------------------------------------------------
-is_nipsco = (customer["company"] == "NIPSCO")
-comp_short = "NIPSCO" if is_nipsco else "Columbia Gas"
+is_apex = (customer["company"] == "APEX")
+comp_short = "Apex Power" if is_apex else "Columbia Gas"
 comp_meta = OPERATING_TERRITORIES[customer["company"]]
-gas_hotline = "1-800-634-3524" if is_nipsco else "1-800-344-4077"
+gas_hotline = "1-800-634-3524" if is_apex else "1-800-344-4077"
 
 # -------------------------------------------------------------
 # Multi-Page Navigation Configuration & State
 # -------------------------------------------------------------
 NAV_PAGES = [
-    "📊 Overview",
+    "⚡ BillSense",
     "💳 Account Health Guardian",
     "🛡️ AccountShield & ScamBuster",
     "🚚 SmartConnect Moving Concierge",
@@ -1284,19 +1284,19 @@ else:  # polar_vortex
     root_cause_text = f"Sustained sub-zero arctic freeze (overnight low of {sim_low_temp:.1f}°F) in {customer['city']} driving heating runtimes up"
 
 # -------------------------------------------------------------
-# NIPSCO Official Website & Customer Portal Header Structure
+# Official Website & Customer Portal Header Structure
 # -------------------------------------------------------------
-is_nipsco = (customer["company"] == "NIPSCO")
-comp_short = "NIPSCO" if is_nipsco else "Columbia Gas"
+is_apex = (customer["company"] == "APEX")
+comp_short = "Apex Power" if is_apex else "Columbia Gas"
 company_name = comp_meta["company_name"]
-parent_tag = "A NiSource Company | Northern Indiana Territory" if is_nipsco else "A NiSource Company | Central & Northern Ohio Territory"
-gas_hotline = "1-800-634-3524" if is_nipsco else "1-800-344-4077"
-elec_hotline_html = '<span style="color:#64748B;">|</span> <span class="nipsco-hotline">⚡ Power Outage: <strong>1-800-264-7726</strong></span>' if is_nipsco else ''
-outage_url = "https://www.nipsco.com/outages" if is_nipsco else "https://www.columbiagasohio.com/outages"
-safety_url = "https://www.nipsco.com/safety" if is_nipsco else "https://www.columbiagasohio.com/safety"
-logo_img_url = "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/nipsco-logo.png"
+parent_tag = "Apex Energy Solutions | Dual-Fuel Service Territory" if is_apex else "Central & Northern Ohio Territory"
+gas_hotline = "1-800-634-3524" if is_apex else "1-800-344-4077"
+elec_hotline_html = '<span style="color:#64748B;">|</span> <span class="portal-hotline">⚡ Power Outage: <strong>1-800-264-7726</strong></span>' if is_apex else ''
+outage_url = "https://www.apexenergy.com/outages" if is_apex else "https://www.columbiagasohio.com/outages"
+safety_url = "https://www.apexenergy.com/safety" if is_apex else "https://www.columbiagasohio.com/safety"
+logo_img_url = "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/portal-logo.png"
 
-# Meter badges HTML with NIPSCO portal styling
+# Meter badges HTML with portal styling
 if customer.get("has_dual_meters"):
     meter_badges_html = (
         f'<span class="nac-meter-badge-gas">🔥 Natural Gas Meter: <strong>{customer.get("gas_meter_id")}</strong> ({customer.get("gas_sa_id")})</span> '
@@ -1310,28 +1310,28 @@ else:
     service_type_tag = "Residential Natural Gas Distribution"
 
 # 1. Top Utility Ribbon (Strictly flush-left HTML string to prevent Markdown indented-code-block parsing)
-topbar_html = f"""<div class="nipsco-topbar">
-<div class="nipsco-topbar-left">
-<span class="nipsco-parent-tag">{parent_tag}</span>
+topbar_html = f"""<div class="portal-topbar">
+<div class="portal-topbar-left">
+<span class="portal-parent-tag">{parent_tag}</span>
 <span style="color:#64748B;">|</span>
 <span>Residential Customer Portal</span>
 </div>
-<div class="nipsco-topbar-right">
-<span class="nipsco-hotline">🚨 24/7 Gas Emergency: <strong>{gas_hotline}</strong></span>
+<div class="portal-topbar-right">
+<span class="portal-hotline">🚨 24/7 Gas Emergency: <strong>{gas_hotline}</strong></span>
 {elec_hotline_html}
 <span style="color:#64748B;">|</span>
-<a href="{outage_url}" target="_blank" class="nipsco-top-link">Outage Map</a>
+<a href="{outage_url}" target="_blank" class="portal-top-link">Outage Map</a>
 <span style="color:#64748B;">|</span>
-<a href="{safety_url}" target="_blank" class="nipsco-top-link">Safety & 811</a>
+<a href="{safety_url}" target="_blank" class="portal-top-link">Safety & 811</a>
 <span style="color:#64748B;">|</span>
-<span class="nipsco-top-link">Español</span>
+<span class="portal-top-link">Español</span>
 </div>
 </div>"""
 st.markdown(topbar_html, unsafe_allow_html=True)
 
 # 2. Main Navigation Bar with Integrated Account Switcher (Header Section)
-if is_nipsco:
-    logo_brand_html = f'<img src="{logo_img_url}" alt="NIPSCO Logo" style="height:40px; display:block;">'
+if is_apex:
+    logo_brand_html = '<div style="display:flex; align-items:center; gap:10px;"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#004B87"/><path d="M22 6 L12 21 L19 21 L18 34 L28 19 L21 19 Z" fill="#FFC72C"/></svg><div><div style="font-size:19px; font-weight:800; color:#004B87; line-height:1.1; letter-spacing:-0.4px;">Apex Power<span style="font-size:12px; font-weight:600; color:#0072CE; margin-left:5px;">& Gas</span></div><div style="font-size:10px; font-weight:600; color:#64748B; text-transform:uppercase; letter-spacing:0.8px;">Apex Energy Systems</div></div></div>'
 else:
     logo_brand_html = (
         '<div style="display:flex; align-items:center; gap:10px;">'
@@ -1342,7 +1342,7 @@ else:
         '</svg>'
         '<div>'
         '<div style="font-size:19px; font-weight:800; color:#004B87; line-height:1.1; letter-spacing:-0.4px;">Columbia Gas<span style="font-size:12px; font-weight:600; color:#0072CE; margin-left:5px;">of Ohio</span></div>'
-        '<div style="font-size:10px; font-weight:600; color:#64748B; text-transform:uppercase; letter-spacing:0.8px;">A NiSource Company</div>'
+        '<div style="font-size:10px; font-weight:600; color:#64748B; text-transform:uppercase; letter-spacing:0.8px;">Regulated Gas Utility</div>'
         '</div>'
         '</div>'
     )
@@ -1352,9 +1352,9 @@ account_options = [c["id"] for c in roster] + [SYNTHESIS_ACTION_KEY]
 
 def format_account_label(cid):
     if cid == SYNTHESIS_ACTION_KEY:
-        return "➕ Synthesize Custom Profile..."
+        return "➕ Add Custom Account..."
     c = customer_map[cid]
-    return f"🟢 {c['name']} | #{c['id']}"
+    return f"{c['name']} (#{c['id']})"
 
 def on_account_change():
     selected = st.session_state.header_account_selector
@@ -1371,20 +1371,20 @@ if st.session_state.get("header_account_selector") == SYNTHESIS_ACTION_KEY:
 nav_c1, nav_c2 = st.columns([2.9, 1.35], vertical_alignment="center")
 with nav_c1:
     st.markdown(f"""
-    <div class="nipsco-navbar-left">
-        <div class="nipsco-logo-container">
+    <div class="portal-navbar-left">
+        <div class="portal-logo-container">
             {logo_brand_html}
         </div>
-        <div class="nipsco-nav-menu">
-            <span class="nipsco-nav-link nipsco-nav-link-active">My Account</span>
-            <span class="nipsco-nav-link">Bills & Payments</span>
-            <span class="nipsco-nav-link">Outage Center</span>
-            <span class="nipsco-nav-link">Safety & 811</span>
+        <div class="portal-nav-menu">
+            <span class="portal-nav-link portal-nav-link-active">My Account</span>
+            <span class="portal-nav-link">Bills & Payments</span>
+            <span class="portal-nav-link">Outage Center</span>
+            <span class="portal-nav-link">Safety & 811</span>
         </div>
     </div>
     """, unsafe_allow_html=True)
 with nav_c2:
-    st.markdown('<div class="nipsco-popup-dropdown">', unsafe_allow_html=True)
+    st.markdown('<div class="portal-popup-dropdown">', unsafe_allow_html=True)
     st.selectbox(
         "Account Profile Switcher",
         options=account_options,
@@ -1402,10 +1402,10 @@ if st.session_state.get("show_synthesis_modal", False):
     render_synthesis_modal()
 
 # 3. Clean Full-Width Breadcrumbs Bar
-site_domain = "nipsco.com" if is_nipsco else "columbiagasohio.com"
+site_domain = "apexenergy.com" if is_apex else "columbiagasohio.com"
 nav_display_title = selected_nav.split(" ", 1)[-1] if " " in selected_nav else selected_nav
 st.markdown(f"""
-<div class="nipsco-breadcrumbs-container">
+<div class="portal-breadcrumbs-container">
     <a href="#">{site_domain}</a> &nbsp;›&nbsp;
     <a href="#">My Account</a> &nbsp;›&nbsp;
     <a href="#">Energy Services Suite</a> &nbsp;›&nbsp;
@@ -1431,24 +1431,19 @@ def format_weather_label(scen_key):
 # =============================================================
 
 def render_overview_subtab_a(customer, forecast, root_cause_icon, root_cause_text):
-    """Sub-tab a: Customer Overview and Shock Alert (Concept 3 Mid-Cycle Shock Detection)"""
-    st.markdown("### ⚡ Dynamic Multi-Threshold Monitoring & Proactive Bill Shock Detection")
-    st.caption("AMI smart meters analyze telemetry continuously throughout the billing cycle to detect surge velocity and personal budget breaches.")
+    """Sub-tab a: Monthly Bill Tracker & Proactive Early Warning"""
+    st.markdown("### ⚡ Monthly Bill Tracker & Proactive Early Warning")
+    st.caption("We continuously monitor your household energy usage so you're never surprised by an unexpected bill statement.")
 
-    # 1. Interactive Control Panel for Live Parameter Tuning
-    with st.container(border=True):
-        st.markdown(
-            '<div style="font-size:13.5px; font-weight:700; color:#004B87; display:flex; align-items:center; gap:8px; margin-bottom:8px;">'
-            '<span>⚙️ <b>Live Monitoring Architecture & Personal Budget Simulation Controls</b></span>'
-            '</div>',
-            unsafe_allow_html=True
-        )
+    # 1. Interactive Control Panel for Live Parameter Tuning (Demo & Testing Expander)
+    with st.expander("⚙️ Simulation & Demo Controls (Adjust Day, Weather & Budget)", expanded=False):
+        st.caption("Use these controls during demonstrations to simulate billing cycle progress, weather surges, and personal spending caps:")
         c_mode, c_thresh, c_budget, c_day = st.columns([1.3, 1.0, 1.0, 1.1])
         
         mode_options = {
-            "hybrid": "Hybrid Staged (Recommended)",
-            "dynamic_threshold": "Dynamic Velocity Trigger",
-            "mid_cycle": "Statutory Mid-Cycle (Day 16)",
+            "hybrid": "Smart Early Warning (Recommended)",
+            "dynamic_threshold": "Velocity Spike Trigger",
+            "mid_cycle": "Standard Mid-Cycle (Day 16)",
             "custom_budget": "Personal Budget Cap Only"
         }
         
@@ -1457,177 +1452,220 @@ def render_overview_subtab_a(customer, forecast, root_cause_icon, root_cause_tex
             mode_keys = list(mode_options.keys())
             mode_idx = mode_keys.index(current_mode) if current_mode in mode_keys else 0
             st.selectbox(
-                "Detection Architecture:",
+                "Alert Sensitivity Mode:",
                 options=mode_keys,
                 format_func=lambda k: mode_options[k],
                 index=mode_idx,
                 key="ctrl_alert_mode",
-                help="Choose between staged dynamic thresholds, velocity crossing, static mid-cycle, or personal budget cap."
+                help="Choose how early the system warns you of higher spending."
             )
             
         with c_thresh:
             current_thresh = float(st.session_state.get("ctrl_shock_thresh", st.session_state.get("shock_threshold_pct", 25.0)))
             st.slider(
-                "Shock Threshold (%):",
+                "Bill Spike Sensitivity (%):",
                 min_value=10.0,
                 max_value=50.0,
                 value=current_thresh,
                 step=5.0,
                 key="ctrl_shock_thresh",
-                help="Percentage surge above baseline required to trigger an automated warning."
+                help="Percentage surge above normal required to trigger an automated warning."
             )
             
         with c_budget:
             current_bcap = float(st.session_state.get("ctrl_budget_cap", st.session_state.get("custom_budget_cap", 0.0)))
             st.number_input(
-                "Monthly Budget Cap ($):",
+                "My Monthly Spending Cap ($):",
                 min_value=0.0,
                 max_value=800.0,
                 value=current_bcap,
                 step=10.0,
                 key="ctrl_budget_cap",
-                help="Set a custom monthly spending cap (e.g., $220.00). Set to 0 to disable."
+                help="Set a personal monthly spending limit (e.g. $220.00). Enter 0 to disable."
             )
             
         with c_day:
             current_eday = int(st.session_state.get("ctrl_eval_day", st.session_state.get("eval_cycle_day", 16)))
             st.slider(
-                "Simulate Cycle Day:",
+                "Billing Period Progress (Day):",
                 min_value=5,
                 max_value=28,
                 value=current_eday,
                 step=1,
                 key="ctrl_eval_day",
-                help="Evaluate AMI telemetry at different points in the 30-day billing cycle."
+                help="Simulate energy consumption at different points in your 30-day billing cycle."
             )
 
-    # 2. Prominent Shock Alert Banner
-    headline_text = forecast.get("alert_headline", f"⚠️ {forecast['severity'].upper()}: High Bill Warning Detected")
-    trigger_text = forecast.get("alert_trigger_reason", "")
+    # 2. Prominent Plain-English Alert Banner
     budget_pill = ""
     if forecast.get("budget_is_alert"):
         budget_pill = (
             f'<span style="background-color:#FEE2E2; color:#B91C1C; padding:3px 8px; border-radius:4px; '
             f'font-size:12px; font-weight:700; border:1px solid #FECACA; margin-left:8px;">'
-            f'🎯 Budget Cap Exceeded (+${forecast["budget_breach_amount"]:.2f})</span>'
+            f'🎯 Spending Cap Exceeded (+${forecast["budget_breach_amount"]:.2f})</span>'
         )
     elif forecast.get("custom_budget_cap") and forecast.get("custom_budget_cap") > 0:
         budget_pill = (
             f'<span style="background-color:#DCFCE7; color:#15803D; padding:3px 8px; border-radius:4px; '
             f'font-size:12px; font-weight:700; border:1px solid #BBF7D0; margin-left:8px;">'
-            f'🎯 Tracking Within ${forecast["custom_budget_cap"]:.2f} Budget Cap</span>'
+            f'🎯 On Track Within Your ${forecast["custom_budget_cap"]:.2f} Budget Cap</span>'
         )
 
     if forecast["is_alert"]:
         banner_class = "alert-banner-severe" if forecast["severity"] == "Severe Shock" else "alert-banner-moderate"
         
-        # Dual-meter specific explanation in banner
+        # Dual-meter specific plain-English explanation
         if customer.get("has_dual_meters"):
             if forecast["primary_shock_meter"] == "gas":
-                dual_meter_note = (
-                    f"Notice: <b>{forecast['gas_shock_pct']}% of variance is concentrated on your Natural Gas Heating Meter "
-                    f"(<code>{customer.get('gas_meter_id')}</code>)</b>, while your Electric Smart Meter (<code>{customer.get('elec_meter_id')}</code>) "
-                    f"remained stable (+{forecast['elec_shock_pct']}%)."
-                )
+                cause_note = f"The extra cost is coming almost entirely from your <b>Natural Gas Heating</b> (running your furnace during recent freezing nights), while your electricity use stayed steady."
             else:
-                dual_meter_note = (
-                    f"Notice: <b>{forecast['elec_shock_pct']}% of variance is concentrated on your Electric Meter "
-                    f"(<code>{customer.get('elec_meter_id')}</code>)</b> due to cooling load, while your Gas Meter remained stable."
-                )
+                cause_note = f"The extra cost is from your <b>Electricity</b> (running air conditioning during hot temperatures), while your gas usage remained steady."
         else:
-            dual_meter_note = f"Single Meter Account: Natural Gas Smart Meter (<code>{customer.get('gas_meter_id')}</code>)."
+            cause_note = f"The extra cost is from your <b>Natural Gas Heating</b> due to recent freezing outdoor weather."
             
         alert_html = f"""<div class="{banner_class}">
-<h3 style="margin-top:0; color:#991B1B !important; display:flex; align-items:center; flex-wrap:wrap; gap:6px;"><span>{headline_text}</span>{budget_pill}</h3>
-<p style="font-size:15px; margin-bottom:8px; color:#1F2937 !important;">Customer <b style="color:#0F172A !important;">{customer['name']}</b> is projected to receive a bill of <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b> (Normal: <b style="color:#0F172A !important;">${forecast['baseline_bill']:.2f}</b>) — an unexpected increase of <b style="color:#DC2626 !important;">+${forecast['shock_dollars']:.2f} (+{forecast['shock_pct']}%)</b>.</p>
-<p style="margin-bottom:6px; font-size:13.5px; color:#374151 !important;">{root_cause_icon} <b style="color:#0F172A !important;">Trigger Detail:</b> {trigger_text} Weather attribution accounts for <b style="color:#0F172A !important;">{forecast['weather_attribution_pct']}%</b> (${forecast['weather_dollar_share']:.2f}) of this surge.</p>
-<p style="margin-bottom:0; font-size:13px; color:#4B5563 !important;">ℹ️ {dual_meter_note}</p>
+<h3 style="margin-top:0; color:#991B1B !important; display:flex; align-items:center; flex-wrap:wrap; gap:6px;"><span>⚠️ Notice: Your Bill is Tracking Higher Than Usual</span>{budget_pill}</h3>
+<p style="font-size:15px; margin-bottom:8px; color:#1F2937 !important;">Hello <b style="color:#0F172A !important;">{customer['name']}</b>, based on your energy use through Day {forecast['cycle_day_current']}, your projected bill at the end of the month is <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b>. In a typical month, your bill is about <b style="color:#0F172A !important;">${forecast['baseline_bill']:.2f}</b> — so this is approximately <b style="color:#DC2626 !important;">+${forecast['shock_dollars']:.2f} higher (+{forecast['shock_pct']:.0f}%)</b>.</p>
+<p style="margin-bottom:6px; font-size:13.5px; color:#374151 !important;">❄️ <b style="color:#0F172A !important;">Why this is happening:</b> {cause_note} Outdoor cold temperatures account for about <b style="color:#0F172A !important;">${forecast['weather_dollar_share']:.2f}</b> of the difference.</p>
+<p style="margin-bottom:0; font-size:13px; color:#4B5563 !important;">💡 <b style="color:#0F172A !important;">Good news:</b> You still have <b style="color:#0F172A !important;">{forecast['days_remaining']} days left</b> in this billing period. You can lower your thermostat, spread your payments with Budget Billing, or explore official utility assistance programs below.</p>
 </div>"""
         st.markdown(alert_html, unsafe_allow_html=True)
     else:
         normal_html = f"""<div class="alert-banner-normal">
-<h3 style="margin-top:0; color:#065F46 !important; display:flex; align-items:center; flex-wrap:wrap; gap:6px;"><span>{headline_text}</span>{budget_pill}</h3>
-<p style="margin-bottom:4px; color:#1F2937 !important;">Customer <b style="color:#0F172A !important;">{customer['name']}</b> is tracking within normal seasonal variation. Projected bill is <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b> (Baseline: ${forecast['baseline_bill']:.2f}, {forecast['shock_pct']:+0.1f}%).</p>
-<p style="margin-bottom:0; font-size:13px; color:#047857 !important;">ℹ️ {trigger_text}</p>
+<h3 style="margin-top:0; color:#065F46 !important; display:flex; align-items:center; flex-wrap:wrap; gap:6px;"><span>✅ Good News: Your Usage is Tracking On Budget</span>{budget_pill}</h3>
+<p style="margin-bottom:4px; color:#1F2937 !important;">Hello <b style="color:#0F172A !important;">{customer['name']}</b>, your energy usage is tracking comfortably within your normal seasonal range. Your projected bill is <b style="color:#0F172A !important;">${forecast['projected_bill']:.2f}</b> (Typical baseline: ${forecast['baseline_bill']:.2f}).</p>
+<p style="margin-bottom:0; font-size:13px; color:#047857 !important;">ℹ️ No unexpected spikes or high-bill alerts. You have {forecast['days_remaining']} days remaining in this billing period.</p>
 </div>"""
         st.markdown(normal_html, unsafe_allow_html=True)
         
-    # KPI Metric Cards (Independent Meter Cards for Dual-Fuel NIPSCO)
+    # KPI Metric Cards (Plain English)
     if customer.get("has_dual_meters"):
         m1, m2, m3, m4 = st.columns(4)
         with m1:
             st.metric(
-                label=f"🔥 Gas Contract ({customer.get('gas_meter_id')})",
+                label="🔥 Gas Heating (Projected)",
                 value=f"${forecast['gas_projected_bill']:.2f}",
-                delta=f"{forecast['gas_shock_pct']:+0.1f}% (${forecast['gas_shock_dollars']:+0.2f})",
+                delta=f"{forecast['gas_shock_pct']:+0.1f}% vs normal",
                 delta_color="inverse" if forecast["gas_shock_pct"] > 10 else "normal",
-                help="Gas heating charges based on thermal degree-day demand."
+                help="Natural gas charges for heating your home."
             )
         with m2:
             st.metric(
-                label=f"⚡ Electric Contract ({customer.get('elec_meter_id')})",
+                label="⚡ Electric Power (Projected)",
                 value=f"${forecast['elec_projected_bill']:.2f}",
-                delta=f"{forecast['elec_shock_pct']:+0.1f}% (${forecast['elec_shock_dollars']:+0.2f})",
+                delta=f"{forecast['elec_shock_pct']:+0.1f}% vs normal",
                 delta_color="inverse" if forecast["elec_shock_pct"] > 10 else "normal",
-                help="Electric power and transmission charges."
+                help="Electricity charges for lighting and appliances."
             )
         with m3:
             st.metric(
-                label="📑 Consolidated Monthly Bill",
+                label="📑 Estimated Total Bill",
                 value=f"${forecast['projected_bill']:.2f}",
-                delta=f"{forecast['shock_pct']:+0.1f}% Total",
+                delta=f"${forecast['shock_dollars']:+0.2f} Total" if forecast["shock_dollars"] != 0 else "Normal",
                 delta_color="inverse" if forecast["shock_pct"] > 10 else "normal",
-                help="Combined monthly bill across both gas and electric contracts."
+                help="Combined monthly bill across both gas and electric."
             )
         with m4:
             st.metric(
-                label="Cycle Status",
-                value=f"Day {forecast['cycle_day_current']} of {forecast['cycle_total_days']}",
-                delta=f"{forecast['days_remaining']} Days to Mitigate",
-                delta_color="off"
+                label="📅 Days Left to Adjust",
+                value=f"{forecast['days_remaining']} Days",
+                delta=f"Day {forecast['cycle_day_current']} of {forecast['cycle_total_days']}",
+                delta_color="off",
+                help="Days left before your monthly bill closes."
             )
     else:
         m1, m2, m3, m4 = st.columns(4)
         with m1:
             st.metric(
-                label="Baseline Gas Bill",
+                label="Typical Monthly Bill",
                 value=f"${forecast['gas_baseline_bill']:.2f}",
-                help="Average cost of the past two consecutive billing cycles."
+                help="Average cost of your past bills."
             )
         with m2:
             st.metric(
-                label=f"Projected Gas Bill ({customer.get('gas_meter_id')})",
+                label="Estimated Final Bill",
                 value=f"${forecast['gas_projected_bill']:.2f}",
-                delta=f"{forecast['gas_shock_pct']:+0.1f}% (${forecast['gas_shock_dollars']:+0.2f})",
+                delta=f"${forecast['gas_shock_dollars']:+0.2f} vs typical",
                 delta_color="inverse" if forecast["gas_shock_pct"] > 10 else "normal"
             )
         with m3:
             st.metric(
-                label="Weather-Driven Increase",
+                label="Cold Weather Impact",
                 value=f"${forecast['weather_dollar_share']:.2f}",
-                delta=f"{forecast['weather_attribution_pct']}% of Spike",
+                delta=f"{forecast['weather_attribution_pct']}% of increase",
                 delta_color="off"
             )
         with m4:
             st.metric(
-                label="Cycle Status",
-                value=f"Day {forecast['cycle_day_current']} of {forecast['cycle_total_days']}",
-                delta=f"{forecast['days_remaining']} Days to Mitigate",
+                label="Days Left to Adjust",
+                value=f"{forecast['days_remaining']} Days",
+                delta=f"Day {forecast['cycle_day_current']} of {forecast['cycle_total_days']}",
                 delta_color="off"
             )
 
-    # 3. Dynamic 30-Day Cumulative Trajectory Burn Rate Chart
-    st.markdown('<div style="height:12px;"></div>', unsafe_allow_html=True)
-    st.plotly_chart(
-        create_dynamic_burn_rate_chart(forecast, custom_budget_cap=forecast.get("custom_budget_cap")),
-        use_container_width=True
-    )
+    # 3. Clean Visual Spending Progress Card (Replacing intimidating complex chart)
+    df_traj = forecast.get("daily_trajectory_df")
+    eval_day = forecast.get("cycle_day_current", 16)
+    spent_so_far = round(forecast["baseline_bill"] * (eval_day / 30.0), 2)
+    if df_traj is not None and len(df_traj) > 0:
+        actual_rows = df_traj[df_traj["day"] == eval_day]
+        if len(actual_rows) > 0:
+            spent_so_far = round(float(actual_rows["actual_cumulative_spend"].values[0]), 2)
+            
+    pct_progress = min(100.0, max(5.0, (spent_so_far / max(1.0, forecast['projected_bill'])) * 100))
+    bar_color = "linear-gradient(90deg, #F59E0B, #DC2626)" if forecast["is_alert"] else "linear-gradient(90deg, #004B87, #0072CE)"
+
+    st.markdown(f"""
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.04); margin:16px 0 12px 0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+            <div>
+                <div style="font-size:16px; font-weight:700; color:#0F172A;">📊 Monthly Spending Progress Tracker</div>
+                <div style="font-size:12.5px; color:#64748B;">Day {eval_day} of {forecast['cycle_total_days']} • {forecast['days_remaining']} days left in billing cycle</div>
+            </div>
+            <div style="text-align:right;">
+                <span style="font-size:11px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.5px;">Estimated Final Statement</span>
+                <div style="font-size:22px; font-weight:800; color:{'#DC2626' if forecast['is_alert'] else '#004B87'}; line-height:1.1;">${forecast['projected_bill']:.2f}</div>
+            </div>
+        </div>
+        
+        <div style="background:#F1F5F9; border-radius:999px; height:12px; overflow:hidden; margin:10px 0 14px 0;">
+            <div style="width:{pct_progress:.1f}%; background:{bar_color}; height:100%; border-radius:999px;"></div>
+        </div>
+        
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; background:#F8FAFC; border:1px solid #EDF2F7; border-radius:8px; padding:14px;">
+            <div>
+                <div style="font-size:11.5px; font-weight:600; color:#64748B; text-transform:uppercase;">Spent Through Today</div>
+                <div style="font-size:17px; font-weight:700; color:#0F172A;">${spent_so_far:.2f}</div>
+                <div style="font-size:11.5px; color:#64748B;">Energy used so far (Day {eval_day})</div>
+            </div>
+            <div>
+                <div style="font-size:11.5px; font-weight:600; color:#64748B; text-transform:uppercase;">Typical Baseline Bill</div>
+                <div style="font-size:17px; font-weight:700; color:#0F172A;">${forecast['baseline_bill']:.2f}</div>
+                <div style="font-size:11.5px; color:#64748B;">Your normal seasonal average</div>
+            </div>
+            <div>
+                <div style="font-size:11.5px; font-weight:600; color:#64748B; text-transform:uppercase;">Cold Weather Cost</div>
+                <div style="font-size:17px; font-weight:700; color:{'#DC2626' if forecast['weather_dollar_share'] > 15 else '#059669'};">
+                    {'+$' if forecast['weather_dollar_share'] > 0 else '$'}{forecast['weather_dollar_share']:.2f}
+                </div>
+                <div style="font-size:11.5px; color:#64748B;">Extra heating during freeze</div>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Optional Expander for Technical Users & Evaluators
+    with st.expander("📈 View Detailed Day-by-Day Trajectory Graph (Advanced Telemetry)", expanded=False):
+        st.plotly_chart(
+            create_dynamic_burn_rate_chart(forecast, custom_budget_cap=forecast.get("custom_budget_cap")),
+            use_container_width=True
+        )
 
     st.markdown("---")
     
     # Multichannel Proactive Alert Simulator
     st.markdown("#### 📲 **Simulated Multichannel Customer Communications**")
-    st.write(f"NiSource BillSense triggers compassionate, plain-English notifications ({forecast['days_remaining']} days before statement issuance):")
+    st.write(f"BillSense triggers compassionate, plain-English notifications ({forecast['days_remaining']} days before statement issuance):")
     
     msg_tab1, msg_tab2, msg_tab3 = st.tabs(["💬 SMS Text Message", "✉️ Proactive Email Alert", "📱 Mobile Push Notification"])
     
@@ -1665,9 +1703,9 @@ def render_overview_subtab_b(customer, forecast, telemetry):
     """Sub-tab b: Visual Bill Decomp (Charts, Waterfalls, Peer Benchmarking)"""
     st.markdown("### 📊 Interactive Visual Bill Decomposition")
     
-    # Meter View Switcher for Dual-Fuel NIPSCO
+    # Meter View Switcher for Dual-Fuel Apex Power
     if customer.get("has_dual_meters"):
-        st.caption("NIPSCO dual-fuel customers have separate physical meters for Natural Gas and Electricity. Select a meter stream to inspect:")
+        st.caption("Dual-fuel customers have separate physical meters for Natural Gas and Electricity. Select a meter stream to inspect:")
         meter_stream_selection = st.radio(
             "Select Telemetry Stream:",
             options=[
@@ -1709,12 +1747,12 @@ def render_overview_subtab_b(customer, forecast, telemetry):
 
 
 def render_overview_subtab_c(customer, forecast, eligible_programs, copilot_backend, api_key_input):
-    """Sub-tab c: Conversational Bill Copilot (GenAI Q&A with Quick Chips)"""
-    st.markdown("### 💬 Conversational GenAI Bill Explainer & Copilot")
-    st.write("Ask natural questions about your billing forecast, meter integrity, or energy conservation.")
+    """Sub-tab c: Bill Assistant (Consumer-friendly Q&A with Quick Chips)"""
+    st.markdown("### 💬 Bill Assistant — Your Personal Energy Guide")
+    st.write("Have a question about your energy usage, recent cold weather, or how to lower your costs? Ask below in simple everyday English.")
     
     # Clickable Suggestion Chips (Styled as high-contrast rounded interactive pills)
-    st.markdown("**Click a common customer inquiry to ask instantly:**")
+    st.markdown("**Click a common question to ask instantly:**")
     st.markdown('<div class="copilot-chips-container">', unsafe_allow_html=True)
     chip_cols = st.columns(len(SUGGESTED_PROMPTS))
     for i, p_text in enumerate(SUGGESTED_PROMPTS):
@@ -1746,7 +1784,7 @@ def render_overview_subtab_c(customer, forecast, eligible_programs, copilot_back
             st.chat_message("assistant").markdown(msg["content"])
             
     # Natural Chat Input Box
-    user_query = st.chat_input("Type your question here (e.g. 'Why is my bill higher than my neighbor's?')...")
+    user_query = st.chat_input("Type your question here (e.g. 'Why is my bill higher this month?')...")
     if user_query:
         st.session_state.chat_history.append({"role": "user", "content": user_query})
         
@@ -1766,7 +1804,7 @@ def render_overview_subtab_c(customer, forecast, eligible_programs, copilot_back
 def render_overview_subtab_d(customer, forecast, eligible_programs):
     """Sub-tab d: Assistance and Budget Enrollment (Statutory Programs & Levelized Budgeting)"""
     st.markdown("### 🤝 1-Click Official Energy Assistance & Budgeting")
-    st.write("Official statutory programs for NIPSCO (Indiana) and Columbia Gas (Ohio) evaluated in real-time.")
+    st.write("Official statutory programs for Apex Power (Indiana) and Columbia Gas (Ohio) evaluated in real-time.")
     
     # Active Enrollment Banner if already enrolled
     if st.session_state.active_enrollment:
@@ -1809,15 +1847,48 @@ def render_overview_subtab_d(customer, forecast, eligible_programs):
                 else:
                     st.button("Income Guidelines Exceeded", disabled=True, key=f"btn_dis_{prog['id']}", use_container_width=True)
 
-    # Annual Budget Comparison Chart
-    st.markdown("#### 📅 12-Month Cashflow Smoothing: Levelized Budget Plan")
-    fig_annual = create_annual_budget_comparison_chart(forecast)
-    st.plotly_chart(fig_annual, use_container_width=True)
+    # Simple Plain-English Levelized Budget Billing Comparison (Replacing complex 12-month graph)
+    st.markdown("#### 📅 How Budget Billing Protects Your Monthly Budget")
+    
+    baseline = forecast["baseline_bill"]
+    levelized_amount = round(baseline * 1.05, 2)
+    spike = forecast["projected_bill"]
+    
+    st.markdown(f"""
+    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:18px; margin-top:8px;">
+        <div style="font-size:15px; font-weight:700; color:#0F172A; margin-bottom:6px;">
+            Eliminate Winter Heating Spikes with Equal Monthly Payments
+        </div>
+        <div style="font-size:13.5px; color:#475569; line-height:1.5; margin-bottom:14px;">
+            Instead of paying unpredictable, expensive bills during freezing winter months and very low bills in the summer, 
+            <strong>Budget Billing</strong> averages your annual energy costs into 12 equal, predictable payments of 
+            <strong style="color:#004B87; font-size:16px;">${levelized_amount:.2f}/month</strong>.
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:8px; padding:14px;">
+                <div style="color:#B91C1C; font-weight:700; font-size:13.5px; margin-bottom:6px;">❌ Without Budget Billing (Standard)</div>
+                <ul style="font-size:12.5px; color:#4B5563; margin:0; padding-left:18px; line-height:1.4;">
+                    <li>High bills in winter (e.g. <strong>${spike:.2f}</strong> this month)</li>
+                    <li>Unpredictable seasonal spikes strain your household budget</li>
+                    <li>Hard to plan monthly finances around the weather</li>
+                </ul>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #BBF7D0; border-radius:8px; padding:14px;">
+                <div style="color:#15803D; font-weight:700; font-size:13.5px; margin-bottom:6px;">✅ With Levelized Budget Billing</div>
+                <ul style="font-size:12.5px; color:#4B5563; margin:0; padding-left:18px; line-height:1.4;">
+                    <li>Pay a steady, predictable <strong>${levelized_amount:.2f}</strong> every single month</li>
+                    <li>Zero surprises: no sudden jumps even during a polar vortex</li>
+                    <li>Free enrollment, no interest, and you can cancel anytime</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 def render_executive_operations_section(customer, forecast):
     """Executive Operations Hub (Preserved in codebase, hidden from navigation per requirement)"""
-    st.markdown("### 🏢 NiSource Executive Operations & CSR Dispatch Hub")
+    st.markdown("### 🏢 Executive Operations & CSR Dispatch Hub")
     st.caption("Territory-wide macro analytics demonstrating call center deflection, proactive intervention reach, and ROI.")
     
     kpi1, kpi2, kpi3, kpi4 = st.columns(4)
@@ -1825,7 +1896,7 @@ def render_executive_operations_section(customer, forecast):
         st.metric(
             label="Total Active AMI Meters Monitored",
             value="1,420,000",
-            delta="NIPSCO + Columbia Gas"
+            delta="Apex Power + Columbia Gas"
         )
     with kpi2:
         st.metric(
@@ -1855,7 +1926,7 @@ def render_executive_operations_section(customer, forecast):
     with op_col1:
         st.markdown("#### 🗺️ **Territory Variance Distribution**")
         df_territory = pd.DataFrame([
-            {"Territory": "NIPSCO - Northern Indiana", "Meters Monitored": 850000, "High Shock Flagged": 22400, "Deflection %": "34.1%", "EAP Grants Processed": "$2.8M"},
+            {"Territory": "Apex Power & Gas", "Meters Monitored": 850000, "High Shock Flagged": 22400, "Deflection %": "34.1%", "EAP Grants Processed": "$2.8M"},
             {"Territory": "Columbia Gas - Central Ohio", "Meters Monitored": 570000, "High Shock Flagged": 16050, "Deflection %": "30.5%", "PIPP Plus Enrollments": "4,120"}
         ])
         st.dataframe(df_territory, hide_index=True, use_container_width=True)
@@ -1907,11 +1978,11 @@ with layout_nav_col:
 
         st.markdown('<div style="margin-top:12px; padding-top:10px; border-top:1px solid #E2E8F0;"></div>', unsafe_allow_html=True)
 
-        with st.expander("⚙️ Copilot AI Engine & Controls", expanded=False):
+        with st.expander("⚙️ Bill Assistant Settings & Model", expanded=False):
             copilot_backend = st.selectbox(
-                "Reasoning Engine:",
+                "Assistant Engine:",
                 [
-                    "Built-in Smart Copilot (0ms latency, 100% Reliable)",
+                    "Built-in Smart Assistant (Instant, 100% Reliable)",
                     "Local Ollama (llama-3.2-3b on port 11434)",
                     "OpenAI / Custom API Proxy"
                 ],
@@ -1941,18 +2012,18 @@ with layout_nav_col:
 
 with layout_content_col:
     # Multi-Page Router (Segregated Suites 1-5)
-    if "Overview" in selected_nav:
-        # 4. Authenticated Customer Account Overview Banner & Temperature Card (Side-by-Side - Overview Specific)
+    if "BillSense" in selected_nav or "Overview" in selected_nav:
+        # 4. Authenticated Customer Account Overview Banner & Temperature Card (Side-by-Side - BillSense Specific)
         ac_c1, ac_c2 = st.columns([2.65, 1.35], vertical_alignment="center")
         with ac_c1:
             st.markdown(f"""
-            <div class="nipsco-account-card" style="height:100%; margin-bottom:0;">
+            <div class="portal-account-card" style="height:100%; margin-bottom:0;">
                 <div style="flex: 1;">
                     <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-                        <span class="official-nipsco-badge">OFFICIAL {comp_short.upper()} PORTAL</span>
+                        <span class="official-portal-badge">OFFICIAL {comp_short.upper()} PORTAL</span>
                         <span class="nac-ami-status">● Smart Meter AMI Connected (Hourly Automated Telemetry)</span>
                     </div>
-                    <h2 class="nac-title">{comp_short} BillSense™ Proactive Energy Copilot</h2>
+                    <h2 class="nac-title">{comp_short} BillSense™ Proactive Energy Portal</h2>
                     <div class="nac-sub">
                         Account Holder: <strong>{customer['name']}</strong> &nbsp;|&nbsp;
                         Service Address: <strong>{customer['city']} {customer['zip']}</strong> &nbsp;|&nbsp;
@@ -1993,47 +2064,44 @@ with layout_content_col:
         # Subtle separator between header banner and tab content
         st.markdown('<div style="height:12px;"></div>', unsafe_allow_html=True)
 
-        ov_tab1, ov_tab2, ov_tab3, ov_tab4 = st.tabs([
-            "📊 Customer Overview & Shock Alert",
-            "📈 Visual Bill Decomposition",
-            "💬 Conversational Bill Copilot",
-            "🤝 Assistance & Budget Enrollment"
+        # 3 Streamlined Customer Tabs (Visual Bill Decomposition code preserved, tab omitted per customer-first design)
+        ov_tab1, ov_tab2, ov_tab3 = st.tabs([
+            "📊 Bill Overview & Early Warning",
+            "💬 Bill Assistant",
+            "🤝 Payment Assistance & Budget Options"
         ])
         
         with ov_tab1:
             render_overview_subtab_a(customer, forecast, root_cause_icon, root_cause_text)
             
         with ov_tab2:
-            render_overview_subtab_b(customer, forecast, telemetry)
-            
-        with ov_tab3:
             render_overview_subtab_c(customer, forecast, eligible_programs, copilot_backend, api_key_input)
             
-        with ov_tab4:
+        with ov_tab3:
             render_overview_subtab_d(customer, forecast, eligible_programs)
 
     elif "Account Health" in selected_nav or "AccountHealth" in selected_nav:
-        render_account_health_tab(customer, is_nipsco)
+        render_account_health_tab(customer, is_apex)
 
     elif "AccountShield" in selected_nav:
-        render_account_shield_tab(customer, is_nipsco)
+        render_account_shield_tab(customer, is_apex)
 
     elif "SmartConnect" in selected_nav:
-        render_moving_concierge_tab(customer, is_nipsco)
+        render_moving_concierge_tab(customer, is_apex)
 
     elif "HomePulse" in selected_nav:
-        render_home_pulse_tab(customer, is_nipsco)
+        render_home_pulse_tab(customer, is_apex)
 
 # -------------------------------------------------------------
-# NIPSCO Official Portal Footer
+# Official Portal Footer
 # -------------------------------------------------------------
-footer_company = "Northern Indiana Public Service Company LLC (NIPSCO)" if is_nipsco else "Columbia Gas of Ohio, Inc."
-gas_emergency_phone = "1-800-634-3524" if is_nipsco else "1-800-344-4077"
-elec_emergency_phone = "1-800-264-7726 (1-800-2-NIPSCO)" if is_nipsco else "N/A (Gas Distribution Territory)"
-service_territory = "Northern Indiana" if is_nipsco else "Central & Northern Ohio"
+footer_company = "Apex Power & Gas LLC" if is_apex else "Columbia Gas of Ohio, Inc."
+gas_emergency_phone = "1-800-634-3524" if is_apex else "1-800-344-4077"
+elec_emergency_phone = "1-800-264-7726 (1-800-2-POWER)" if is_apex else "N/A (Gas Distribution Territory)"
+service_territory = "Apex Dual-Fuel Territory" if is_apex else "Central & Northern Ohio"
 
 st.markdown(f"""
-<div class="nipsco-portal-footer">
+<div class="portal-portal-footer">
     <div class="npf-grid">
         <div class="npf-col">
             <h4>🚨 24/7 Emergency Hotlines</h4>
@@ -2058,7 +2126,7 @@ st.markdown(f"""
             <h4>🤝 Energy Assistance & Grants</h4>
             <ul>
                 <li><a href="#">Indiana EAP / LIHEAP Grants ($300-$650)</a></li>
-                <li><a href="#">NIPSCO Hardship Fund (Crisis Shutoff Hold)</a></li>
+                <li><a href="#">Customer Hardship Fund (Crisis Shutoff Hold)</a></li>
                 <li><a href="#">Ohio PIPP Plus (5% Income Capped Gas)</a></li>
                 <li><a href="#">Columbia Gas WarmChoice Free Insulation</a></li>
                 <li><a href="#">Home Energy Assessment & Weatherization</a></li>
@@ -2071,16 +2139,16 @@ st.markdown(f"""
                 <li><a href="#">Official Gas & Electric Tariffs and Riders</a></li>
                 <li><a href="#">Privacy Notice & Terms of Use</a></li>
                 <li><a href="#">Customer Rights & Disconnection Moratorium</a></li>
-                <li><a href="#">NiSource Corporate Sustainability (NYSE: NI)</a></li>
+                <li><a href="#">Corporate Sustainability (NYSE: APX)</a></li>
             </ul>
         </div>
     </div>
     <div class="npf-bottom">
         <div>
-            © 2026 {footer_company} • A NiSource Company • Serving {service_territory}
+            © 2026 {footer_company} • Serving {service_territory}
         </div>
         <div>
-            NiSource BillSense™ Proactive Copilot • Built for NiSource & TCS AI Ideathon
+            BillSense™ Proactive Copilot • Energy Customer Intelligence Platform
         </div>
     </div>
 </div>

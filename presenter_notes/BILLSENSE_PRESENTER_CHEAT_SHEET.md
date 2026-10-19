@@ -1,10 +1,10 @@
-# 🎙️ NiSource BillSense™ – Presenter Cheat Sheet & Live Demo Playbook
+# 🎙️ Apex BillSense™ – Presenter Cheat Sheet & Live Demo Playbook
 
 > **Document Type:** Live Presentation Notes, Speaker Cue Cards & Demo Script  
 > **Audience:** Presenter / Pitch Team  
 > **Target:** 3-Minute Lightning Pitch or 5-Minute Full Technical Demo  
-> **Module:** Concept 3 (NiSource BillSense™ Proactive Energy & Assistance Copilot)  
-> **Companion Document for Judges:** [`docs/BILLSENSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/BILLSENSE_JUDGES_DOSSIER.md)
+> **Module:** Concept 3 (Apex BillSense™ Proactive Energy & Assistance Copilot)  
+> **Companion Document for Judges:** [`docs/BILLSENSE_JUDGES_DOSSIER.md`](docs/BILLSENSE_JUDGES_DOSSIER.md)
 
 ---
 
@@ -12,7 +12,7 @@
 
 > *"Judges, when an arctic polar vortex hits the Midwest, utility customers run their heat full blast. But here is the tragedy of our industry: they don't find out what it cost until 30 to 45 days later when they open a $350 bill. That's Post-Bill Shock. It causes customer anger, call center spikes, and shutoff notices.*  
 > 
-> *Today, we built **NiSource BillSense™**. Using hourly smart meter AMI data, thermal weather correlation, and proactive AI, we catch that spike in real time—**up to 17 days before the statement closes**—and pair the warning with one-click, $0-down statutory assistance. Let me show you how it works live."*
+> *Today, we built **Apex BillSense™**. Using hourly smart meter AMI data, thermal weather correlation, and proactive AI, we catch that spike in real time—**up to 17 days before the statement closes**—and pair the warning with one-click, $0-down statutory assistance. Let me show you how it works live."*
 
 ---
 
@@ -36,7 +36,7 @@ Follow this exact sequence while presenting your screen.
 
 ### Step 1: Establish the Problem (Marcus Vance - Polar Vortex)
 * **What to do on screen:**
-  1. Make sure top header account is **Marcus Vance (NIPSCO Dual-Fuel)**.
+  1. Make sure top header account is **Marcus Vance (Apex Dual-Fuel)**.
   2. In the climate popover (top right), select **❄️ Arctic Polar Vortex Freeze (-5°F Lows)**.
   3. Ensure you are on **Sub-Tab 1: 📊 Customer Overview & Shock Alert**.
 * **What to say:**
@@ -157,5 +157,5 @@ Follow this exact sequence while presenting your screen.
 
 * *"We turn a moment of utility friction into a moment of customer trust."*
 * *"A high bill isn't just a number—for a family on a budget, it's a crisis. BillSense provides relief before that crisis happens."*
-* *"Traditional utilities send bills. NiSource BillSense sends answers and solutions."*
+* *"Traditional utilities send bills. Apex BillSense sends answers and solutions."*
 * *"We don't just alert the customer to the problem; we hand them the statutory cure in one click."*

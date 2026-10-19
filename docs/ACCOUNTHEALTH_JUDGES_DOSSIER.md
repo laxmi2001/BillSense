@@ -1,8 +1,8 @@
-# NiSource AccountHealth Guardian™: Executive Evaluation Dossier
+# Apex AccountHealth Guardian™: Executive Evaluation Dossier
 ## Autonomous Financial Health Scoring, Self-Cure Payment Architecture & Budget True-Up Recalibration
 
-> **Competition / Review Track:** NiSource & TCS AI Ideathon — Customer Experience & Financial Wellness Transformation  
-> **Target Utilities:** Northern Indiana Public Service Company (NIPSCO) & Columbia Gas of Ohio  
+> **Competition / Review Track:** Energy AI Ideathon — Customer Experience & Financial Wellness Transformation  
+> **Target Utilities:** Apex Power & Gas & Columbia Gas of Ohio  
 > **System Classification:** Autonomous Arrearage Mitigation & Credit-Restorative Payment Governance Engine  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Document Purpose:** Formal Evaluation Brief for Judges & Executive Leadership Panel
@@ -25,8 +25,8 @@ Past-Due Balance ──▶ Disconnect Notice & Late Fees ──▶ Customer Avoi
 
 ---
 
-### The Innovation: NiSource AccountHealth Guardian™
-**NiSource AccountHealth Guardian™** replaces the traditional collections process with an autonomous, empathetic, and credit-restorative financial wellness engine:
+### The Innovation: Apex AccountHealth Guardian™
+**Apex AccountHealth Guardian™** replaces the traditional collections process with an autonomous, empathetic, and credit-restorative financial wellness engine:
 - **Real-Time Health Index (0–100):** Continuously synthesizes payment history, AMI variance, and baseload stability into an objective credit health gauge.
 - **Autonomous Self-Cure Portfolio:** When an account becomes delinquent, the system automatically evaluates utility credit policy rules and generates **3 pre-approved self-cure pathways** (Split Arrangement, 14-Day Payday Extension, and Emergency Relief Moratorium Hold).
 - **Instant Credit & Moratorium Restoration:** Activating an autonomous cure instantly cancels the field disconnect work order (`WO-DISC-942109 -> CANCELLED`) and boosts the customer's Account Health Score from **58/100 (At Risk) to 88/100 (Good Standing)**.
@@ -104,7 +104,7 @@ All three cure options conform to Indiana (IURC) and Ohio (PUCO) credit policy s
 | :--- | :--- | :--- |
 | **Plan A: Flexible 3-Month Split Arrangement** | Down payment today (e.g. $\$50.00$) + remaining balance spread equally over next 2 monthly bills ($\$49.10/\text{mo}$). | Instantly issues arrangement agreement `#ARR-NI-2026-8819`, cancels field disconnection order, and restores Account Health Score to $88/100$. |
 | **Plan B: 14-Day Payday Grace Extension** | $\$0.00$ down today. Shifts entire payment deadline forward by 14 calendar days. | Aligns payment due date with customer's next bi-weekly payroll deposit. Places immediate 14-day hold on collection notifications. |
-| **Plan C: Statutory Emergency Relief Moratorium Hold** | $\$0.00$ down today. Establishes an official 30-day disconnection freeze. | Bridges vulnerable households to state energy grants (Indiana EAP / NIPSCO Hardship / Ohio PIPP Plus), ensuring continuous life-safety heating during crisis. |
+| **Plan C: Statutory Emergency Relief Moratorium Hold** | $\$0.00$ down today. Establishes an official 30-day disconnection freeze. | Bridges vulnerable households to state energy grants (Indiana EAP / Apex Hardship / Ohio PIPP Plus), ensuring continuous life-safety heating during crisis. |
 
 ---
 
@@ -133,4 +133,4 @@ Implementing AccountHealth Guardian delivers quantifiable financial recovery and
 
 ## 🏆 Summary for Judges
 
-NiSource AccountHealth Guardian™ transforms the traditional adversarial relationship of utility collections into a **supportive, autonomous financial partnership**. By giving customers transparent health diagnostics, pre-approved self-cure solutions, and mid-year budget drift recalibration, NiSource protects vulnerable families from service disruption while recovering millions in revenue and drastically slashing operational field costs.
+Apex AccountHealth Guardian™ transforms the traditional adversarial relationship of utility collections into a **supportive, autonomous financial partnership**. By giving customers transparent health diagnostics, pre-approved self-cure solutions, and mid-year budget drift recalibration, Apex Energy protects vulnerable families from service disruption while recovering millions in revenue and drastically slashing operational field costs.

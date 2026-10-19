@@ -1,10 +1,10 @@
-# NiSource AccountShield & ScamBuster™ – Master Architecture & Technical Specification Guide
+# Apex AccountShield & ScamBuster™ – Master Architecture & Technical Specification Guide
 
 > **Official Module Guide: Concept 5 – Account Cybersecurity, 1-Click Rollback & GenAI Imposter Defense**  
-> **Prepared for:** NiSource & TCS AI Ideathon Technical Review & Internal Reference  
-> **Territories:** Northern Indiana Public Service Company (NIPSCO) & Columbia Gas of Ohio  
+> **Prepared for:** Energy AI Ideathon Technical Review & Internal Reference  
+> **Territories:** Apex Power & Gas & Columbia Gas of Ohio  
 > **Version:** 2.3.0 (Production-Verified)  
-> **Source Files:** [`src/account_shield.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/account_shield.py) • [`src/suite_shared.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/suite_shared.py)
+> **Source Files:** [`src/account_shield.py`](src/account_shield.py) • [`src/suite_shared.py`](src/suite_shared.py)
 
 ---
 
@@ -61,7 +61,7 @@ Flags language threatening termination of utility service: `"connection will be 
 
 ### Vector 4: Phishing Domain & URL Regex Filter (`PHISHING_URL_PATTERNS`)
 Inspects embedded URLs against whitelisted official domains:
-$$\text{Whitelisted Domains} = \{\text{nipsco.com}, \; \text{columbiagasohio.com}, \; \text{nisource.com}\}$$
+$$\text{Whitelisted Domains} = \{\text{apexenergy.com}, \; \text{columbiagasohio.com}, \; \text{utility.com}\}$$
 Flags non-whitelisted external URLs and malicious top-level domains (`.xyz`, `.claim`, `.info`, `.top`, `.online`).
 
 ### Vector 5: Real-Time CIS Ledger Cross-Reference

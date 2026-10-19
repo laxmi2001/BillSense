@@ -1,10 +1,10 @@
-# NiSource AccountHealth Guardian™ – Master Architecture & Technical Specification Guide
+# Apex AccountHealth Guardian™ – Master Architecture & Technical Specification Guide
 
 > **Official Module Guide: Concept 4 – Financial Health Scoring & Autonomous Self-Cure Engine**  
-> **Prepared for:** NiSource & TCS AI Ideathon Technical Review & Internal Reference  
-> **Territories:** Northern Indiana Public Service Company (NIPSCO) & Columbia Gas of Ohio  
+> **Prepared for:** Energy AI Ideathon Technical Review & Internal Reference  
+> **Territories:** Apex Power & Gas & Columbia Gas of Ohio  
 > **Version:** 2.3.0 (Production-Verified)  
-> **Source Files:** [`src/account_health.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/account_health.py) • [`src/suite_shared.py`](file:///d:/TCS%20AI%20ideathon/BillSense/src/suite_shared.py)
+> **Source Files:** [`src/account_health.py`](src/account_health.py) • [`src/suite_shared.py`](src/suite_shared.py)
 
 ---
 

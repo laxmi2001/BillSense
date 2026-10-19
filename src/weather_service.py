@@ -1,5 +1,5 @@
 """
-NiSource BillSense - Weather Service & Scenario Generator
+BillSense - Weather Service & Scenario Generator
 Integrates live real-time weather from Open-Meteo API and provides
 instant presentation scenario profiles (Arctic Polar Vortex, Summer Heatwave, Mild Seasonal).
 """
@@ -17,21 +17,21 @@ SCENARIOS = {
         "id": "polar_vortex",
         "name": "❄️ Arctic Polar Vortex Freeze (Winter Gas Spike)",
         "season": "winter",
-        "description": "Sub-zero arctic air mass hits Northern Indiana / Central Ohio. Consecutive days with lows of 2°F to -8°F, driving heating runtimes up 65%.",
+        "description": "Sub-zero arctic air mass hits the regional Midwest service territory. Consecutive days with lows of 2°F to -8°F, driving heating runtimes up 65%.",
         "baseline_temp": 34.0,
         "shock_event_days": (12, 18),
         "shock_temp_range": (2.0, 14.0),
-        "target_utility": "Both (Ideal for NIPSCO Gas & Columbia Gas)"
+        "target_utility": "Both (Ideal for Gas & Electric Heating)"
     },
     "summer_heatwave": {
         "id": "summer_heatwave",
         "name": "☀️ Summer Heatwave Surge (Electric AC Peak)",
         "season": "summer",
-        "description": "Prolonged high-humidity heat dome with highs reaching 96°F-102°F. Air conditioning units run nearly non-stop across Northern Indiana.",
+        "description": "Prolonged high-humidity heat dome with highs reaching 96°F-102°F. Air conditioning units run nearly non-stop across the service territory.",
         "baseline_temp": 74.0,
         "shock_event_days": (11, 17),
         "shock_temp_range": (94.0, 102.0),
-        "target_utility": "NIPSCO Electric"
+        "target_utility": "Dual-Fuel Electric AC"
     },
     "mild_baseline": {
         "id": "mild_baseline",
@@ -67,7 +67,7 @@ def fetch_live_weather(lat: float, lon: float) -> Dict[str, Any]:
     )
     
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "NiSource-BillSense/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "BillSense/1.0"})
         with urllib.request.urlopen(req, timeout=4) as response:
             data = json.loads(response.read().decode("utf-8"))
             current = data.get("current", {})

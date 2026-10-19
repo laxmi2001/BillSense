@@ -1,10 +1,10 @@
-# 🎙️ NiSource HomePulse™ Continuous Safety Hub – Presenter Cheat Sheet & Live Demo Playbook
+# 🎙️ Apex HomePulse™ Continuous Safety Hub – Presenter Cheat Sheet & Live Demo Playbook
 
 > **Document Type:** Live Presentation Notes, Speaker Cue Cards & Demo Script  
 > **Audience:** Presenter / Pitch Team  
 > **Target:** 3-Minute Lightning Pitch or 5-Minute Full Technical Demo  
-> **Module:** Concept 7 (NiSource HomePulse™ Continuous Safety Hub & Asset Transparency)  
-> **Companion Document for Judges:** [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/HOMEPULSE_JUDGES_DOSSIER.md)
+> **Module:** Concept 7 (Apex HomePulse™ Continuous Safety Hub & Asset Transparency)  
+> **Companion Document for Judges:** [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](docs/HOMEPULSE_JUDGES_DOSSIER.md)
 
 ---
 
@@ -22,7 +22,7 @@ Keep these numbers on the tip of your tongue during your presentation and judge 
 
 * **22 Hours:** Time required for HomePulse to detect and alert on a continuous gas leak or runaway appliance (vs. 30 days in legacy billing).
 * **~0.38 CCF / Hour:** The continuous baseline flow rate characteristic of a stuck water heater T&P valve or small interior line leak.
-* **$4.39 Million:** Total annual operational value generated across NiSource’s gas customer base ($2.36M in avoided reread truck rolls + $922K in contact center call deflection + $1.1M in fuel waste recovery).
+* **$4.39 Million:** Total annual operational value generated across Apex Energy’s gas customer base ($2.36M in avoided reread truck rolls + $922K in contact center call deflection + $1.1M in fuel waste recovery).
 * **31,500:** Number of costly off-cycle meter reread truck rolls avoided annually using the AI Computer Vision Meter Dial reader.
 * **11 Minutes:** Real-time arrival ETA of emergency gas safety crew `#CREW-GAS-911`.
 * **98.4%:** Computer vision detection confidence transcribing analog 4-dial clockwork mechanical registers.
@@ -60,7 +60,7 @@ Follow this exact sequence while presenting your screen.
   - *The card turns deep crimson: `🚨 EVACUATE IMMEDIATELY DO NOT OPERATE LIGHT SWITCHES!`*
   - *Statutory instructions appear: Leave on foot, do not flip switches (prevents spark arcs), call 911 and official hotline.*
 * **What to click next:** Click the prominent button:  
-  **`🚨 One-Click Priority Emergency Crew Dispatch (NIPSCO)`**.
+  **`🚨 One-Click Priority Emergency Crew Dispatch (Apex Power & Gas)`**.
 * **What happens on screen:**
   - *A dispatch toast appears: `Emergency Gas Safety Crew Dispatched with Priority 1 sirens!`*
   - *An error banner locks in: `🚨 EMERGENCY DISPATCH ACTIVE: Crew #CREW-GAS-911 en route to your service address. Estimated arrival: 11 mins.`*
@@ -109,7 +109,7 @@ Follow this exact sequence while presenting your screen.
 * **What to say while doing this:**
   > *"Estimated bills are a primary cause of utility billing disputes. When meters are behind locked gates or under snowbanks, utilities estimate.  
   > With HomePulse, the customer snaps a photo of their clockwork dials. Our computer vision model transcribes the four mechanical dials with 98.4% accuracy, verifies plausibility against historical usage, and autonomously submits the read to SAP CIS—instantly releasing the billing hold.  
-  > This saves NiSource over **$2.3 million a year** by avoiding 31,500 physical reread truck rolls."*
+  > This saves Apex Energy over **$2.3 million a year** by avoiding 31,500 physical reread truck rolls."*
 * **Pro Tip for Demo:** Click `↺ Test Another Meter Read` if judges want to test the high-usage winter dial!
 
 ---
@@ -143,4 +143,4 @@ Follow this exact sequence while presenting your screen.
 
 ---
 
-*NiSource HomePulse™ Continuous Safety Hub • Presenter Cheat Sheet & Pitch Playbook • Confidential — For Internal Demo Team Use Only*
+*Apex HomePulse™ Continuous Safety Hub • Presenter Cheat Sheet & Pitch Playbook • Confidential — For Internal Demo Team Use Only*

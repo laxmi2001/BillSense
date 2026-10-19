@@ -1,10 +1,10 @@
-# 🎙️ NiSource AccountShield & ScamBuster™ – Presenter Cheat Sheet & Live Demo Playbook
+# 🎙️ Apex AccountShield & ScamBuster™ – Presenter Cheat Sheet & Live Demo Playbook
 
 > **Document Type:** Live Presentation Notes, Speaker Cue Cards & Demo Script  
 > **Audience:** Presenter / Pitch Team  
 > **Target:** 3-Minute Lightning Pitch or 5-Minute Full Technical Demo  
-> **Module:** Concept 5 (NiSource AccountShield & ScamBuster™ Zero-Trust Imposter Defense)  
-> **Companion Document for Judges:** [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md)
+> **Module:** Concept 5 (Apex AccountShield & ScamBuster™ Zero-Trust Imposter Defense)  
+> **Companion Document for Judges:** [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md)
 
 ---
 
@@ -75,7 +75,7 @@ Follow this exact sequence while presenting your screen.
   - The verdict banner turns bright red: **`🚨 CONFIRMED UTILITY IMPERSONATION SCAM`**.
   - Red flag cards itemize the violations: *Illegal payment demand (Zelle / Vanilla Visa)* and *false urgency (45 minutes vs. statutory 14-day notice)*.
 * **What to say:**
-  > *"Look at ScamBuster's forensic breakdown: It catches the illegal payment rails—NIPSCO and Columbia Gas NEVER accept Zelle or prepaid cards. And it proves from real utility records that Marcus's actual account has $0.00 in arrears and no disconnect order scheduled."*
+  > *"Look at ScamBuster's forensic breakdown: It catches the illegal payment rails—Apex Power & Gas and Columbia Gas NEVER accept Zelle or prepaid cards. And it proves from real utility records that Marcus's actual account has $0.00 in arrears and no disconnect order scheduled."*
 
 #### B. Test Scenario 2: The Phishing Refund Scam
 * **What to do:** Click the second chip: **`🎣 Fake Overpayment Refund Link Phishing`**.
@@ -84,12 +84,12 @@ Follow this exact sequence while presenting your screen.
   - The banner instantly updates to: **`🎣 CONFIRMED PHISHING FRAUD`**.
   - Red flag flags the suspicious non-utility `.xyz` domain.
 * **What to say:**
-  > *"ScamBuster inspects the URL. Real utilities only use official domains (`nipsco.com` or `columbiagasohio.com`). NiSource never issues refunds via third-party `.xyz` links."*
+  > *"ScamBuster inspects the URL. Real utilities only use official domains (`apexenergy.com` or `columbiagasohio.com`). Apex Energy never issues refunds via third-party `.xyz` links."*
 
 #### C. Test Scenario 3: The Legitimate Notification
 * **What to do:** Click the third chip: **`✅ Legitimate Official Utility Reminder`**.
 * **What happens on screen:**
-  - The banner turns emerald green: **`✅ VERIFIED LEGITIMATE NISOURCE NOTIFICATION`**.
+  - The banner turns emerald green: **`✅ VERIFIED LEGITIMATE UTILITY NOTIFICATION`**.
 * **What to say:**
   > *"Notice that ScamBuster doesn't just cry wolf—it verifies legitimate communications, giving customers confidence that official AutoPay reminders are safe."*
 
@@ -114,12 +114,12 @@ Follow this exact sequence while presenting your screen.
 
 ### Step 5: 1-Click Fraud Reporting & Verification Helpline
 * **What to do on screen:**
-  - Click **`🚩 Report to NiSource Fraud Unit`**:
-    - *Toast confirms: `Fraud Report #FRD-2026-9041 submitted to NiSource Corporate Security!`*
+  - Click **`🚩 Report to Corporate Fraud Unit`**:
+    - *Toast confirms: `Fraud Report #FRD-2026-9041 submitted to Corporate Security!`*
   - Click **`📞 Call Official 24/7 CSR Line`**:
-    - *Displays official verified toll-free number: `1-800-4-NIPSCO` (or `1-800-344-4077` for Columbia Gas).*
+    - *Displays official verified toll-free number: `1-800-555-APEX` (or `1-800-344-4077` for Columbia Gas).*
 * **What to say:**
-  > *"With one click, the customer dispatches a forensic fraud report directly to NiSource corporate security, helping the utility blacklist attacker phone numbers and protect the entire territory."*
+  > *"With one click, the customer dispatches a forensic fraud report directly to Apex Energy corporate security, helping the utility blacklist attacker phone numbers and protect the entire territory."*
 
 ---
 
@@ -148,4 +148,4 @@ Follow this exact sequence while presenting your screen.
 * *"We turn customer panic into instant digital defense."*
 * *"In cyber defense, every second matters. A 2-second rollback beats a 60-minute call hold every single time."*
 * *"Scammers rely on fear and urgency. ScamBuster replaces fear with cold, hard facts."*
-* *"We don't just protect customer dollars—we protect NiSource's brand integrity."*
+* *"We don't just protect customer dollars—we protect Apex Energy's brand integrity."*

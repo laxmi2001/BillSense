@@ -1,5 +1,5 @@
 """
-NiSource BillSense - Interactive Visual Components & Plotly Charts
+BillSense - Interactive Visual Components & Plotly Charts
 Generates executive-ready, interactive Plotly visualizations:
 1. Dual-Axis Consumption vs Outdoor Temperature (Independent Gas Therms, Electric kWh, or Stacked Cost)
 2. Bill Decomposition Waterfall (itemizing weather surge vs base rate)
@@ -41,7 +41,7 @@ def create_consumption_temperature_chart(
     # MODE 1: PURE GAS METER VIEW (Therms or CCF)
     # -----------------------------------------------------------------
     if view_mode == "gas":
-        vol_unit = "Therms" if company == "NIPSCO" else "CCF"
+        vol_unit = "Therms" if company == "APEX" else "CCF"
         gas_m_id = customer.get("gas_meter_id", "GMTR-01")
         
         # 1. Actual Gas Usage

@@ -1,13 +1,13 @@
 """
-NiSource Customer Intelligence Suite – Master Comprehensive Test Suite
-Validates Concepts 3, 4, 5, 6, and 7 across NIPSCO and Columbia Gas territories.
+Customer Intelligence Suite – Master Comprehensive Test Suite
+Validates Concepts 3, 4, 5, 6, and 7 across Apex Power and Columbia Gas territories.
 """
 
 import sys
 sys.path.insert(0, ".")
 
 def test_concept_3_billsense():
-    print("Testing Concept 3: NiSource BillSense...")
+    print("Testing Concept 3: BillSense...")
     from src.data_generator import get_customer_roster, generate_customer_ami_telemetry
     from src.forecaster import calculate_mid_cycle_forecast
     from src.assistance_engine import evaluate_assistance_eligibility
@@ -111,9 +111,9 @@ def test_concept_6_smart_connect():
     assert "Dave Miller" in TECHNICIAN_DISPATCH_INFO["tech_name"]
     assert SAFETY_CHECKLIST_DEFAULTS[0]["mandatory"], "Adult 18+ check must be mandatory"
     
-    fig_map_in = create_technician_route_map(is_nipsco=True)
+    fig_map_in = create_technician_route_map(is_dual_fuel=True)
     assert fig_map_in is not None
-    fig_map_oh = create_technician_route_map(is_nipsco=False)
+    fig_map_oh = create_technician_route_map(is_dual_fuel=False)
     assert fig_map_oh is not None
     print("  [OK] Concept 6 Passed (5-Stage Stepper, Safety Checklist, Live GPS Route Map)")
 

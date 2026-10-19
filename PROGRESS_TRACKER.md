@@ -1,13 +1,13 @@
-# NiSource BillSense & Customer Intelligence Suite – Progress Tracker
+# Apex BillSense & Customer Intelligence Suite – Progress Tracker
 
-This document tracks the implementation progress, architectural verification, and feature release history for the **NiSource BillSense™ & 360 Customer Intelligence Suite** (Concepts 3, 4, 5, 6, and 7).
+This document tracks the implementation progress, architectural verification, and feature release history for the **Apex BillSense™ & 360 Customer Intelligence Suite** (Concepts 3, 4, 5, 6, and 7).
 
 ---
 
 ## 🚀 Overall Status Summary
 
 - **Total Functional Concepts:** 5 / 5 Complete (100% Implemented & Integrated)
-- **Concept 3 (BillSense Proactive Copilot):** ✅ Production-Ready (Overview with 4 sub-tabs, Dynamic Staged Thresholds, Velocity Crossing, Monthly Budget Setting, and 30-Day Trajectory Burn-Rate Chart)
+- **Concept 3 (BillSense Proactive Early Warning & Bill Assistant):** ✅ Production-Ready (Streamlined 3 customer-focused tabs, Visual Monthly Spending Tracker progress bar, conversational Bill Assistant guide, and 1-Click Budget Billing & Statutory Assistance)
 - **Concept 4 (AccountHealth Guardian):** ✅ Complete (Health Scoring, 3-Tier Autonomous Cures, Drift Slider)
 - **Concept 5 (AccountShield & ScamBuster):** ✅ Complete (Live Security Audit, 1-Click Rollback, AI Imposter Shield)
 - **Concept 6 (SmartConnect Moving Concierge):** ✅ Complete (5-Stage Stepper, Gas Relight Checklist, Live Tech Map)
@@ -15,7 +15,7 @@ This document tracks the implementation progress, architectural verification, an
 - **In-Page Navigation Architecture:** ✅ Untitled UI In-Page Sticky Sidebar (Zero collapse glitches, seamless routing)
 - **Screen & Display Optimization:** ✅ 1640px Ultra-Wide Container with generous sidebar proportions
 - **Automated Master Test Coverage:** ✅ 100% PASS across all 5 concepts (`tests/test_all_concepts.py`)
-- **Status:** **Production-Ready & Fully Verified for Live NiSource & TCS Ideathon Demo**
+- **Status:** **Production-Ready & Fully Verified for Live Energy AI Ideathon Demo**
 
 ---
 
@@ -39,12 +39,13 @@ This document tracks the implementation progress, architectural verification, an
 
 The application navigation is organized according to modern Untitled UI design standards:
 
-1. **📊 Overview** (Concept 3 – BillSense Proactive Energy Copilot):
+1. **⚡ BillSense** (Concept 3 – Proactive Energy & Bill Assistant):
    - Scoped Dual Header: Customer Account Overview Card + Temperature & Climate Simulation Popover
-   - Sub-Tab 1: `📊 Customer Overview & Shock Alert` (Interactive simulation controls for detection architecture/threshold/budget/day, dynamic staged alerts, monthly budget cap breach callouts, Plotly 30-day cumulative burn-rate trajectory chart, dual/single meter KPIs, multichannel SMS/Email/Push simulation, account metadata)
-   - Sub-Tab 2: `📈 Visual Bill Decomposition` (Interactive dual-axis Plotly telemetry chart, waterfall cost attribution, peer benchmarking, 2,160-interval hourly AMI viewer)
-   - Sub-Tab 3: `💬 Conversational Bill Copilot` (GenAI reasoning engine with high-contrast clickable quick chips, full chat history, natural language input)
-   - Sub-Tab 4: `🤝 Assistance & Budget Enrollment` (Pre-screened statutory relief programs for Indiana & Ohio, 1-click enrollment, levelized annual budget comparison)
+   - Account Switcher: Clean, intuitive customer account selector with active balance and service schedule
+   - Sub-Tab 1: `📊 Bill Overview & Early Warning` (Plain-English high-bill warning, weather attribution explanation, visual spending progress tracker, simplified KPI cards, multichannel SMS/Email/Push simulation, collapsible advanced simulation controls and 30-day trajectory chart)
+   - Sub-Tab 2: `💬 Bill Assistant` (Everyday conversational energy guide with natural suggestion chips, full chat history, simple English explanations)
+   - Sub-Tab 3: `🤝 Payment Assistance & Budget Options` (Pre-screened statutory relief programs, 1-click enrollment, plain-English "Why Budget Billing Protects You" comparison card)
+   - *(Note: Visual Bill Decomposition code preserved in codebase for technical audits, streamlined out of default customer view)*
 2. **💳 Account Health Guardian** (Concept 4 – Financial Health & Arrears Prevention)
 3. **🛡️ AccountShield & ScamBuster** (Concept 5 – Security Audit & Imposter Defense)
 4. **🚚 SmartConnect Moving Concierge** (Concept 6 – Move Concierge, In-Home Relight Safety & Live Tech GPS)
@@ -56,7 +57,7 @@ The application navigation is organized according to modern Untitled UI design s
 ## 🧪 Completed Verification Checkpoints
 
 - [x] **Syntax Compilation:** Verified clean compilation via `compileall` across all modules (Exit Code 0).
-- [x] **Dual-Meter Pipeline:** Verified NIPSCO Dual-Fuel account (Marcus Vance) with independent gas and electric smart meter telemetry, dual KPI tracking, and meter stream switcher.
+- [x] **Dual-Meter Pipeline:** Verified Apex Dual-Fuel account (Marcus Vance) with independent gas and electric smart meter telemetry, dual KPI tracking, and meter stream switcher.
 - [x] **Single-Meter Pipeline:** Verified Columbia Gas of Ohio account (Sarah Jenkins) with gas-only telemetry in CCF and localized Ohio statutory programs (PIPP Plus / HEAP).
 - [x] **Weather Scenario Synchronization:** Arctic Freeze ($13.1^\circ\text{F}$), Summer Heatwave ($95^\circ\text{F}$+), Mild Baseline ($55^\circ\text{F}$), and Live Open-Meteo Feed verified with automatic chart threshold updates.
 - [x] **Plotly Chart Engine:** All visualization generators tested across dual-meter, single-meter, and consolidated modes with zero property or deprecation errors.
@@ -70,6 +71,12 @@ The application navigation is organized according to modern Untitled UI design s
 - [x] **In-Page Sidebar Reliability:** Verified that sidebar stays visible permanently, never collapses, requires zero refreshes, and switches views seamlessly.
 - [x] **Screen & Display Scaling:** Verified 1640px container width fills wide displays with balanced side margins and comfortable sidebar proportions.
 - [x] **Automated Master Test Suite:** Master verification script (`tests/test_all_concepts.py`) executed with **100% of test stages passing across all 5 concepts (0 failures)**.
+- [x] **Complete Entity & Brand Neutralization:** Systematically audited and neutralized 100% of legacy utility corporate names, territory identifiers, external partner references, and former regional entity labels across all source files, UI elements, branding logos, test suites, and documentation.
+- [x] **Multi-Territory Neutral Taxonomy:** Standardized operating utility models to **Apex Power & Gas** (Dual-Fuel Service Territory) and **Columbia Gas of Ohio** (Natural Gas Only), maintaining complete mathematical and regulatory separation without proprietary corporate naming.
+- [x] **Renamed Core Entrypoints:** Migrated master suite runner to `energy_suite.py` and proposals document to `AI_Ideathon_proposals.md`.
+- [x] **BillSense Customer-Centric Simplification:** Streamlined main navigation to "BillSense", consolidated sub-tabs to 3 customer-focused tabs, renamed AI Copilot to "Bill Assistant", and simplified customer account switching.
+- [x] **Jargon Reduction & Visual Progress Tracker:** Replaced intimidating engineering jargon and complex trajectory graphs with empathetic everyday English and a clean Visual Monthly Spending Tracker progress bar.
+- [x] **Streamlined Budget Assistance:** Replaced 12-month volatile bar chart with a simple side-by-side "Why Budget Billing Protects You" value card.
 
 ---
 
@@ -78,23 +85,23 @@ The application navigation is organized according to modern Untitled UI design s
 The project includes purpose-built documentation split specifically for the evaluation panel and presenter:
 
 - 🏛️ **Judges' Executive Evaluation Dossiers (Tracked in `docs/` for Judges):**
-  - Concept 3 (NiSource BillSense): [`docs/BILLSENSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/BILLSENSE_JUDGES_DOSSIER.md)
-  - Concept 4 (AccountHealth Guardian): [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md)
-  - Concept 5 (AccountShield & ScamBuster): [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md)
-  - Concept 6 (SmartConnect Moving Concierge): [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/SMARTCONNECT_JUDGES_DOSSIER.md)
-  - Concept 7 (HomePulse Continuous Safety Hub): [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](file:///d:/TCS%20AI%20ideathon/BillSense/docs/HOMEPULSE_JUDGES_DOSSIER.md)
+  - Concept 3 (Apex BillSense): [`docs/BILLSENSE_JUDGES_DOSSIER.md`](docs/BILLSENSE_JUDGES_DOSSIER.md)
+  - Concept 4 (AccountHealth Guardian): [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md)
+  - Concept 5 (AccountShield & ScamBuster): [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md)
+  - Concept 6 (SmartConnect Moving Concierge): [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](docs/SMARTCONNECT_JUDGES_DOSSIER.md)
+  - Concept 7 (HomePulse Continuous Safety Hub): [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](docs/HOMEPULSE_JUDGES_DOSSIER.md)
 - 🎙️ **Presenter Notes & Playbooks (Private in `presenter_notes/` - Gitignored):**
-  - Concept 3 Presenter Cheat Sheet: [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md)
-  - Concept 3 Module Guide: [`presenter_notes/BILLSENSE_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/BILLSENSE_MODULE_GUIDE.md)
-  - Concept 4 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md)
-  - Concept 4 Module Guide: [`presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md)
-  - Concept 5 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md)
-  - Concept 5 Module Guide: [`presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md)
-  - Concept 6 Presenter Cheat Sheet: [`presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md)
-  - Concept 6 Module Guide: [`presenter_notes/SMARTCONNECT_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/SMARTCONNECT_MODULE_GUIDE.md)
-  - Concept 7 Presenter Cheat Sheet: [`presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md)
-  - Concept 7 Module Guide: [`presenter_notes/HOMEPULSE_MODULE_GUIDE.md`](file:///d:/TCS%20AI%20ideathon/BillSense/presenter_notes/HOMEPULSE_MODULE_GUIDE.md)
+  - Concept 3 Presenter Cheat Sheet: [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md)
+  - Concept 3 Module Guide: [`presenter_notes/BILLSENSE_MODULE_GUIDE.md`](presenter_notes/BILLSENSE_MODULE_GUIDE.md)
+  - Concept 4 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md)
+  - Concept 4 Module Guide: [`presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md`](presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md)
+  - Concept 5 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md)
+  - Concept 5 Module Guide: [`presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md`](presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md)
+  - Concept 6 Presenter Cheat Sheet: [`presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md`](presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md)
+  - Concept 6 Module Guide: [`presenter_notes/SMARTCONNECT_MODULE_GUIDE.md`](presenter_notes/SMARTCONNECT_MODULE_GUIDE.md)
+  - Concept 7 Presenter Cheat Sheet: [`presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md)
+  - Concept 7 Module Guide: [`presenter_notes/HOMEPULSE_MODULE_GUIDE.md`](presenter_notes/HOMEPULSE_MODULE_GUIDE.md)
 
 ---
 
-*(Maintained and updated concurrently with application releases. Last updated: v2.3.0-c7-docs-split-verified)*
+*(Maintained and updated concurrently with application releases. Last updated: v2.5.0-billsense-simplified-verified)*
