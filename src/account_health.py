@@ -338,6 +338,10 @@ def create_budget_drift_chart(
     return fig
 
 
+def _update_c4_budget_slider(target_amount: float) -> None:
+    st.session_state["c4_budget_slider"] = float(target_amount)
+
+
 # =============================================================================
 # 3. Main Streamlit Component Renderer
 # =============================================================================
@@ -346,6 +350,10 @@ def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
     """
     Renders the complete Concept 4: AccountHealth & Financial Guardian view.
     """
+    # Initialize slider state if not present
+    if "c4_budget_slider" not in st.session_state:
+        st.session_state["c4_budget_slider"] = 143.0
+
     # Read session state
     cure_active = st.session_state.get("c4_active_plan") is not None
     score_boost = st.session_state.get("c4_health_score_boost", 0)
@@ -476,6 +484,8 @@ def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
             if st.button("↺ Reset Demo: Test Unpaid State Again", key="c4_reset_btn", use_container_width=True):
                 st.session_state["c4_active_plan"] = None
                 st.session_state["c4_health_score_boost"] = 0
+                st.session_state.pop("c4_budget_applied_val", None)
+                st.session_state["c4_budget_slider"] = 143.0
                 st.rerun()
 
     with col_cure:
@@ -526,28 +536,38 @@ def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
     st.markdown("**Quick-Select Adjustment Target:**")
     pill_c1, pill_c2, pill_c3 = st.columns(3)
     with pill_c1:
-        if st.button("✨ Balanced: $143/mo ($0 True-Up)", key="btn_pill_rec", use_container_width=True):
-            st.session_state["c4_budget_slider_val"] = 143.0
-            st.rerun()
+        st.button(
+            r"✨ Balanced: \$143/mo (\$0 True-Up)",
+            key="btn_pill_rec",
+            on_click=_update_c4_budget_slider,
+            args=(143.0,),
+            use_container_width=True
+        )
     with pill_c2:
-        if st.button("Keep Current: $135/mo (+$96 Owed)", key="btn_pill_cur", use_container_width=True):
-            st.session_state["c4_budget_slider_val"] = 135.0
-            st.rerun()
+        st.button(
+            r"Keep Current: \$135/mo (+\$96 Owed)",
+            key="btn_pill_cur",
+            on_click=_update_c4_budget_slider,
+            args=(135.0,),
+            use_container_width=True
+        )
     with pill_c3:
-        if st.button("Budget Cushion: $150/mo (-$84 Credit)", key="btn_pill_cush", use_container_width=True):
-            st.session_state["c4_budget_slider_val"] = 150.0
-            st.rerun()
+        st.button(
+            r"Budget Cushion: \$150/mo (-\$84 Credit)",
+            key="btn_pill_cush",
+            on_click=_update_c4_budget_slider,
+            args=(150.0,),
+            use_container_width=True
+        )
             
     slider_val = st.slider(
         "Fine-Tune Monthly Installment ($/mo):",
         min_value=125.0,
         max_value=165.0,
-        value=float(st.session_state.get("c4_budget_slider_val", 143.0)),
         step=1.0,
         format="$%.2f",
         key="c4_budget_slider"
     )
-    st.session_state["c4_budget_slider_val"] = slider_val
     
     # Calculate settlement impact
     new_annual_total = slider_val * 12
