@@ -1615,44 +1615,43 @@ def render_overview_subtab_a(customer, forecast, root_cause_icon, root_cause_tex
     pct_progress = min(100.0, max(5.0, (spent_so_far / max(1.0, forecast['projected_bill'])) * 100))
     bar_color = "linear-gradient(90deg, #F59E0B, #DC2626)" if forecast["is_alert"] else "linear-gradient(90deg, #004B87, #0072CE)"
 
-    st.markdown(f"""
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.04); margin:16px 0 12px 0;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
-            <div>
-                <div style="font-size:16px; font-weight:700; color:#0F172A;">📊 Monthly Spending Progress Tracker</div>
-                <div style="font-size:12.5px; color:#64748B;">Day {eval_day} of {forecast['cycle_total_days']} • {forecast['days_remaining']} days left in billing cycle</div>
-            </div>
-            <div style="text-align:right;">
-                <span style="font-size:11px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.5px;">Estimated Final Statement</span>
-                <div style="font-size:22px; font-weight:800; color:{'#DC2626' if forecast['is_alert'] else '#004B87'}; line-height:1.1;">${forecast['projected_bill']:.2f}</div>
-            </div>
-        </div>
-        
-        <div style="background:#F1F5F9; border-radius:999px; height:12px; overflow:hidden; margin:10px 0 14px 0;">
-            <div style="width:{pct_progress:.1f}%; background:{bar_color}; height:100%; border-radius:999px;"></div>
-        </div>
-        
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; background:#F8FAFC; border:1px solid #EDF2F7; border-radius:8px; padding:14px;">
-            <div>
-                <div style="font-size:11.5px; font-weight:600; color:#64748B; text-transform:uppercase;">Spent Through Today</div>
-                <div style="font-size:17px; font-weight:700; color:#0F172A;">${spent_so_far:.2f}</div>
-                <div style="font-size:11.5px; color:#64748B;">Energy used so far (Day {eval_day})</div>
-            </div>
-            <div>
-                <div style="font-size:11.5px; font-weight:600; color:#64748B; text-transform:uppercase;">Typical Baseline Bill</div>
-                <div style="font-size:17px; font-weight:700; color:#0F172A;">${forecast['baseline_bill']:.2f}</div>
-                <div style="font-size:11.5px; color:#64748B;">Your normal seasonal average</div>
-            </div>
-            <div>
-                <div style="font-size:11.5px; font-weight:600; color:#64748B; text-transform:uppercase;">Cold Weather Cost</div>
-                <div style="font-size:17px; font-weight:700; color:{'#DC2626' if forecast['weather_dollar_share'] > 15 else '#059669'};">
-                    {'+$' if forecast['weather_dollar_share'] > 0 else '$'}{forecast['weather_dollar_share']:.2f}
-                </div>
-                <div style="font-size:11.5px; color:#64748B;">Extra heating during freeze</div>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    tracker_html = (
+        f'<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.04); margin:16px 0 12px 0;">'
+        f'<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:10px;">'
+        f'<div>'
+        f'<div style="font-size:16px; font-weight:700; color:#0F172A;">📊 Monthly Spending Progress Tracker</div>'
+        f'<div style="font-size:12.5px; color:#64748B;">Day {eval_day} of {forecast["cycle_total_days"]} • {forecast["days_remaining"]} days left in billing cycle</div>'
+        f'</div>'
+        f'<div style="text-align:right;">'
+        f'<span style="font-size:11px; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.5px;">Estimated Final Statement</span>'
+        f'<div style="font-size:22px; font-weight:800; color:{"#DC2626" if forecast["is_alert"] else "#004B87"}; line-height:1.1;">${forecast["projected_bill"]:.2f}</div>'
+        f'</div>'
+        f'</div>'
+        f'<div style="background:#F1F5F9; border-radius:999px; height:12px; overflow:hidden; margin:10px 0 14px 0;">'
+        f'<div style="width:{pct_progress:.1f}%; background:{bar_color}; height:100%; border-radius:999px;"></div>'
+        f'</div>'
+        f'<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; background:#F8FAFC; border:1px solid #EDF2F7; border-radius:8px; padding:14px;">'
+        f'<div>'
+        f'<div style="font-size:11.5px; font-weight:600; color:#64748B; text-transform:uppercase;">Spent Through Today</div>'
+        f'<div style="font-size:17px; font-weight:700; color:#0F172A;">${spent_so_far:.2f}</div>'
+        f'<div style="font-size:11.5px; color:#64748B;">Energy used so far (Day {eval_day})</div>'
+        f'</div>'
+        f'<div>'
+        f'<div style="font-size:11.5px; font-weight:600; color:#64748B; text-transform:uppercase;">Typical Baseline Bill</div>'
+        f'<div style="font-size:17px; font-weight:700; color:#0F172A;">${forecast["baseline_bill"]:.2f}</div>'
+        f'<div style="font-size:11.5px; color:#64748B;">Your normal seasonal average</div>'
+        f'</div>'
+        f'<div>'
+        f'<div style="font-size:11.5px; font-weight:600; color:#64748B; text-transform:uppercase;">Cold Weather Cost</div>'
+        f'<div style="font-size:17px; font-weight:700; color:{"#DC2626" if forecast["weather_dollar_share"] > 15 else "#059669"};">'
+        f'{"+$" if forecast["weather_dollar_share"] > 0 else "$"}{forecast["weather_dollar_share"]:.2f}'
+        f'</div>'
+        f'<div style="font-size:11.5px; color:#64748B;">Extra heating during freeze</div>'
+        f'</div>'
+        f'</div>'
+        f'</div>'
+    )
+    st.markdown(tracker_html, unsafe_allow_html=True)
 
     # Optional Expander for Technical Users & Evaluators
     with st.expander("📈 View Detailed Day-by-Day Trajectory Graph (Advanced Telemetry)", expanded=False):
@@ -1854,36 +1853,37 @@ def render_overview_subtab_d(customer, forecast, eligible_programs):
     levelized_amount = round(baseline * 1.05, 2)
     spike = forecast["projected_bill"]
     
-    st.markdown(f"""
-    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:18px; margin-top:8px;">
-        <div style="font-size:15px; font-weight:700; color:#0F172A; margin-bottom:6px;">
-            Eliminate Winter Heating Spikes with Equal Monthly Payments
-        </div>
-        <div style="font-size:13.5px; color:#475569; line-height:1.5; margin-bottom:14px;">
-            Instead of paying unpredictable, expensive bills during freezing winter months and very low bills in the summer, 
-            <strong>Budget Billing</strong> averages your annual energy costs into 12 equal, predictable payments of 
-            <strong style="color:#004B87; font-size:16px;">${levelized_amount:.2f}/month</strong>.
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-            <div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:8px; padding:14px;">
-                <div style="color:#B91C1C; font-weight:700; font-size:13.5px; margin-bottom:6px;">❌ Without Budget Billing (Standard)</div>
-                <ul style="font-size:12.5px; color:#4B5563; margin:0; padding-left:18px; line-height:1.4;">
-                    <li>High bills in winter (e.g. <strong>${spike:.2f}</strong> this month)</li>
-                    <li>Unpredictable seasonal spikes strain your household budget</li>
-                    <li>Hard to plan monthly finances around the weather</li>
-                </ul>
-            </div>
-            <div style="background:#FFFFFF; border:1px solid #BBF7D0; border-radius:8px; padding:14px;">
-                <div style="color:#15803D; font-weight:700; font-size:13.5px; margin-bottom:6px;">✅ With Levelized Budget Billing</div>
-                <ul style="font-size:12.5px; color:#4B5563; margin:0; padding-left:18px; line-height:1.4;">
-                    <li>Pay a steady, predictable <strong>${levelized_amount:.2f}</strong> every single month</li>
-                    <li>Zero surprises: no sudden jumps even during a polar vortex</li>
-                    <li>Free enrollment, no interest, and you can cancel anytime</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    budget_card_html = (
+        f'<div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:18px; margin-top:8px;">'
+        f'<div style="font-size:15px; font-weight:700; color:#0F172A; margin-bottom:6px;">'
+        f'Eliminate Winter Heating Spikes with Equal Monthly Payments'
+        f'</div>'
+        f'<div style="font-size:13.5px; color:#475569; line-height:1.5; margin-bottom:14px;">'
+        f'Instead of paying unpredictable, expensive bills during freezing winter months and very low bills in the summer, '
+        f'<strong>Budget Billing</strong> averages your annual energy costs into 12 equal, predictable payments of '
+        f'<strong style="color:#004B87; font-size:16px;">${levelized_amount:.2f}/month</strong>.'
+        f'</div>'
+        f'<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">'
+        f'<div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:8px; padding:14px;">'
+        f'<div style="color:#B91C1C; font-weight:700; font-size:13.5px; margin-bottom:6px;">❌ Without Budget Billing (Standard)</div>'
+        f'<ul style="font-size:12.5px; color:#4B5563; margin:0; padding-left:18px; line-height:1.4;">'
+        f'<li>High bills in winter (e.g. <strong>${spike:.2f}</strong> this month)</li>'
+        f'<li>Unpredictable seasonal spikes strain your household budget</li>'
+        f'<li>Hard to plan monthly finances around the weather</li>'
+        f'</ul>'
+        f'</div>'
+        f'<div style="background:#FFFFFF; border:1px solid #BBF7D0; border-radius:8px; padding:14px;">'
+        f'<div style="color:#15803D; font-weight:700; font-size:13.5px; margin-bottom:6px;">✅ With Levelized Budget Billing</div>'
+        f'<ul style="font-size:12.5px; color:#4B5563; margin:0; padding-left:18px; line-height:1.4;">'
+        f'<li>Pay a steady, predictable <strong>${levelized_amount:.2f}</strong> every single month</li>'
+        f'<li>Zero surprises: no sudden jumps even during a polar vortex</li>'
+        f'<li>Free enrollment, no interest, and you can cancel anytime</li>'
+        f'</ul>'
+        f'</div>'
+        f'</div>'
+        f'</div>'
+    )
+    st.markdown(budget_card_html, unsafe_allow_html=True)
 
 
 def render_executive_operations_section(customer, forecast):
