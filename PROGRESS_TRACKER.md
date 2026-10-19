@@ -77,6 +77,7 @@ The application navigation is organized according to modern Untitled UI design s
 - [x] **BillSense Customer-Centric Simplification:** Streamlined main navigation to "BillSense", consolidated sub-tabs to 3 customer-focused tabs, renamed AI Copilot to "Bill Assistant", and simplified customer account switching.
 - [x] **Jargon Reduction & Visual Progress Tracker:** Replaced intimidating engineering jargon and complex trajectory graphs with empathetic everyday English and a clean Visual Monthly Spending Tracker progress bar.
 - [x] **Streamlined Budget Assistance:** Replaced 12-month volatile bar chart with a simple side-by-side "Why Budget Billing Protects You" value card.
+- [x] **AccountHealth Guardian Customer Simplification:** Replaced punitive utility jargon with empathetic relief terminology (Plans 1, 2, 3), added interactive 3-step Account Recovery Roadmap, removed complex 5-trace Plotly drift chart from default view in favor of clean side-by-side settlement cards, and added 1-click quick-adjustment pills ($143 Balanced, $135 Current, $150 Cushion).
 
 ---
 
@@ -104,4 +105,4 @@ The project includes purpose-built documentation split specifically for the eval
 
 ---
 
-*(Maintained and updated concurrently with application releases. Last updated: v2.5.0-billsense-simplified-verified)*
+*(Maintained and updated concurrently with application releases. Last updated: v2.5.1-accounthealth-simplified-verified)*

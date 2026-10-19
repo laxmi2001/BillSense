@@ -106,36 +106,36 @@ def generate_cure_plans(customer: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [
         {
             "id": "plan_a",
-            "name": "Plan A: Flexible 3-Month Split Arrangement",
+            "name": "Plan 1: Flexible 3-Month Split Arrangement",
             "badge": "⭐ Most Popular",
             "down_payment": down_payment,
             "monthly_add_on": monthly_installment,
             "duration": "Down payment today + 2 monthly installments",
             "terms": f"Pay ${down_payment:.2f} today. Spread remaining ${remaining_balance:.2f} across your next 2 monthly bills (${monthly_installment:.2f}/mo). Zero late fees.",
-            "button_label": f"Enroll in Plan A (Pay ${down_payment:.2f} Today)",
-            "impact": "Cancels disconnection order immediately & extends payments."
+            "button_label": f"Enroll in Plan 1 (Pay ${down_payment:.2f} Today)",
+            "impact": "Cancels disconnection notice immediately & extends your balance."
         },
         {
             "id": "plan_b",
-            "name": "Plan B: 14-Day Payday Grace Extension",
+            "name": "Plan 2: 14-Day Payday Grace Extension",
             "badge": "📅 100% Free Extension",
             "down_payment": 0.0,
             "monthly_add_on": 0.0,
             "duration": "14 Calendar Days",
-            "terms": f"Shift your full ${past_due:.2f} payment deadline forward by 14 days to align with your next payroll deposit. Disconnect hold applied immediately.",
+            "terms": f"Shift your full ${past_due:.2f} payment deadline forward by 14 days to align with your next payroll deposit. Protection hold applied immediately.",
             "button_label": "Request 14-Day Payday Extension ($0 Today)",
             "impact": "Gives you 14 additional days with zero disconnect action."
         },
         {
             "id": "plan_c",
-            "name": f"Plan C: {relief_program}",
-            "badge": "🤝 Statutory Relief",
+            "name": f"Plan 3: {relief_program}",
+            "badge": "🤝 Energy Assistance",
             "down_payment": 0.0,
             "monthly_add_on": 0.0,
             "duration": "30-Day Emergency Moratorium Hold",
-            "terms": f"Apply for state energy grant assistance. Places an official 30-day statutory hold on service action while your application is reviewed.",
+            "terms": f"Apply for official energy grant assistance. Places a 30-day emergency hold on your account while your application is reviewed.",
             "button_label": "Request 30-Day Emergency Relief Hold",
-            "impact": "Protects home under utility crisis moratorium guidelines."
+            "impact": "Protects your home under official energy crisis guidelines."
         }
     ]
 
@@ -362,17 +362,17 @@ def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
                 <div>
                     <h3 style="margin:0; color:#991B1B; font-size:18px;">
-                        🚨 Service Disruption Warning: Past-Due Balance ${health['past_due']:.2f}
+                        ⚠️ Service Notice: Unpaid Past-Due Balance ${health['past_due']:.2f}
                     </h3>
                     <p style="margin:6px 0 0 0; color:#7F1D1D; font-size:14px;">
-                        Account has an unpaid balance due on <b>October 10, 2026</b>. 
-                        Field meter shutoff work order <code>{health['work_order_id']}</code> is scheduled in 
-                        <b>{health['disrupt_days']} calendar days</b>.
+                        Your bill of ${health['past_due']:.2f} was due on <b>October 10, 2026</b>. 
+                        A service shutoff notice is scheduled in <b>{health['disrupt_days']} calendar days</b>. 
+                        Pick any flexible payment option below to cancel this notice immediately with zero late fees.
                     </p>
                 </div>
                 <div style="background:#FFFFFF; border:1px solid #DC2626; border-radius:8px; padding:8px 14px; text-align:right;">
-                    <span style="font-size:12px; color:#6B7280; font-weight:600;">ACTIVE ACTION:</span><br>
-                    <span style="font-size:14px; color:#DC2626; font-weight:800;">DISCONNECT NOTICE ISSUED</span>
+                    <span style="font-size:12px; color:#6B7280; font-weight:600;">ACCOUNT STATUS:</span><br>
+                    <span style="font-size:14px; color:#DC2626; font-weight:800;">ACTION REQUIRED</span>
                 </div>
             </div>
         </div>
@@ -380,23 +380,23 @@ def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
         
     elif health["cure_plan_active"]:
         active_plan_id = st.session_state.get("c4_active_plan")
-        plan_desc = "3-Month Split Arrangement" if active_plan_id == "plan_a" else ("14-Day Payday Extension" if active_plan_id == "plan_b" else "Emergency Relief Moratorium Hold")
+        plan_desc = "3-Month Split" if active_plan_id == "plan_a" else ("14-Day Payday Extension" if active_plan_id == "plan_b" else "Energy Assistance Hold")
         
         st.markdown(f"""
         <div style="background-color:#D1FAE5; border:2px solid #10B981; border-radius:10px; padding:16px 20px; margin-bottom:20px;">
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
                 <div>
                     <h3 style="margin:0; color:#065F46; font-size:18px;">
-                        ✅ Disconnection Protection Confirmed: {plan_desc}
+                        ✅ Shutoff Notice Cancelled: {plan_desc} Active
                     </h3>
                     <p style="margin:6px 0 0 0; color:#047857; font-size:14px;">
-                        Disconnection work order <code>WO-DISC-942109</code> has been <b>IMMEDIATELY CANCELLED</b>. 
-                        Confirmation Agreement: <code>ARR-NI-2026-8819</code>. Your service remains active with zero late fees.
+                        Your service is 100% protected. Confirmation Agreement: <code>ARR-NI-2026-8819</code>. 
+                        No shutoff action will be taken and zero late fees will be charged.
                     </p>
                 </div>
                 <div style="background:#FFFFFF; border:1px solid #059669; border-radius:8px; padding:8px 14px; text-align:right;">
-                    <span style="font-size:12px; color:#6B7280; font-weight:600;">STATUS:</span><br>
-                    <span style="font-size:14px; color:#059669; font-weight:800;">PROTECTION ACTIVE</span>
+                    <span style="font-size:12px; color:#6B7280; font-weight:600;">PROTECTION STATUS:</span><br>
+                    <span style="font-size:14px; color:#059669; font-weight:800;">PROTECTED & SECURED</span>
                 </div>
             </div>
         </div>
@@ -414,13 +414,13 @@ def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
         """, unsafe_allow_html=True)
 
     # -------------------------------------------------------------
-    # 2. Main Row: Health Score Gauge (Left) & Payment Cures (Right)
+    # 2. Main Row: Health Score Gauge (Left) & Payment Relief Options (Right)
     # -------------------------------------------------------------
     col_gauge, col_cure = st.columns([5, 7])
     
     with col_gauge:
-        st.markdown("#### 🩺 **Real-Time Account Health Diagnostic**")
-        st.caption("Dynamic score evaluated against utility credit rules, payment history, and shutoff moratorium guidelines.")
+        st.markdown("#### 🩺 **Account Health Diagnostic**")
+        st.caption("Real-time score reflecting your payment reliability and active protection status.")
         
         fig_gauge = create_account_health_gauge(
             score=health["score"],
@@ -429,44 +429,58 @@ def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
         )
         st.plotly_chart(fig_gauge, use_container_width=True, config={"displayModeBar": False})
         
-        # Diagnostic Breakdown Metrics
-        st.markdown("""
-        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:14px; margin-top:5px;">
-            <div style="font-weight:700; color:#0F172A; margin-bottom:8px; font-size:13px;">HEALTH SCORE DRIVERS</div>
-            <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #F1F5F9; font-size:13px;">
-                <span style="color:#64748B;">6-Month Payment Reliability:</span>
-                <span style="font-weight:600; color:#059669;">4 of 5 Cycles Paid On-Time</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #F1F5F9; font-size:13px;">
-                <span style="color:#64748B;">Current Past-Due Balance:</span>
-                <span style="font-weight:700; color:#DC2626;">${:.2f}</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #F1F5F9; font-size:13px;">
-                <span style="color:#64748B;">Disconnection Moratorium Risk:</span>
-                <span style="font-weight:600; color:#DC2626;">{}</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; padding:4px 0; font-size:13px;">
-                <span style="color:#64748B;">Active Payment Arrangement:</span>
-                <span style="font-weight:600; color:#059669;">{}</span>
-            </div>
-        </div>
-        """.format(
-            health["past_due"],
-            "Active Work Order Scheduled" if health["disconnect_scheduled"] else "No Action Scheduled",
-            "Enrolled (Protection Locked)" if health["cure_plan_active"] else "None (Immediate Cure Eligible)"
-        ), unsafe_allow_html=True)
+        # Account Standing & Recovery Roadmap (Empathetic, actionable checklist)
+        if health["cure_plan_active"]:
+            active_plan_id = st.session_state.get("c4_active_plan")
+            plan_name = "Plan 1 (3-Month Split)" if active_plan_id == "plan_a" else ("Plan 2 (Payday Extension)" if active_plan_id == "plan_b" else "Plan 3 (Energy Assistance)")
+            roadmap_html = (
+                f'<div style="background:#FFFFFF; border:1px solid #BBF7D0; border-radius:10px; padding:14px; margin-top:5px;">'
+                f'<div style="font-weight:700; color:#0F172A; margin-bottom:8px; font-size:13px; display:flex; justify-content:space-between; align-items:center;">'
+                f'<span>ACCOUNT RECOVERY ROADMAP</span>'
+                f'<span style="background:#DCFCE7; color:#15803D; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:4px;">100% PROTECTED</span>'
+                f'</div>'
+                f'<div style="padding:6px 0; border-bottom:1px solid #F1F5F9; font-size:12.5px; color:#1E293B;">'
+                f'✅ <b>Payment Reliability:</b> 4 of last 5 cycles paid on time (+8 pts)'
+                f'</div>'
+                f'<div style="padding:6px 0; border-bottom:1px solid #F1F5F9; font-size:12.5px; color:#1E293B;">'
+                f'✅ <b>Balance Resolution:</b> ${health["past_due"]:.2f} covered under {plan_name}'
+                f'</div>'
+                f'<div style="padding:6px 0; font-size:12.5px; color:#15803D; font-weight:600;">'
+                f'✅ <b>Service Protected:</b> Shutoff notice cancelled! Score boosted to 88/100 (+30 pts)'
+                f'</div>'
+                f'</div>'
+            )
+        else:
+            roadmap_html = (
+                f'<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:10px; padding:14px; margin-top:5px;">'
+                f'<div style="font-weight:700; color:#0F172A; margin-bottom:8px; font-size:13px; display:flex; justify-content:space-between; align-items:center;">'
+                f'<span>ACCOUNT RECOVERY ROADMAP</span>'
+                f'<span style="background:#FEE2E2; color:#DC2626; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:4px;">ACTION NEEDED</span>'
+                f'</div>'
+                f'<div style="padding:6px 0; border-bottom:1px solid #F1F5F9; font-size:12.5px; color:#1E293B;">'
+                f'✅ <b>Payment Reliability:</b> 4 of last 5 cycles paid on time (+8 pts)'
+                f'</div>'
+                f'<div style="padding:6px 0; border-bottom:1px solid #F1F5F9; font-size:12.5px; color:#991B1B;">'
+                f'⚠️ <b>Overdue Balance:</b> ${health["past_due"]:.2f} overdue from Oct 10 (-24 pts)'
+                f'</div>'
+                f'<div style="padding:6px 0; font-size:12.5px; color:#0369A1; font-weight:600;">'
+                f'💡 <b>Immediate Protection:</b> Pick any relief plan on the right to cancel shutoff and restore score to 88/100!'
+                f'</div>'
+                f'</div>'
+            )
+        st.markdown(roadmap_html, unsafe_allow_html=True)
         
         # Reset button for testing during live pitch
         if health["cure_plan_active"]:
             st.write("")
-            if st.button("↺ Reset Demo: Test Delinquent State Again", key="c4_reset_btn", use_container_width=True):
+            if st.button("↺ Reset Demo: Test Unpaid State Again", key="c4_reset_btn", use_container_width=True):
                 st.session_state["c4_active_plan"] = None
                 st.session_state["c4_health_score_boost"] = 0
                 st.rerun()
 
     with col_cure:
-        st.markdown("#### ⚡ **Autonomous Payment Recovery Portal**")
-        st.caption("Self-service utility payment solutions approved by standard credit policy. No call center agent required.")
+        st.markdown("#### ⚡ **Flexible Payment Relief Options (Zero Fees, Instant Approval)**")
+        st.caption("Approved self-service options to protect your service immediately without waiting on hold.")
         
         for plan in health["cure_plans"]:
             is_this_plan_active = st.session_state.get("c4_active_plan") == plan["id"]
@@ -474,20 +488,17 @@ def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
             card_border = "#059669" if is_this_plan_active else "#E2E8F0"
             card_bg = "#F0FDF4" if is_this_plan_active else "#FFFFFF"
             
-            st.markdown(f"""
-            <div style="background:{card_bg}; border:1.5px solid {card_border}; border-radius:10px; padding:14px 18px; margin-bottom:12px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <div style="font-weight:700; font-size:15px; color:#0F172A;">{plan['name']}</div>
-                    <span style="background:#E0F2FE; color:#0369A1; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;">{plan['badge']}</span>
-                </div>
-                <div style="font-size:13px; color:#334155; margin-top:6px; line-height:1.4;">
-                    {plan['terms']}
-                </div>
-                <div style="font-size:12px; color:#059669; font-weight:600; margin-top:6px;">
-                    ✓ {plan['impact']}
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+            plan_card_html = (
+                f'<div style="background:{card_bg}; border:1.5px solid {card_border}; border-radius:10px; padding:14px 18px; margin-bottom:12px;">'
+                f'<div style="display:flex; justify-content:space-between; align-items:center;">'
+                f'<div style="font-weight:700; font-size:15px; color:#0F172A;">{plan["name"]}</div>'
+                f'<span style="background:#E0F2FE; color:#0369A1; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;">{plan["badge"]}</span>'
+                f'</div>'
+                f'<div style="font-size:13px; color:#334155; margin-top:6px; line-height:1.4;">{plan["terms"]}</div>'
+                f'<div style="font-size:12px; color:#059669; font-weight:600; margin-top:6px;">✓ {plan["impact"]}</div>'
+                f'</div>'
+            )
+            st.markdown(plan_card_html, unsafe_allow_html=True)
             
             if is_this_plan_active:
                 st.success(f"✓ Currently Enrolled in {plan['name']} (Agreement #ARR-NI-2026-8819)")
@@ -495,82 +506,113 @@ def render_account_health_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
                 if st.button(plan["button_label"], key=f"btn_{plan['id']}", use_container_width=True):
                     st.session_state["c4_active_plan"] = plan["id"]
                     st.session_state["c4_health_score_boost"] = 30
-                    st.toast(f"Enrolled in {plan['name']}! Disconnect cancelled.", icon="🎉")
+                    st.toast(f"Enrolled in {plan['name']}! Shutoff cancelled.", icon="🎉")
                     st.rerun()
 
     st.markdown("---")
     
     # -------------------------------------------------------------
-    # 3. Budget Billing Drift Predictor & Recalibration
+    # 3. Budget Billing Balancer (Prevent Year-End Bill Surprises)
     # -------------------------------------------------------------
-    st.markdown("### 📊 **Budget Billing Drift Predictor & 1-Click Recalibration**")
-    st.caption("Continuously monitors actual winter/summer consumption against equal payment installments to prevent annual 'settlement month' true-up shock.")
+    st.markdown("### ⚖️ **Budget Billing Balancer (Prevent Year-End Bill Surprises)**")
+    st.caption("Budget Billing averages your annual heating and cooling into 12 equal monthly payments. Keep your installment aligned with actual energy usage to avoid an unexpected bill at annual review.")
     
     drift_df = get_budget_drift_series(customer)
-    current_deficit = drift_df["Cumulative_Settlement_Drift"].iloc[-1]
+    baseline_budget = drift_df["Budget_Installment"].iloc[0]  # $135.00
+    actual_annual_total = drift_df["Actual_Consumption_Cost"].sum()  # $1,716.00 ($143.00/mo avg)
+    current_deficit = actual_annual_total - (baseline_budget * 12)  # +$96.00
     
-    drift_col1, drift_col2 = st.columns([8, 4])
+    # Quick-Choice Action Pills (Idea 5)
+    st.markdown("**Quick-Select Adjustment Target:**")
+    pill_c1, pill_c2, pill_c3 = st.columns(3)
+    with pill_c1:
+        if st.button("✨ Balanced: $143/mo ($0 True-Up)", key="btn_pill_rec", use_container_width=True):
+            st.session_state["c4_budget_slider_val"] = 143.0
+            st.rerun()
+    with pill_c2:
+        if st.button("Keep Current: $135/mo (+$96 Owed)", key="btn_pill_cur", use_container_width=True):
+            st.session_state["c4_budget_slider_val"] = 135.0
+            st.rerun()
+    with pill_c3:
+        if st.button("Budget Cushion: $150/mo (-$84 Credit)", key="btn_pill_cush", use_container_width=True):
+            st.session_state["c4_budget_slider_val"] = 150.0
+            st.rerun()
+            
+    slider_val = st.slider(
+        "Fine-Tune Monthly Installment ($/mo):",
+        min_value=125.0,
+        max_value=165.0,
+        value=float(st.session_state.get("c4_budget_slider_val", 143.0)),
+        step=1.0,
+        format="$%.2f",
+        key="c4_budget_slider"
+    )
+    st.session_state["c4_budget_slider_val"] = slider_val
     
-    with drift_col2:
-        st.markdown("#### 🎯 **Recalibration Controls**")
-        st.markdown(f"""
-        <div style="background:#FFFBEB; border:1px solid #F59E0B; border-radius:8px; padding:12px; font-size:13px; color:#92400E; margin-bottom:12px;">
-            ⚠️ <b>Projected True-Up Deficit: +${current_deficit:.2f}</b><br>
-            Your current installment of <b>$135.00/mo</b> is tracking <b>$8.00/mo lower</b> than actual winter usage. Adjusting now eliminates a sudden surprise at annual settlement.
-        </div>
-        """, unsafe_allow_html=True)
-        
-        slider_val = st.slider(
-            "Test Recalibrated Monthly Installment ($/mo):",
-            min_value=125.0,
-            max_value=165.0,
-            value=float(st.session_state.get("c4_budget_slider_val", 143.0)),
-            step=1.0,
-            format="$%.2f",
-            key="c4_budget_slider"
+    # Calculate settlement impact
+    new_annual_total = slider_val * 12
+    new_deficit = actual_annual_total - new_annual_total
+    diff_vs_current = slider_val - baseline_budget
+    
+    if abs(new_deficit) < 15:
+        deficit_color = "#059669"
+        deficit_bg = "#ECFDF5"
+        deficit_border = "#A7F3D0"
+        deficit_str = "$0.00 (Balanced)"
+        deficit_sub = "✓ Perfect True-Up Balance: No surprise bill at Month 12 settlement!"
+    elif new_deficit > 0:
+        deficit_color = "#DC2626"
+        deficit_bg = "#FEF2F2"
+        deficit_border = "#FECACA"
+        deficit_str = f"+${new_deficit:.2f} Owed"
+        deficit_sub = f"Underpaying by ${new_deficit/12:.2f}/mo: will owe extra at Month 12"
+    else:
+        deficit_color = "#0284C7"
+        deficit_bg = "#F0F9FF"
+        deficit_border = "#BAE6FD"
+        deficit_str = f"-${abs(new_deficit):.2f} Credit"
+        deficit_sub = f"Overpaying slightly: builds a ${abs(new_deficit):.2f} buffer credit on your account"
+
+    # Side-by-side comparison cards (Replacing the complex Plotly graph)
+    card_col1, card_col2 = st.columns(2)
+    with card_col1:
+        st.markdown(
+            f'<div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:10px; padding:16px;">'
+            f'<div style="font-size:12px; font-weight:700; color:#64748B; text-transform:uppercase;">CURRENT MONTHLY RATE (UNADJUSTED)</div>'
+            f'<div style="font-size:24px; font-weight:800; color:#0F172A; margin:4px 0;">${baseline_budget:.2f}<span style="font-size:13px; font-weight:500; color:#64748B;"> / month</span></div>'
+            f'<div style="font-size:12.5px; color:#64748B; margin-bottom:10px;">Tracking $8.00/mo below actual winter heating</div>'
+            f'<div style="background:#FEF2F2; border:1px solid #FECACA; border-radius:6px; padding:8px 12px; font-size:13px; color:#991B1B; font-weight:700;">'
+            f'Projected Year-End Surprise: +${current_deficit:.2f} Owed'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True
         )
-        st.session_state["c4_budget_slider_val"] = slider_val
+    with card_col2:
+        diff_label = f"+${diff_vs_current:.0f}/mo" if diff_vs_current > 0 else (f"-${abs(diff_vs_current):.0f}/mo" if diff_vs_current < 0 else "$0/mo change")
+        st.markdown(
+            f'<div style="background:{deficit_bg}; border:1.5px solid {deficit_border}; border-radius:10px; padding:16px;">'
+            f'<div style="font-size:12px; font-weight:700; color:{deficit_color}; text-transform:uppercase;">RECOMMENDED SMART BALANCE</div>'
+            f'<div style="font-size:24px; font-weight:800; color:#0F172A; margin:4px 0;">${slider_val:.2f}<span style="font-size:13px; font-weight:500; color:#64748B;"> / month ({diff_label})</span></div>'
+            f'<div style="font-size:12.5px; color:#475569; margin-bottom:10px;">{deficit_sub}</div>'
+            f'<div style="background:#FFFFFF; border:1px solid {deficit_border}; border-radius:6px; padding:8px 12px; font-size:13px; color:{deficit_color}; font-weight:700;">'
+            f'Projected Year-End True-Up: {deficit_str}'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+
+    st.write("")
+    btn_label = f"Apply New Budget Installment (${slider_val:.0f}/mo)"
+    if st.button(btn_label, key="btn_apply_recalib", use_container_width=True):
+        st.session_state["c4_budget_applied_val"] = slider_val
+        st.toast(f"Monthly Budget Installment updated to ${slider_val:.2f}! Year-end surprise prevented.", icon="✅")
         
-        # Calculate new projected deficit
-        new_annual_total = slider_val * 12
-        actual_annual_total = drift_df["Actual_Consumption_Cost"].sum()
-        new_deficit = actual_annual_total - new_annual_total
-        
-        if abs(new_deficit) < 15:
-            deficit_color = "#059669"
-            deficit_str = "$0.00 (Balanced)"
-            deficit_sub = "✓ Fully Balanced True-Up ($0.00 surprise)"
-        elif new_deficit > 0:
-            deficit_color = "#DC2626"
-            deficit_str = f"+${new_deficit:.2f} Deficit"
-            deficit_sub = "Adjustment needed to balance"
-        else:
-            deficit_color = "#0284C7"
-            deficit_str = f"-${abs(new_deficit):.2f} Surplus Credit"
-            deficit_sub = "Overpaying into account credit"
-            
-        st.markdown(f"""
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; margin-bottom:12px;">
-            <div style="font-size:12px; color:#64748B;">Recalibrated Settlement Balance:</div>
-            <div style="font-size:20px; font-weight:800; color:{deficit_color};">
-                {deficit_str}
-            </div>
-            <div style="font-size:11px; color:#64748B;">
-                {deficit_sub}
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-        
-        btn_label = f"Apply New Budget Installment (${slider_val:.0f}/mo)"
-        if st.button(btn_label, key="btn_apply_recalib", use_container_width=True):
-            st.session_state["c4_budget_applied_val"] = slider_val
-            st.toast(f"Monthly Budget Installment updated to ${slider_val:.2f}! Settlement drift resolved.", icon="✅")
-            
-        if "c4_budget_applied_val" in st.session_state:
-            applied = st.session_state["c4_budget_applied_val"]
-            st.success(f"✓ Active Plan: Locked at ${applied:.2f}/mo (No settlement shock)")
-            
-    with drift_col1:
+    if "c4_budget_applied_val" in st.session_state:
+        applied = st.session_state["c4_budget_applied_val"]
+        st.success(f"✓ Active Plan: Locked at ${applied:.2f}/mo (No settlement shock)")
+
+    # Optional Expander for Technical Evaluators (Plotly chart preserved in code and unit test compliant)
+    with st.expander("📈 View Detailed 12-Month True-Up Trajectory Curve (Advanced Telemetry)", expanded=False):
         fig_drift = create_budget_drift_chart(drift_df, recalibrated_installment=slider_val)
         st.plotly_chart(fig_drift, use_container_width=True, config={"displayModeBar": False})
 
