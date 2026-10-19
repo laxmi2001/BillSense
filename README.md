@@ -38,13 +38,13 @@ The **Apex 360 Customer Intelligence & Safety Platform** unifies **Concepts 3, 4
    - Conversational AI Copilot with hourly diurnal leak verification.
    - 1-click statutory assistance enrollment (Indiana EAP, Apex Hardship, Ohio PIPP Plus, HEAP, WarmChoice).
 2. **💳 Concept 4: AccountHealth & Financial Guardian**
-   - Real-time Account Health Score (0–100) based on on-time payments, AMI variance, and baseload stability.
-   - Autonomous 3-tier payment cure engine (Split Due Date, 14-Day Winter Hold, Relief Hold) with instant credit restoration ($58 \rightarrow 88$).
-   - Budget Billing Drift Recalibration slider to prevent unexpected annual true-up shocks.
+   - Real-time Account Health Score (0–100) and motivating 3-step Account Recovery Roadmap.
+   - Autonomous 3-tier flexible payment relief plans (Plan 1: 3-Month Split, Plan 2: 14-Day Payday Grace, Plan 3: Energy Assistance Hold) with instant status restoration ($58 \rightarrow 88$).
+   - Side-by-side settlement comparison cards and 1-click preset budget pills ($143 Balanced, $135 Current, $150 Cushion) preventing annual true-up shocks.
 3. **🛡️ Concept 5: AccountShield & ScamBuster**
-   - Live account security audit feed with Geo-IP mismatch alerts.
-   - "Not Me – 1-Click Rollback" webhook simulator to instantly revert unauthorized account changes.
-   - GenAI ScamBuster verification copilot with instant threat verdicts and fraud reporting.
+   - Priority-split security activity log separating unfamiliar banking modifications from verified normal history.
+   - "Not Me – 1-Click Rollback" to immediately cancel unauthorized ACH edits and restore verified banking.
+   - GenAI ScamBuster verification copilot with 1-click test pills, high-contrast Customer Safety Verdict cards, live account reality checks, and instant fraud network reporting.
 4. **🚚 Concept 6: SmartConnect & Moving Concierge**
    - 5-stage visual move activation stepper (Service Selection $\rightarrow$ New Address $\rightarrow$ Safety Checklist $\rightarrow$ Schedule $\rightarrow$ Live Track).
    - Interactive in-home gas relight safety checklist (18+ adult, pets secured, furnace clearance) with photo verification.
@@ -101,19 +101,22 @@ BillSense Copilot    Financial Guardian  & ScamBuster        Moving Concierge   
 
 ### 💳 Concept 4: AccountHealth Guardian (`src/account_health.py`)
 - **Real-Time Health Scoring (0–100):** Visual circular score meter evaluating on-time history, seasonal bill variance, and baseload trends.
-- **Autonomous 3-Tier Payment Cures:**
-  1. *Split Due Date Plan:* 50% on current due date, 50% 14 days later.
-  2. *14-Day Extreme Weather Hold:* Immediate temporary freeze on late fees and collections.
-  3. *Assistance Bridge Relief Hold:* 60-day hold while statutory grants (LIHEAP/PIPP) are processed.
-- **Dynamic Status Recovery:** Applying any cure updates the health score from At-Risk ($58/100$) to Good Standing ($88/100$) and issues an official confirmation code.
-- **Budget Billing Drift Recalibration Slider:** Compares cumulative actual consumption against levelized billing payments to adjust monthly rates and avoid annual true-up surprises.
-- **12-Month Payment Ledger:** Itemized historical ledger with on-time badges, payment methods, and receipt downloads.
+- **Interactive 3-Step Account Recovery Roadmap:** Dynamic, encouraging checklist guiding customers through reviewing account standing, selecting a relief plan, and aligning monthly budget installments.
+- **Empathetic Autonomous Payment Relief Plans:**
+  1. *Plan 1: Flexible 3-Month Split Arrangement* (50% upfront, remaining divided across subsequent cycles).
+  2. *Plan 2: 14-Day Payday Grace Extension* (Immediate freeze on late fees and shutoff actions until payday).
+  3. *Plan 3: Energy Assistance Hold* (60-day protective hold while state grants are evaluated).
+- **Dynamic Status Recovery:** Applying any relief plan restores account standing from At-Risk ($58/100$) to Protected ($88/100$) with instant agreement confirmation (`ARR-NI-2026-8819`).
+- **Intuitive Budget Billing Balancer:** Side-by-side settlement comparison cards showing Current Plan ($135/mo with $+\$96.00$ deficit) vs. Recommended Smart Balance ($143/mo with $\$0.00$ balanced true-up) with 1-click quick-adjustment pills ($143 Balanced, $135 Current, $150 Cushion).
+- **Advanced Telemetry Expander:** Collapsible 5-trace Plotly drift chart preserved for technical evaluators and regulatory review.
+- **6-Month Payment Ledger:** Itemized historical ledger with on-time badges, payment methods, and cycle descriptions.
 
 ### 🛡️ Concept 5: AccountShield & ScamBuster (`src/account_shield.py`)
-- **Live Security Audit Feed:** Real-time log of security events (password changes, payment wallet updates, address edits). Flags suspicious Geo-IP logins (e.g. unknown IP in Ashburn, VA).
-- **"Not Me – 1-Click Rollback":** Immediate automated kill-switch that restores previous settings, locks compromised sessions, sends security alerts, and triggers CSR verification.
-- **GenAI ScamBuster Defense:** Interactive verification engine analyzing suspicious phone numbers, SMS threats (*"Pay within 30 minutes via Zelle or power will be cut"*), and fake technician visits.
-- **Threat Verdict Badges:** Categorizes inquiries into **🚨 High-Risk Imposter Scam**, **⚠️ Warning / Phishing**, or **✅ Legitimate Utility Notice** with official operating hotlines.
+- **Priority-Split Security Activity Log:** Separates high-priority unfamiliar banking changes from routine verified activity, instantly drawing focus to anomalous events (e.g. ACH edit from Dallas, TX).
+- **"Not Me – 1-Click Rollback":** Immediate automated kill-switch that cancels unauthorized bank account modifications, restores verified Chase Bank accounts, applies incident hold `SEC-HOLD-849210`, and dispatches security verification PINs.
+- **Tap-Friendly Scam Scenario Pills:** 1-click test pills (`🚨 1. Shutoff Threat (Zelle)`, `🎣 2. Fake Refund Link`, `✅ 3. Official Notice`) with zero text wrapping.
+- **Plain-English Customer Safety Verdict Card:** High-contrast threat banner, plain-language red flag explanations (peer-to-peer app bans, 14-day statutory written notice rules), and live account reality checks confirming zero disconnection orders on the customer's actual account.
+- **Instant Fraud Network Reporting:** 1-click reporting that logs incident confirmation (`#FRD-2026-9041`) directly into the regional utility fraud blocklist.
 
 ### 🚚 Concept 6: SmartConnect Moving Concierge (`src/moving_concierge.py`)
 - **5-Stage Visual Move Activation Stepper:** Guides customers step-by-step through Service Selection $\rightarrow$ Address Validation $\rightarrow$ Safety Checklist $\rightarrow$ Appointment Scheduling $\rightarrow$ Live Tracking.
@@ -152,7 +155,7 @@ To guarantee an authentic enterprise dashboard experience and prevent common off
 
 ### 2. Clone the Repository
 ```bash
-git clone https://github.com/<your-org>/BillSense.git
+git clone https://github.com/laxmi2001/BillSense.git
 cd BillSense
 ```
 

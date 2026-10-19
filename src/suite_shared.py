@@ -252,7 +252,7 @@ def get_security_audit_events(customer: Dict[str, Any]) -> List[Dict[str, Any]]:
 PRESET_SCAM_TEST_CHIPS = [
     {
         "id": "scam_shutoff_zelle",
-        "title": "🚨 Urgent 45-Min Shutoff Demand (Zelle / Prepaid)",
+        "title": "🚨 1. Shutoff Threat (Zelle)",
         "snippet": "Columbia Gas Urgent: Disconnect crew dispatched. Service will be shut off in 45 min due to $189 past due. Call 800-555-0199 or Zelle $189 now to avoid $250 fee.",
         "text": "COLUMBIA GAS NOTICE: Immediate disconnection scheduled for today due to unpaid balance of $189.20. Disconnect technician is in your area. To cancel disconnection, you must send payment immediately via Zelle or Vanilla Visa prepaid card to payment@columbiagas-prevention.com or call 1-800-555-0199 within 45 minutes.",
         "is_scam": True,
@@ -265,7 +265,7 @@ PRESET_SCAM_TEST_CHIPS = [
     },
     {
         "id": "scam_overpayment_phish",
-        "title": "🎣 Fake Overpayment Refund Link Phishing",
+        "title": "🎣 2. Fake Refund Link",
         "snippet": "Apex Alert: You have an unclaimed overpayment refund of $94.20. Click http://apex-refund-claim.xyz to deposit into bank account.",
         "text": "Apex Billing Update: Account Audit indicates an overpayment credit of $94.20 on your latest statement. Direct deposit claim expires in 24 hours. Click secure portal: http://apex-refund-claim.xyz to verify your routing and account number.",
         "is_scam": True,
@@ -277,7 +277,7 @@ PRESET_SCAM_TEST_CHIPS = [
     },
     {
         "id": "legit_statement_notice",
-        "title": "✅ Legitimate Official Utility Reminder",
+        "title": "✅ 3. Official Notice",
         "snippet": "Apex Notice: Your monthly statement is ready to view. Scheduled AutoPay will process on Oct 24 for $112.40.",
         "text": "Apex Notification: Your monthly billing statement for Account # 94210-9 is now available online. Your scheduled AutoPay payment of $112.40 will process on October 24, 2026. View statement securely at apexenergy.com or on the Apex Mobile App.",
         "is_scam": False,

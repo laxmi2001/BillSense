@@ -78,6 +78,7 @@ The application navigation is organized according to modern Untitled UI design s
 - [x] **Jargon Reduction & Visual Progress Tracker:** Replaced intimidating engineering jargon and complex trajectory graphs with empathetic everyday English and a clean Visual Monthly Spending Tracker progress bar.
 - [x] **Streamlined Budget Assistance:** Replaced 12-month volatile bar chart with a simple side-by-side "Why Budget Billing Protects You" value card.
 - [x] **AccountHealth Guardian Customer Simplification:** Replaced punitive utility jargon with empathetic relief terminology (Plans 1, 2, 3), added interactive 3-step Account Recovery Roadmap, removed complex 5-trace Plotly drift chart from default view in favor of clean side-by-side settlement cards, and implemented 1-click quick-adjustment pills ($143 Balanced, $135 Current, $150 Cushion) powered by Streamlit `on_click` callbacks with escaped dollar typography and synchronized slider state.
+- [x] **AccountShield & ScamBuster Simplification:** Implemented priority-split audit feed separating critical unfamiliar banking edits from routine verified logs, punchy tap-friendly scam scenario chips without text wrapping, plain-English Customer Safety Verdict Card with live account reality checks, permanent 1-click fraud report confirmation, and neutralized cyber jargon.
 
 ---
 

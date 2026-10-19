@@ -182,147 +182,157 @@ def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
     # -------------------------------------------------------------
     # 1. Header Banner & Security Status
     # -------------------------------------------------------------
+
     if rollback_applied:
-        st.markdown("""
-        <div style="background-color:#D1FAE5; border:2px solid #10B981; border-radius:10px; padding:16px 20px; margin-bottom:20px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                <div>
-                    <h3 style="margin:0; color:#065F46; font-size:18px;">
-                        🛡️ 1-Click Rollback Executed: Account Settings Restored & Secured
-                    </h3>
-                    <p style="margin:6px 0 0 0; color:#047857; font-size:14px;">
-                        Unauthorized ACH change reverted to <b>Chase Bank (...4102)</b>. 
-                        Temporary security hold applied with incident confirmation: <code>SEC-HOLD-849210</code>. 
-                        A verification PIN has been dispatched to customer's registered phone.
-                    </p>
-                </div>
-                <div style="background:#FFFFFF; border:1px solid #059669; border-radius:8px; padding:8px 14px; text-align:right;">
-                    <span style="font-size:11px; color:#6B7280; font-weight:600;">STATUS:</span><br>
-                    <span style="font-size:14px; color:#059669; font-weight:800;">SECURITY HOLD ACTIVE</span>
-                </div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            '<div style="background-color:#D1FAE5; border:2px solid #10B981; border-radius:10px; padding:16px 20px; margin-bottom:20px;">'
+            '<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">'
+            '<div>'
+            '<h3 style="margin:0; color:#065F46; font-size:18px;">'
+            '🛡️ 1-Click Rollback Executed: Account Settings Restored & Secured'
+            '</h3>'
+            '<p style="margin:6px 0 0 0; color:#047857; font-size:14px;">'
+            'Unauthorized ACH change reverted to <b>Chase Bank (...4102)</b>. '
+            'Temporary security hold applied with incident confirmation: <code>SEC-HOLD-849210</code>. '
+            'A verification PIN has been dispatched to customer\'s registered phone.'
+            '</p>'
+            '</div>'
+            '<div style="background:#FFFFFF; border:1px solid #059669; border-radius:8px; padding:8px 14px; text-align:right;">'
+            '<span style="font-size:11px; color:#6B7280; font-weight:600;">STATUS:</span><br>'
+            '<span style="font-size:14px; color:#059669; font-weight:800;">SECURITY HOLD ACTIVE</span>'
+            '</div>'
+            '</div>'
+            '</div>',
+            unsafe_allow_html=True
+        )
     else:
-        st.markdown("""
-        <div style="background-color:#EFF6FF; border:1.5px solid #3B82F6; border-radius:10px; padding:14px 20px; margin-bottom:20px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-                <div>
-                    <h3 style="margin:0; color:#1E3A8A; font-size:16px;">
-                        🛡️ AccountShield™ Zero-Trust Protection Active
-                    </h3>
-                    <p style="margin:4px 0 0 0; color:#1E40AF; font-size:13px;">
-                        Continuously auditing unauthorized credential changes, banking edits, and defending against utility impersonation fraud.
-                    </p>
-                </div>
-                <span style="background:#DBEAFE; color:#1E40AF; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">
-                    ● AUDIT ENGINE ONLINE
-                </span>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            '<div style="background-color:#EFF6FF; border:1.5px solid #3B82F6; border-radius:10px; padding:14px 20px; margin-bottom:20px;">'
+            '<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">'
+            '<div>'
+            '<h3 style="margin:0; color:#1E3A8A; font-size:16px;">'
+            '🛡️ Account Security & Fraud Protection Active'
+            '</h3>'
+            '<p style="margin:4px 0 0 0; color:#1E40AF; font-size:13px;">'
+            'Continuously protecting your account from unauthorized banking edits, unfamiliar sign-ins, and imposter scams.'
+            '</p>'
+            '</div>'
+            '<span style="background:#DBEAFE; color:#1E40AF; font-size:12px; font-weight:700; padding:4px 10px; border-radius:6px;">'
+            '● REAL-TIME PROTECTION ACTIVE'
+            '</span>'
+            '</div>'
+            '</div>',
+            unsafe_allow_html=True
+        )
 
     # -------------------------------------------------------------
-    # 2. Main 2-Column Layout: Audit Feed (Left) & ScamBuster (Right)
+    # 2. Main 2-Column Layout: Priority Audit Feed (Left) & ScamBuster (Right)
     # -------------------------------------------------------------
     col_audit, col_scam = st.columns([5.5, 6.5])
     
     with col_audit:
-        st.markdown("#### 📜 **Live Account Activity & Audit Feed**")
-        st.caption("Chronological transparency log of banking, profile, and notification modifications with anomaly detection.")
+        st.markdown("#### 📜 **Account Security Activity Log**")
+        st.caption("Recent sign-ins, profile edits, and payment method updates with automatic fraud detection.")
         
         events = get_security_audit_events(customer)
+        suspicious_event = next((e for e in events if e.get("is_suspicious")), None)
+        routine_events = [e for e in events if not e.get("is_suspicious")]
         
-        for ev in events:
-            is_suspicious = ev["is_suspicious"]
-            revertable = ev.get("revertable", False)
-            
-            # Check if this event was already reverted
-            if revertable and rollback_applied:
-                card_border = "#059669"
-                card_bg = "#F0FDF4"
-                badge_bg = "#DCFCE7"
-                badge_text = "#15803D"
-                badge_label = "✓ REVERTED & SECURED"
-            elif is_suspicious:
-                card_border = "#EF4444"
-                card_bg = "#FEF2F2"
-                badge_bg = "#FEE2E2"
-                badge_text = "#B91C1C"
-                badge_label = "⚠️ ANOMALOUS GEO-IP DETECTED"
-            else:
-                card_border = "#E2E8F0"
-                card_bg = "#FFFFFF"
-                badge_bg = "#F1F5F9"
-                badge_text = "#475569"
-                badge_label = "VERIFIED USER ACTION"
-                
-            st.markdown(f"""
-            <div style="background:{card_bg}; border:1.5px solid {card_border}; border-radius:10px; padding:14px 16px; margin-bottom:12px;">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
-                    <div>
-                        <div style="font-weight:700; font-size:14px; color:#0F172A;">{ev['event_type']}</div>
-                        <div style="font-size:12px; color:#64748B;">{ev['timestamp']} • Via {ev['actor']}</div>
-                    </div>
-                    <span style="background:{badge_bg}; color:{badge_text}; font-size:10px; font-weight:700; padding:3px 8px; border-radius:4px;">
-                        {badge_label}
-                    </span>
-                </div>
-                <div style="font-size:13px; color:#334155; margin-bottom:6px;">
-                    {ev['details']}
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#64748B;">
-                    <span><b>IP:</b> {ev['ip_address']} ({ev['location']})</span>
-                    <span><b>ID:</b> {ev['id']}</span>
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
-            
-            # If this is the suspicious event and not yet reverted, show 1-click rollback button
-            if revertable and not rollback_applied:
-                if st.button("🛡️ Not Me? – 1-Click Rollback to Chase (...4102)", key="btn_rollback", use_container_width=True):
-                    st.session_state["c5_rollback_applied"] = True
-                    st.toast("Direct debit rolled back to verified Chase account! Security hold applied.", icon="🛡️")
-                    st.rerun()
-            elif revertable and rollback_applied:
-                st.caption("✓ Reverted to Chase (...4102). Security incident report logged.")
-
-        # Re-test toggle for live demo presentations
+        # Priority Action Card (Suspicious Anomaly or Reverted Confirmation)
         if rollback_applied:
-            st.write("")
+            st.markdown(
+                '<div style="background:#F0FDF4; border:1.5px solid #10B981; border-radius:10px; padding:16px; margin-bottom:12px;">'
+                '<div style="display:flex; justify-content:space-between; align-items:center;">'
+                '<div style="font-weight:700; color:#065F46; font-size:14px;">✓ Direct Debit Restored & Secured</div>'
+                '<span style="background:#DCFCE7; color:#15803D; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px;">RESTORED</span>'
+                '</div>'
+                '<div style="font-size:13px; color:#1E293B; margin:8px 0 4px 0;">'
+                'Direct debit successfully rolled back to verified <b>Chase Bank (...4102)</b>. Unfamiliar Wells Fargo change cancelled.'
+                '</div>'
+                '<div style="font-size:11.5px; color:#64748B;">'
+                'Incident Ref: <code>SEC-HOLD-849210</code> • 4-digit PIN dispatched to phone.'
+                '</div>'
+                '</div>',
+                unsafe_allow_html=True
+            )
             if st.button("↺ Reset Demo: Test Suspicious Change State Again", key="c5_reset_btn", use_container_width=True):
                 st.session_state["c5_rollback_applied"] = False
+                st.session_state["c5_fraud_reported"] = False
+                st.rerun()
+        elif suspicious_event:
+            st.markdown(
+                '<div style="background:#FEF2F2; border:2px solid #EF4444; border-radius:10px; padding:16px; margin-bottom:10px;">'
+                '<div style="display:flex; justify-content:space-between; align-items:flex-start;">'
+                '<div>'
+                '<div style="font-size:11px; font-weight:700; color:#B91C1C; letter-spacing:0.5px;">🚨 ACTION RECOMMENDED</div>'
+                '<div style="font-weight:800; font-size:15px; color:#991B1B; margin-top:2px;">Unfamiliar Bank Account Edit</div>'
+                '</div>'
+                '<span style="background:#FEE2E2; color:#991B1B; font-size:11px; font-weight:700; padding:3px 8px; border-radius:4px; border:1px solid #FECACA;">'
+                '⚠️ UNFAMILIAR LOCATION'
+                '</span>'
+                '</div>'
+                '<div style="font-size:13px; color:#334155; margin:10px 0 8px 0; line-height:1.4;">'
+                'Your automatic payment method was changed from <b>Chase (...4102)</b> to <b>Wells Fargo (...8829)</b> via Web Portal.'
+                '</div>'
+                '<div style="background:#FFFFFF; border:1px solid #FECACA; border-radius:6px; padding:7px 10px; font-size:11.5px; color:#64748B;">'
+                '📍 <b>Logged from:</b> Dallas, TX (IP: 198.51.100.44) • 3 hours ago'
+                '</div>'
+                '</div>',
+                unsafe_allow_html=True
+            )
+            if st.button("🛡️ Not Me? – 1-Click Rollback to Chase (...4102)", key="btn_rollback", type="primary", use_container_width=True):
+                st.session_state["c5_rollback_applied"] = True
+                st.toast("Direct debit rolled back to verified Chase account! Security hold applied.", icon="🛡️")
                 st.rerun()
 
+        # Routine Verified Account History
+        st.markdown("<div style='font-size:12px; font-weight:700; color:#64748B; margin:16px 0 8px 0; text-transform:uppercase;'>RECENT VERIFIED ACTIVITY:</div>", unsafe_allow_html=True)
+        for ev in routine_events:
+            st.markdown(
+                f'<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 14px; margin-bottom:8px;">'
+                f'<div style="display:flex; justify-content:space-between; align-items:center;">'
+                f'<span style="font-weight:700; font-size:13px; color:#0F172A;">{ev["event_type"]}</span>'
+                f'<span style="background:#F1F5F9; color:#475569; font-size:10px; font-weight:600; padding:2px 6px; border-radius:4px;">✓ Verified by You</span>'
+                f'</div>'
+                f'<div style="font-size:12px; color:#475569; margin:4px 0 2px 0;">{ev["details"]}</div>'
+                f'<div style="font-size:11px; color:#94A3B8;">{ev["timestamp"]} • Via {ev["actor"]}</div>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+
     with col_scam:
-        st.markdown("#### 🔍 **GenAI ScamBuster™ Verification Copilot**")
-        st.caption("Paste a suspicious SMS, email, or describe a phone call. ScamBuster cross-references utility databases to deliver an instant verdict.")
+        st.markdown("#### 🔍 **Scam & Imposter Message Checker**")
+        st.caption("Received a suspicious text, call, or email? Paste it here to verify with our fraud detection assistant.")
         
         # Initialize session state for text area and active scenario chip
         if "c5_text_area" not in st.session_state:
             st.session_state["c5_text_area"] = PRESET_SCAM_TEST_CHIPS[0]["text"]
             st.session_state["c5_selected_scam_chip"] = PRESET_SCAM_TEST_CHIPS[0]["id"]
             st.session_state["c5_analyzed_text"] = PRESET_SCAM_TEST_CHIPS[0]["text"]
+            st.session_state["c5_fraud_reported"] = False
             
         # Define on_click callbacks to safely mutate session state before widget instantiation
         def _cb_select_chip(chip_id: str, chip_text: str):
             st.session_state["c5_selected_scam_chip"] = chip_id
             st.session_state["c5_text_area"] = chip_text
             st.session_state["c5_analyzed_text"] = chip_text
+            st.session_state["c5_fraud_reported"] = False
 
         def _cb_clear_scam():
             st.session_state["c5_text_area"] = ""
             st.session_state["c5_analyzed_text"] = ""
             st.session_state["c5_selected_scam_chip"] = None
+            st.session_state["c5_fraud_reported"] = False
 
         def _cb_verify_scam():
             text = st.session_state.get("c5_text_area", "")
             st.session_state["c5_analyzed_text"] = text
             matching_chip = next((c["id"] for c in PRESET_SCAM_TEST_CHIPS if c["text"].strip() == text.strip()), None)
             st.session_state["c5_selected_scam_chip"] = matching_chip
+            st.session_state["c5_fraud_reported"] = False
 
         # Pre-seeded test prompt chips
-        st.markdown("<div style='font-size:12px; font-weight:600; color:#475569; margin-bottom:6px;'>TEST PRE-SEEDED UTILITY SCENARIOS:</div>", unsafe_allow_html=True)
+        st.markdown("<div style='font-size:12px; font-weight:600; color:#475569; margin-bottom:6px;'>TEST COMMON SCENARIOS:</div>", unsafe_allow_html=True)
         
         chip_cols = st.columns(3)
         for i, chip in enumerate(PRESET_SCAM_TEST_CHIPS):
@@ -341,7 +351,7 @@ def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
         # Text input area for custom verification
         user_scam_text = st.text_area(
             "Message Content to Verify:",
-            height=130,
+            height=120,
             key="c5_text_area",
             help="You can edit or type any custom SMS or phone script to analyze."
         )
@@ -350,7 +360,7 @@ def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
         col_act1, col_act2 = st.columns([3, 1])
         with col_act1:
             st.button(
-                "🔍 Verify Message with ScamBuster AI",
+                "🔍 Check Message for Fraud",
                 key="btn_verify_scam",
                 type="primary",
                 use_container_width=True,
@@ -371,72 +381,105 @@ def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
         
         # Render High-Contrast Verdict Banner
         if is_empty:
-            shield_bg = "#F8FAFC"
-            shield_border = "#CBD5E1"
-            shield_text_color = "#475569"
+            st.markdown(
+                '<div style="background:#F8FAFC; border:1.5px dashed #CBD5E1; border-radius:10px; padding:18px; text-align:center; margin:14px 0;">'
+                '<div style="font-size:24px; margin-bottom:4px;">💬</div>'
+                '<div style="font-weight:700; font-size:14px; color:#475569;">Ready to Check Message</div>'
+                '<div style="font-size:12.5px; color:#64748B; margin-top:3px;">'
+                'Tap a test scenario above or paste any SMS / email to check if it is legitimate.'
+                '</div>'
+                '</div>',
+                unsafe_allow_html=True
+            )
         elif analysis["is_scam"]:
-            shield_bg = "#FEE2E2"
-            shield_border = "#DC2626"
-            shield_text_color = "#991B1B"
-        else:
-            shield_bg = "#DCFCE7"
-            shield_border = "#16A34A"
-            shield_text_color = "#14532D"
-        
-        st.markdown(f"""
-        <div style="background:{shield_bg}; border:2px solid {shield_border}; border-radius:10px; padding:16px 18px; margin:14px 0;">
-            <div style="display:flex; align-items:center; gap:12px;">
-                <span style="font-size:32px;">{analysis['verdict_icon']}</span>
-                <div>
-                    <div style="font-size:16px; font-weight:800; color:{shield_text_color}; letter-spacing:0.3px;">
-                        {analysis['verdict_title']}
-                    </div>
-                    <div style="font-size:13px; color:{shield_text_color}; margin-top:3px;">
-                        {analysis['real_status_summary']}
-                    </div>
-                </div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-        
-        # Render itemized red flags or guidance
-        if is_empty:
-            st.caption("ℹ️ Click any pre-seeded scenario above or paste a custom message and click **'Verify Message with ScamBuster AI'** to run forensic fraud detection.")
-        elif analysis["is_scam"]:
-            st.markdown("##### 🚨 **Detected Red Flags & Policy Violations:**")
+            st.markdown(
+                f'<div style="background:#FEF2F2; border:2px solid #DC2626; border-radius:10px; padding:14px 16px; margin:12px 0;">'
+                f'<div style="display:flex; align-items:center; gap:12px;">'
+                f'<span style="font-size:30px;">🚨</span>'
+                f'<div>'
+                f'<div style="font-size:16px; font-weight:800; color:#991B1B;">'
+                f'{analysis["verdict_title"]}'
+                f'</div>'
+                f'<div style="font-size:12.5px; color:#7F1D1D; margin-top:2px;">'
+                f'Do not send money, do not click links, and do not call numbers provided in the message.'
+                f'</div>'
+                f'</div>'
+                f'</div>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+            
+            # Reassuring Account Safety Check Box
+            st.markdown(
+                f'<div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:12.5px; color:#1E40AF;">'
+                f'🛡️ <b>Account Safety Check:</b> Your actual account for <b>{customer["name"]}</b> has <b>zero disconnections scheduled</b> and your current service is completely safe.'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+            
+            st.markdown("##### 🚨 **Detected Red Flags & Violations:**")
             for flag in analysis["red_flags"]:
-                st.markdown(f"""
-                <div style="background:#FFFFFF; border-left:4px solid #DC2626; border-radius:4px; padding:8px 12px; margin-bottom:8px; box-shadow:0 1px 2px rgba(0,0,0,0.05);">
-                    <div style="font-weight:700; font-size:13px; color:#DC2626;">● {flag['category']} [{flag['severity']}]</div>
-                    <div style="font-size:12px; color:#334155; margin-top:2px;">{flag['detail']}</div>
-                </div>
-                """, unsafe_allow_html=True)
+                st.markdown(
+                    f'<div style="background:#FFFFFF; border-left:4px solid #DC2626; border-radius:4px; padding:8px 12px; margin-bottom:8px; box-shadow:0 1px 2px rgba(0,0,0,0.05);">'
+                    f'<div style="font-weight:700; font-size:13px; color:#DC2626;">● {flag["category"]} [{flag["severity"]}]</div>'
+                    f'<div style="font-size:12px; color:#334155; margin-top:2px;">{flag["detail"]}</div>'
+                    f'</div>',
+                    unsafe_allow_html=True
+                )
                 
             st.write("")
-            btn_rep1, btn_rep2 = st.columns([1, 1])
+            btn_rep1, btn_rep2 = st.columns([1.1, 0.9])
             with btn_rep1:
-                if st.button("🚩 Report to Fraud Defense Unit", key="btn_rep_fraud", use_container_width=True):
-                    st.toast("Fraud Report #FRD-2026-9041 submitted to Corporate Security!", icon="✅")
+                if st.session_state.get("c5_fraud_reported", False):
+                    st.markdown(
+                        '<div style="background:#ECFDF5; border:1.5px solid #10B981; border-radius:6px; padding:8px 12px; font-size:12px; color:#065F46; font-weight:700; text-align:center;">'
+                        '✓ Incident #FRD-2026-9041 Logged with Security'
+                        '</div>',
+                        unsafe_allow_html=True
+                    )
+                else:
+                    if st.button("🚩 Report to Fraud Defense Unit", key="btn_rep_fraud", use_container_width=True):
+                        st.session_state["c5_fraud_reported"] = True
+                        st.toast("Fraud Report #FRD-2026-9041 submitted to Corporate Security!", icon="✅")
+                        st.rerun()
             with btn_rep2:
                 if st.button("📞 Call Official 24/7 CSR Line", key="btn_call_csr", use_container_width=True):
                     st.info("Official Customer Service: **1-800-464-7726** (Apex Customer Service)" if is_dual_fuel else "Official Customer Service: **1-800-344-4077** (Columbia Gas of Ohio)")
         else:
-            st.markdown("""
-            <div style="background:#FFFFFF; border-left:4px solid #16A34A; border-radius:4px; padding:10px 12px; margin-top:8px;">
-                <div style="font-weight:700; font-size:13px; color:#16A34A;">● Legitimate Utility Channel Characteristics Verified</div>
-                <div style="font-size:12px; color:#334155; margin-top:2px;">
-                    This communication uses official utility sender identifiers and does not ask for third-party fund transfers or sensitive credentials.
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+            st.markdown(
+                f'<div style="background:#DCFCE7; border:2px solid #16A34A; border-radius:10px; padding:14px 16px; margin:12px 0;">'
+                f'<div style="display:flex; align-items:center; gap:12px;">'
+                f'<span style="font-size:30px;">✅</span>'
+                f'<div>'
+                f'<div style="font-size:16px; font-weight:800; color:#14532D;">'
+                f'{analysis["verdict_title"]}'
+                f'</div>'
+                f'<div style="font-size:12.5px; color:#166534; margin-top:2px;">'
+                f'{analysis["real_status_summary"]}'
+                f'</div>'
+                f'</div>'
+                f'</div>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+            st.markdown(
+                '<div style="background:#FFFFFF; border-left:4px solid #16A34A; border-radius:4px; padding:10px 12px; margin-top:8px;">'
+                '<div style="font-weight:700; font-size:13px; color:#16A34A;">● Legitimate Channel Characteristics Verified</div>'
+                '<div style="font-size:12px; color:#334155; margin-top:2px;">'
+                'This message uses official utility sender identifiers and contains no third-party payment demands or suspicious link domains.'
+                '</div>'
+                '</div>',
+                unsafe_allow_html=True
+            )
 
     # -------------------------------------------------------------
-    # 3. Cyber Defense Educational Ribbon
+    # 3. Consumer Security Promise Ribbon
     # -------------------------------------------------------------
     st.markdown("---")
-    st.markdown(f"""
-    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px 18px; font-size:12px; color:#64748B; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span>🔒 <b>Utility Security Promise:</b> We will never contact you demanding instant payment via Zelle, CashApp, Venmo, or prepaid gift cards.</span>
-        <span>Corporate Cyber Trust Team • Incident Hotline: <b>1-800-555-SAFE</b></span>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        f'<div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px 18px; font-size:12px; color:#64748B; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">'
+        f'<span>🔒 <b>Utility Security Promise:</b> We will never contact you demanding instant payment via Zelle, CashApp, Venmo, or prepaid gift cards.</span>'
+        f'<span>Corporate Security Hotline: <b>1-800-555-SAFE</b></span>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
