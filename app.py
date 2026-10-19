@@ -24,7 +24,7 @@ from src.assistance_engine import (
     evaluate_assistance_eligibility,
     simulate_enrollment
 )
-from src.copilot import query_copilot, SUGGESTED_PROMPTS
+from src.copilot import query_copilot, check_ollama_status, get_installed_ollama_models, SUGGESTED_PROMPTS
 from src.ui_components import (
     create_consumption_temperature_chart,
     create_bill_decomposition_waterfall,
@@ -1746,10 +1746,54 @@ def render_overview_subtab_b(customer, forecast, telemetry):
 
 
 def render_overview_subtab_c(customer, forecast, eligible_programs, copilot_backend, api_key_input):
-    """Sub-tab c: Bill Assistant (Consumer-friendly Q&A with Quick Chips)"""
+    """Sub-tab c: Bill Assistant (Consumer-friendly Q&A with Quick Chips and Engine Visibility)"""
     st.markdown("### 💬 Bill Assistant — Your Personal Energy Guide")
     st.write("Have a question about your energy usage, recent cold weather, or how to lower your costs? Ask below in simple everyday English.")
     
+    # Active Engine Live Status Banner
+    custom_base = st.session_state.get("sidebar_base_url") or None
+    if "Ollama" in copilot_backend:
+        installed_models = get_installed_ollama_models()
+        if installed_models:
+            active_m = next((m for m in installed_models if "llama" in m.lower()), installed_models[0])
+            badge_html = (
+                f'<div style="background:#F3E8FF; border:1.5px solid #D8B4FE; border-radius:8px; padding:6px 14px; font-size:12px; color:#6B21A8; display:inline-flex; align-items:center; gap:8px; margin:4px 0 14px 0;">'
+                f'<span style="font-size:15px;">🦙</span>'
+                f'<span><b>Active Engine:</b> Local Ollama (<code>{active_m}</code> on port 11434) — <b style="color:#059669;">Connected & Ready ●</b></span>'
+                f'</div>'
+            )
+        else:
+            badge_html = (
+                '<div style="background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:8px; padding:6px 14px; font-size:12px; color:#92400E; display:inline-flex; align-items:center; gap:8px; margin:4px 0 14px 0;">'
+                '<span style="font-size:15px;">⚠️</span>'
+                '<span><b>Active Engine:</b> Local Ollama selected, but daemon on port 11434 is offline. (Smart Built-in will answer automatically).</span>'
+                '</div>'
+            )
+    elif "OpenAI" in copilot_backend:
+        has_key = bool(api_key_input and api_key_input.strip())
+        if has_key:
+            badge_html = (
+                '<div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:8px; padding:6px 14px; font-size:12px; color:#1E40AF; display:inline-flex; align-items:center; gap:8px; margin:4px 0 14px 0;">'
+                '<span style="font-size:15px;">🤖</span>'
+                '<span><b>Active Engine:</b> OpenAI API (<code>gpt-4o-mini</code>) — <b style="color:#059669;">API Key Ready ●</b></span>'
+                '</div>'
+            )
+        else:
+            badge_html = (
+                '<div style="background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:8px; padding:6px 14px; font-size:12px; color:#92400E; display:inline-flex; align-items:center; gap:8px; margin:4px 0 14px 0;">'
+                '<span style="font-size:15px;">⚠️</span>'
+                '<span><b>Active Engine:</b> OpenAI selected, but no API Key is entered in Settings. (Smart Built-in will answer automatically).</span>'
+                '</div>'
+            )
+    else:
+        badge_html = (
+            '<div style="background:#ECFDF5; border:1.5px solid #A7F3D0; border-radius:8px; padding:6px 14px; font-size:12px; color:#065F46; display:inline-flex; align-items:center; gap:8px; margin:4px 0 14px 0;">'
+                '<span style="font-size:15px;">⚡</span>'
+            '<span><b>Active Engine:</b> Built-in Smart Assistant (Instant 0ms, 100% Reliable Offline)</span>'
+            '</div>'
+        )
+    st.markdown(badge_html, unsafe_allow_html=True)
+
     # Clickable Suggestion Chips (Styled as high-contrast rounded interactive pills)
     st.markdown("**Click a common question to ask instantly:**")
     st.markdown('<div class="copilot-chips-container">', unsafe_allow_html=True)
@@ -1761,15 +1805,17 @@ def render_overview_subtab_c(customer, forecast, eligible_programs, copilot_back
                 
                 # Generate AI response
                 backend_code = "ollama" if "Ollama" in copilot_backend else ("openai" if "OpenAI" in copilot_backend else "smart_builtin")
-                reply = query_copilot(
+                reply, meta = query_copilot(
                     p_text,
                     customer,
                     forecast,
                     eligible_programs,
                     backend=backend_code,
-                    api_key=api_key_input
+                    api_key=api_key_input,
+                    base_url=custom_base,
+                    return_meta=True
                 )
-                st.session_state.chat_history.append({"role": "assistant", "content": reply})
+                st.session_state.chat_history.append({"role": "assistant", "content": reply, "meta": meta})
                 st.rerun()
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -1780,7 +1826,24 @@ def render_overview_subtab_c(customer, forecast, eligible_programs, copilot_back
         if msg["role"] == "user":
             st.chat_message("user").write(msg["content"])
         else:
-            st.chat_message("assistant").markdown(msg["content"])
+            with st.chat_message("assistant"):
+                st.markdown(msg["content"])
+                meta = msg.get("meta")
+                if meta and "tag" in meta:
+                    tag_color = "#15803D" if not meta.get("is_fallback") else "#B45309"
+                    st.markdown(
+                        f'<div style="font-size:11px; font-weight:600; color:{tag_color}; margin-top:6px; opacity:0.85;">'
+                        f'{meta["tag"]}'
+                        f'</div>',
+                        unsafe_allow_html=True
+                    )
+                elif "meta" not in msg:
+                    st.markdown(
+                        '<div style="font-size:11px; font-weight:600; color:#15803D; margin-top:6px; opacity:0.85;">'
+                        '⚡ Generated by Built-in Smart Assistant'
+                        '</div>',
+                        unsafe_allow_html=True
+                    )
             
     # Natural Chat Input Box
     user_query = st.chat_input("Type your question here (e.g. 'Why is my bill higher this month?')...")
@@ -1788,15 +1851,17 @@ def render_overview_subtab_c(customer, forecast, eligible_programs, copilot_back
         st.session_state.chat_history.append({"role": "user", "content": user_query})
         
         backend_code = "ollama" if "Ollama" in copilot_backend else ("openai" if "OpenAI" in copilot_backend else "smart_builtin")
-        reply = query_copilot(
+        reply, meta = query_copilot(
             user_query,
             customer,
             forecast,
             eligible_programs,
             backend=backend_code,
-            api_key=api_key_input
+            api_key=api_key_input,
+            base_url=custom_base,
+            return_meta=True
         )
-        st.session_state.chat_history.append({"role": "assistant", "content": reply})
+        st.session_state.chat_history.append({"role": "assistant", "content": reply, "meta": meta})
         st.rerun()
 
 
@@ -1983,7 +2048,7 @@ with layout_nav_col:
                 "Assistant Engine:",
                 [
                     "Built-in Smart Assistant (Instant, 100% Reliable)",
-                    "Local Ollama (llama-3.2-3b on port 11434)",
+                    "Local Ollama (llama3.2:3b on port 11434)",
                     "OpenAI / Custom API Proxy"
                 ],
                 index=0,

@@ -11,7 +11,7 @@ import os
 import json
 import urllib.request
 import urllib.error
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple, Union
 from src.config import OPERATING_TERRITORIES
 
 SUGGESTED_PROMPTS = [
@@ -146,11 +146,42 @@ def generate_smart_builtin_response(
             f"- *'How can I lower my remaining bill?'*"
         )
 
-def query_local_ollama(prompt: str, system_prompt: str, model: str = "llama-3.2-3b-it:latest") -> Optional[str]:
+def get_installed_ollama_models() -> List[str]:
+    """Retrieves list of installed model names from local Ollama daemon."""
+    try:
+        req = urllib.request.Request("http://127.0.0.1:11434/api/tags", headers={"User-Agent": "BillSense"})
+        with urllib.request.urlopen(req, timeout=2.0) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return [m["name"] for m in data.get("models", [])]
+    except Exception:
+        return []
+
+
+def resolve_ollama_model(preferred: str = "llama3.2:3b") -> str:
+    """Finds best matching model installed in Ollama."""
+    installed = get_installed_ollama_models()
+    if not installed:
+        return preferred
+    if preferred in installed:
+        return preferred
+    for m in installed:
+        if "llama" in m.lower():
+            return m
+    return installed[0]
+
+
+def check_ollama_status() -> bool:
+    """Checks if local Ollama daemon is reachable on port 11434."""
+    models = get_installed_ollama_models()
+    return len(models) > 0
+
+
+def query_local_ollama(prompt: str, system_prompt: str, model: str = "llama3.2:3b") -> Optional[str]:
     """Query local Ollama server running on port 11434."""
+    actual_model = resolve_ollama_model(model)
     url = "http://127.0.0.1:11434/api/generate"
     payload = {
-        "model": model,
+        "model": actual_model,
         "prompt": f"<system>\n{system_prompt}\n</system>\n\n<user>\n{prompt}\n</user>\n\n<assistant>\n",
         "stream": False,
         "options": {
@@ -164,11 +195,45 @@ def query_local_ollama(prompt: str, system_prompt: str, model: str = "llama-3.2-
             data=json.dumps(payload).encode("utf-8"),
             headers={"Content-Type": "application/json"}
         )
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with urllib.request.urlopen(req, timeout=30) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             return data.get("response", "").strip()
     except Exception:
         return None
+
+
+def query_openai_api(
+    prompt: str,
+    system_prompt: str,
+    api_key: str,
+    base_url: Optional[str] = None,
+    model: str = "gpt-4o-mini"
+) -> Optional[str]:
+    """Queries OpenAI or compatible proxy endpoint."""
+    endpoint = (base_url.rstrip("/") + "/chat/completions") if base_url else "https://api.openai.com/v1/chat/completions"
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": prompt}
+        ],
+        "temperature": 0.3
+    }
+    try:
+        req = urllib.request.Request(
+            endpoint,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}"
+            }
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"].strip()
+    except Exception:
+        return None
+
 
 def query_copilot(
     query: str,
@@ -178,23 +243,79 @@ def query_copilot(
     backend: str = "smart_builtin",
     api_key: Optional[str] = None,
     base_url: Optional[str] = None,
-    ollama_model: str = "llama-3.2-3b-it:latest"
-) -> str:
+    ollama_model: str = "llama3.2:3b",
+    return_meta: bool = False
+) -> Union[str, Tuple[str, Dict[str, Any]]]:
     """
     Main dispatch function for the conversational copilot.
     Gracefully falls back to Smart Built-in Engine if external backend fails.
+    When return_meta=True, returns (response_text, meta_dict).
     """
+    system_prompt = (
+        f"You are the BillSense Customer Copilot representing {customer['company']}. "
+        f"Customer: {customer['name']} in {customer['city']}. "
+        f"Current projected bill is ${forecast['projected_bill']:.2f} (+{forecast['shock_pct']}% shock vs baseline ${forecast['baseline_bill']:.2f}). "
+        f"Extreme freezing weather caused {forecast['weather_attribution_pct']}% of the increase. "
+        f"Be compassionate, professional, transparent, and provide concrete assistance options. Keep responses concise."
+    )
+    
+    # 1. Local Ollama Engine
     if backend == "ollama":
-        system_prompt = (
-            f"You are the BillSense Customer Copilot representing {customer['company']}. "
-            f"Customer: {customer['name']} in {customer['city']}. "
-            f"Current projected bill is ${forecast['projected_bill']:.2f} (+{forecast['shock_pct']}% shock vs baseline ${forecast['baseline_bill']:.2f}). "
-            f"Extreme freezing weather caused {forecast['weather_attribution_pct']}% of the increase. "
-            f"Be compassionate, professional, transparent, and provide concrete assistance options. Keep responses concise."
-        )
-        resp = query_local_ollama(query, system_prompt, model=ollama_model)
+        actual_model = resolve_ollama_model(ollama_model)
+        resp = query_local_ollama(query, system_prompt, model=actual_model)
         if resp:
-            return resp
-            
-    # Default to Smart Built-in engine (100% reliable)
-    return generate_smart_builtin_response(query, customer, forecast, eligible_programs)
+            meta = {
+                "engine": "Local Ollama",
+                "icon": "🦙",
+                "model": actual_model,
+                "is_fallback": False,
+                "tag": f"🦙 Generated by Local Ollama ({actual_model})"
+            }
+            return (resp, meta) if return_meta else resp
+        else:
+            # Fallback to Built-in
+            builtin_resp = generate_smart_builtin_response(query, customer, forecast, eligible_programs)
+            meta = {
+                "engine": "Built-in Smart Assistant",
+                "icon": "⚡",
+                "model": "Rule & Telemetry Engine",
+                "is_fallback": True,
+                "tag": "⚡ Generated by Built-in Smart Assistant (⚠️ Ollama port 11434 offline — fell back to Built-in)"
+            }
+            return (builtin_resp, meta) if return_meta else builtin_resp
+
+    # 2. OpenAI / Custom Proxy Engine
+    elif backend == "openai":
+        if api_key and api_key.strip():
+            resp = query_openai_api(query, system_prompt, api_key=api_key.strip(), base_url=base_url)
+            if resp:
+                meta = {
+                    "engine": "OpenAI API",
+                    "icon": "🤖",
+                    "model": "gpt-4o-mini",
+                    "is_fallback": False,
+                    "tag": "🤖 Generated by OpenAI API (gpt-4o-mini)"
+                }
+                return (resp, meta) if return_meta else resp
+                
+        # Fallback to Built-in if no key or API failed
+        builtin_resp = generate_smart_builtin_response(query, customer, forecast, eligible_programs)
+        meta = {
+            "engine": "Built-in Smart Assistant",
+            "icon": "⚡",
+            "model": "Rule & Telemetry Engine",
+            "is_fallback": True,
+            "tag": "⚡ Generated by Built-in Smart Assistant (⚠️ OpenAI API unreachable/no key — fell back to Built-in)"
+        }
+        return (builtin_resp, meta) if return_meta else builtin_resp
+
+    # 3. Default: Smart Built-in Engine
+    builtin_resp = generate_smart_builtin_response(query, customer, forecast, eligible_programs)
+    meta = {
+        "engine": "Built-in Smart Assistant",
+        "icon": "⚡",
+        "model": "Rule & Telemetry Engine (0ms, Offline)",
+        "is_fallback": False,
+        "tag": "⚡ Generated by Built-in Smart Assistant (0ms, 100% Reliable Offline)"
+    }
+    return (builtin_resp, meta) if return_meta else builtin_resp
