@@ -73,8 +73,21 @@ st.markdown("""
         padding-top: 0.75rem !important;
         padding-bottom: 2.5rem !important;
         max-width: 1640px !important;
-        padding-left: 2rem !important;
-        padding-right: 2rem !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding-left: clamp(1rem, 2vw, 2rem) !important;
+        padding-right: clamp(1rem, 2vw, 2rem) !important;
+    }
+
+    /* Dynamic Button & Chip Scaling */
+    button[kind="secondary"], button[kind="primary"], .stButton > button {
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        height: auto !important;
+        min-height: 40px !important;
+        line-height: 1.3 !important;
+        padding: 6px 12px !important;
     }
 
     /* -------------------------------------------------------------

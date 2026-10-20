@@ -168,18 +168,16 @@ def render_home_pulse_tab(customer: Dict[str, Any], is_dual_fuel: bool = True) -
         st.plotly_chart(fig_flow, use_container_width=True, config={"displayModeBar": False})
         
         # Toggle anomaly button for demo presentations
-        t_col1, t_col2 = st.columns([1, 1])
-        with t_col1:
-            if leak_active:
-                if st.button("↺ Reset Demo: Simulate Normal Flow", key="btn_reset_leak"):
-                    st.session_state["c7_continuous_leak_active"] = False
-                    st.session_state["c7_odor_triage_answer"] = None
-                    st.session_state["c7_emergency_dispatched"] = False
-                    st.rerun()
-            else:
-                if st.button("⚠️ Trigger 22-Hour Continuous Leak Anomaly", key="btn_trigger_leak"):
-                    st.session_state["c7_continuous_leak_active"] = True
-                    st.rerun()
+        if leak_active:
+            if st.button("↺ Reset Demo: Simulate Normal Flow", key="btn_reset_leak", use_container_width=True):
+                st.session_state["c7_continuous_leak_active"] = False
+                st.session_state["c7_odor_triage_answer"] = None
+                st.session_state["c7_emergency_dispatched"] = False
+                st.rerun()
+        else:
+            if st.button("⚠️ Trigger 22-Hour Continuous Leak Anomaly", key="btn_trigger_leak", type="primary", use_container_width=True):
+                st.session_state["c7_continuous_leak_active"] = True
+                st.rerun()
 
     with col_triage:
         st.markdown("#### 🚨 **Guided Safety & Emergency Diagnostic Protocol**")
@@ -196,15 +194,12 @@ def render_home_pulse_tab(customer: Dict[str, Any], is_dual_fuel: bool = True) -
         </div>
         """, unsafe_allow_html=True)
         
-        o_col1, o_col2 = st.columns(2)
-        with o_col1:
-            if st.button("⚠️ YES – I Smell Gas", key="btn_odor_yes", type="primary" if odor_answer == "yes" else "secondary", use_container_width=True):
-                st.session_state["c7_odor_triage_answer"] = "yes"
-                st.rerun()
-        with o_col2:
-            if st.button("✓ NO – No Odor Detected", key="btn_odor_no", type="primary" if odor_answer == "no" else "secondary", use_container_width=True):
-                st.session_state["c7_odor_triage_answer"] = "no"
-                st.rerun()
+        if st.button("⚠️ YES – I Smell Gas (Rotten Egg / Sulfur)", key="btn_odor_yes", type="primary" if odor_answer == "yes" else "secondary", use_container_width=True):
+            st.session_state["c7_odor_triage_answer"] = "yes"
+            st.rerun()
+        if st.button("✓ NO – No Odor Detected (Appliance Diagnostic)", key="btn_odor_no", type="secondary", use_container_width=True):
+            st.session_state["c7_odor_triage_answer"] = "no"
+            st.rerun()
                 
         # Diagnostic Outcome
         if odor_answer == "yes":

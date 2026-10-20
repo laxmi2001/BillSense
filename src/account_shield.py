@@ -226,18 +226,18 @@ def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
         )
 
     # -------------------------------------------------------------
-    # 2. Main 2-Column Layout: Priority Audit Feed (Left) & ScamBuster (Right)
+    # 2. Section 1: Priority Security Audit & Instant Rollback
     # -------------------------------------------------------------
-    col_audit, col_scam = st.columns([5.5, 6.5])
+    st.markdown("#### 📜 **Account Security Activity Log & Priority Alerts**")
+    st.caption("Recent sign-ins, profile edits, and payment method updates with automated fraud detection.")
     
-    with col_audit:
-        st.markdown("#### 📜 **Account Security Activity Log**")
-        st.caption("Recent sign-ins, profile edits, and payment method updates with automatic fraud detection.")
-        
-        events = get_security_audit_events(customer)
-        suspicious_event = next((e for e in events if e.get("is_suspicious")), None)
-        routine_events = [e for e in events if not e.get("is_suspicious")]
-        
+    events = get_security_audit_events(customer)
+    suspicious_event = next((e for e in events if e.get("is_suspicious")), None)
+    routine_events = [e for e in events if not e.get("is_suspicious")]
+    
+    col_audit_left, col_audit_right = st.columns([1.1, 0.9])
+    
+    with col_audit_left:
         # Priority Action Card (Suspicious Anomaly or Reverted Confirmation)
         if rollback_applied:
             st.markdown(
@@ -285,8 +285,9 @@ def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
                 st.toast("Direct debit rolled back to verified Chase account! Security hold applied.", icon="🛡️")
                 st.rerun()
 
+    with col_audit_right:
         # Routine Verified Account History
-        st.markdown("<div style='font-size:12px; font-weight:700; color:#64748B; margin:16px 0 8px 0; text-transform:uppercase;'>RECENT VERIFIED ACTIVITY:</div>", unsafe_allow_html=True)
+        st.markdown("<div style='font-size:12px; font-weight:700; color:#64748B; margin:0 0 8px 0; text-transform:uppercase;'>RECENT VERIFIED ACTIVITY:</div>", unsafe_allow_html=True)
         for ev in routine_events:
             st.markdown(
                 f'<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 14px; margin-bottom:8px;">'
@@ -300,179 +301,183 @@ def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
                 unsafe_allow_html=True
             )
 
-    with col_scam:
-        st.markdown("#### 🔍 **Scam & Imposter Message Checker**")
-        st.caption("Received a suspicious text, call, or email? Paste it here to verify with our fraud detection assistant.")
-        
-        # Initialize session state for text area and active scenario chip
-        if "c5_text_area" not in st.session_state:
-            st.session_state["c5_text_area"] = PRESET_SCAM_TEST_CHIPS[0]["text"]
-            st.session_state["c5_selected_scam_chip"] = PRESET_SCAM_TEST_CHIPS[0]["id"]
-            st.session_state["c5_analyzed_text"] = PRESET_SCAM_TEST_CHIPS[0]["text"]
-            st.session_state["c5_fraud_reported"] = False
-            
-        # Define on_click callbacks to safely mutate session state before widget instantiation
-        def _cb_select_chip(chip_id: str, chip_text: str):
-            st.session_state["c5_selected_scam_chip"] = chip_id
-            st.session_state["c5_text_area"] = chip_text
-            st.session_state["c5_analyzed_text"] = chip_text
-            st.session_state["c5_fraud_reported"] = False
-
-        def _cb_clear_scam():
-            st.session_state["c5_text_area"] = ""
-            st.session_state["c5_analyzed_text"] = ""
-            st.session_state["c5_selected_scam_chip"] = None
-            st.session_state["c5_fraud_reported"] = False
-
-        def _cb_verify_scam():
-            text = st.session_state.get("c5_text_area", "")
-            st.session_state["c5_analyzed_text"] = text
-            matching_chip = next((c["id"] for c in PRESET_SCAM_TEST_CHIPS if c["text"].strip() == text.strip()), None)
-            st.session_state["c5_selected_scam_chip"] = matching_chip
-            st.session_state["c5_fraud_reported"] = False
-
-        # Pre-seeded test prompt chips
-        st.markdown("<div style='font-size:12px; font-weight:600; color:#475569; margin-bottom:6px;'>TEST COMMON SCENARIOS:</div>", unsafe_allow_html=True)
-        
-        chip_cols = st.columns(3)
-        for i, chip in enumerate(PRESET_SCAM_TEST_CHIPS):
-            with chip_cols[i]:
-                is_selected = st.session_state.get("c5_selected_scam_chip") == chip["id"]
-                btn_type = "primary" if is_selected else "secondary"
-                st.button(
-                    chip["title"],
-                    key=f"chip_btn_{chip['id']}",
-                    use_container_width=True,
-                    type=btn_type,
-                    on_click=_cb_select_chip,
-                    args=(chip["id"], chip["text"])
-                )
-                    
-        # Text input area for custom verification
-        user_scam_text = st.text_area(
-            "Message Content to Verify:",
-            height=120,
-            key="c5_text_area",
-            help="You can edit or type any custom SMS or phone script to analyze."
-        )
-        
-        # Action Buttons: Verify & Clear
-        col_act1, col_act2 = st.columns([3, 1])
-        with col_act1:
-            st.button(
-                "🔍 Check Message for Fraud",
-                key="btn_verify_scam",
-                type="primary",
-                use_container_width=True,
-                on_click=_cb_verify_scam
-            )
-        with col_act2:
-            st.button(
-                "🗑️ Clear",
-                key="btn_clear_scam",
-                use_container_width=True,
-                on_click=_cb_clear_scam
-            )
-
-        # Analyze payload based on analyzed_text (or fallback to user_scam_text)
-        target_text = st.session_state.get("c5_analyzed_text", user_scam_text)
-        analysis = analyze_scam_payload(target_text, customer)
-        is_empty = analysis.get("is_empty", False)
-        
-        # Render High-Contrast Verdict Banner
-        if is_empty:
-            st.markdown(
-                '<div style="background:#F8FAFC; border:1.5px dashed #CBD5E1; border-radius:10px; padding:18px; text-align:center; margin:14px 0;">'
-                '<div style="font-size:24px; margin-bottom:4px;">💬</div>'
-                '<div style="font-weight:700; font-size:14px; color:#475569;">Ready to Check Message</div>'
-                '<div style="font-size:12.5px; color:#64748B; margin-top:3px;">'
-                'Tap a test scenario above or paste any SMS / email to check if it is legitimate.'
-                '</div>'
-                '</div>',
-                unsafe_allow_html=True
-            )
-        elif analysis["is_scam"]:
-            st.markdown(
-                f'<div style="background:#FEF2F2; border:2px solid #DC2626; border-radius:10px; padding:14px 16px; margin:12px 0;">'
-                f'<div style="display:flex; align-items:center; gap:12px;">'
-                f'<span style="font-size:30px;">🚨</span>'
-                f'<div>'
-                f'<div style="font-size:16px; font-weight:800; color:#991B1B;">'
-                f'{analysis["verdict_title"]}'
-                f'</div>'
-                f'<div style="font-size:12.5px; color:#7F1D1D; margin-top:2px;">'
-                f'Do not send money, do not click links, and do not call numbers provided in the message.'
-                f'</div>'
-                f'</div>'
-                f'</div>'
-                f'</div>',
-                unsafe_allow_html=True
-            )
-            
-            # Reassuring Account Safety Check Box
-            st.markdown(
-                f'<div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:12.5px; color:#1E40AF;">'
-                f'🛡️ <b>Account Safety Check:</b> Your actual account for <b>{customer["name"]}</b> has <b>zero disconnections scheduled</b> and your current service is completely safe.'
-                f'</div>',
-                unsafe_allow_html=True
-            )
-            
-            st.markdown("##### 🚨 **Detected Red Flags & Violations:**")
-            for flag in analysis["red_flags"]:
-                st.markdown(
-                    f'<div style="background:#FFFFFF; border-left:4px solid #DC2626; border-radius:4px; padding:8px 12px; margin-bottom:8px; box-shadow:0 1px 2px rgba(0,0,0,0.05);">'
-                    f'<div style="font-weight:700; font-size:13px; color:#DC2626;">● {flag["category"]} [{flag["severity"]}]</div>'
-                    f'<div style="font-size:12px; color:#334155; margin-top:2px;">{flag["detail"]}</div>'
-                    f'</div>',
-                    unsafe_allow_html=True
-                )
-                
-            st.write("")
-            btn_rep1, btn_rep2 = st.columns([1.1, 0.9])
-            with btn_rep1:
-                if st.session_state.get("c5_fraud_reported", False):
-                    st.markdown(
-                        '<div style="background:#ECFDF5; border:1.5px solid #10B981; border-radius:6px; padding:8px 12px; font-size:12px; color:#065F46; font-weight:700; text-align:center;">'
-                        '✓ Incident #FRD-2026-9041 Logged with Security'
-                        '</div>',
-                        unsafe_allow_html=True
-                    )
-                else:
-                    if st.button("🚩 Report to Fraud Defense Unit", key="btn_rep_fraud", use_container_width=True):
-                        st.session_state["c5_fraud_reported"] = True
-                        st.toast("Fraud Report #FRD-2026-9041 submitted to Corporate Security!", icon="✅")
-                        st.rerun()
-            with btn_rep2:
-                if st.button("📞 Call Official 24/7 CSR Line", key="btn_call_csr", use_container_width=True):
-                    st.info("Official Customer Service: **1-800-464-7726** (Apex Customer Service)" if is_dual_fuel else "Official Customer Service: **1-800-344-4077** (Columbia Gas of Ohio)")
-        else:
-            st.markdown(
-                f'<div style="background:#DCFCE7; border:2px solid #16A34A; border-radius:10px; padding:14px 16px; margin:12px 0;">'
-                f'<div style="display:flex; align-items:center; gap:12px;">'
-                f'<span style="font-size:30px;">✅</span>'
-                f'<div>'
-                f'<div style="font-size:16px; font-weight:800; color:#14532D;">'
-                f'{analysis["verdict_title"]}'
-                f'</div>'
-                f'<div style="font-size:12.5px; color:#166534; margin-top:2px;">'
-                f'{analysis["real_status_summary"]}'
-                f'</div>'
-                f'</div>'
-                f'</div>'
-                f'</div>',
-                unsafe_allow_html=True
-            )
-            st.markdown(
-                '<div style="background:#FFFFFF; border-left:4px solid #16A34A; border-radius:4px; padding:10px 12px; margin-top:8px;">'
-                '<div style="font-weight:700; font-size:13px; color:#16A34A;">● Legitimate Channel Characteristics Verified</div>'
-                '<div style="font-size:12px; color:#334155; margin-top:2px;">'
-                'This message uses official utility sender identifiers and contains no third-party payment demands or suspicious link domains.'
-                '</div>'
-                '</div>',
-                unsafe_allow_html=True
-            )
+    st.markdown("---")
 
     # -------------------------------------------------------------
+    # 3. Section 2: Scam & Imposter Message Checker (ScamBuster AI)
+    # -------------------------------------------------------------
+    st.markdown("#### 🔍 **Scam & Imposter Message Checker**")
+    st.caption("Received a suspicious text, call, or email? Paste it here to verify with our fraud detection assistant.")
+    
+    # Initialize session state for text area and active scenario chip
+    if "c5_text_area" not in st.session_state:
+        st.session_state["c5_text_area"] = PRESET_SCAM_TEST_CHIPS[0]["text"]
+        st.session_state["c5_selected_scam_chip"] = PRESET_SCAM_TEST_CHIPS[0]["id"]
+        st.session_state["c5_analyzed_text"] = PRESET_SCAM_TEST_CHIPS[0]["text"]
+        st.session_state["c5_fraud_reported"] = False
+        
+    # Define on_click callbacks to safely mutate session state before widget instantiation
+    def _cb_select_chip(chip_id: str, chip_text: str):
+        st.session_state["c5_selected_scam_chip"] = chip_id
+        st.session_state["c5_text_area"] = chip_text
+        st.session_state["c5_analyzed_text"] = chip_text
+        st.session_state["c5_fraud_reported"] = False
+
+    def _cb_clear_scam():
+        st.session_state["c5_text_area"] = ""
+        st.session_state["c5_analyzed_text"] = ""
+        st.session_state["c5_selected_scam_chip"] = None
+        st.session_state["c5_fraud_reported"] = False
+
+    def _cb_verify_scam():
+        text = st.session_state.get("c5_text_area", "")
+        st.session_state["c5_analyzed_text"] = text
+        matching_chip = next((c["id"] for c in PRESET_SCAM_TEST_CHIPS if c["text"].strip() == text.strip()), None)
+        st.session_state["c5_selected_scam_chip"] = matching_chip
+        st.session_state["c5_fraud_reported"] = False
+
+    # Pre-seeded test prompt chips
+    st.markdown("<div style='font-size:12px; font-weight:600; color:#475569; margin-bottom:6px;'>TEST COMMON SCENARIOS:</div>", unsafe_allow_html=True)
+    
+    chip_cols = st.columns(3)
+    for i, chip in enumerate(PRESET_SCAM_TEST_CHIPS):
+        with chip_cols[i]:
+            is_selected = st.session_state.get("c5_selected_scam_chip") == chip["id"]
+            btn_type = "primary" if is_selected else "secondary"
+            st.button(
+                chip["title"],
+                key=f"chip_btn_{chip['id']}",
+                use_container_width=True,
+                type=btn_type,
+                on_click=_cb_select_chip,
+                args=(chip["id"], chip["text"])
+            )
+                
+    # Text input area for custom verification
+    user_scam_text = st.text_area(
+        "Message Content to Verify:",
+        height=120,
+        key="c5_text_area",
+        help="You can edit or type any custom SMS or phone script to analyze."
+    )
+    
+    # Action Buttons: Verify & Clear
+    col_act1, col_act2 = st.columns([3, 1])
+    with col_act1:
+        st.button(
+            "🔍 Check Message for Fraud",
+            key="btn_verify_scam",
+            type="primary",
+            use_container_width=True,
+            on_click=_cb_verify_scam
+        )
+    with col_act2:
+        st.button(
+            "🗑️ Clear",
+            key="btn_clear_scam",
+            use_container_width=True,
+            on_click=_cb_clear_scam
+        )
+
+    # Analyze payload based on analyzed_text (or fallback to user_scam_text)
+    target_text = st.session_state.get("c5_analyzed_text", user_scam_text)
+    analysis = analyze_scam_payload(target_text, customer)
+    is_empty = analysis.get("is_empty", False)
+    
+    # Render High-Contrast Verdict Banner
+    if is_empty:
+        st.markdown(
+            '<div style="background:#F8FAFC; border:1.5px dashed #CBD5E1; border-radius:10px; padding:18px; text-align:center; margin:14px 0;">'
+            '<div style="font-size:24px; margin-bottom:4px;">💬</div>'
+            '<div style="font-weight:700; font-size:14px; color:#475569;">Ready to Check Message</div>'
+            '<div style="font-size:12.5px; color:#64748B; margin-top:3px;">'
+            'Tap a test scenario above or paste any SMS / email to check if it is legitimate.'
+            '</div>'
+            '</div>',
+            unsafe_allow_html=True
+        )
+    elif analysis["is_scam"]:
+        st.markdown(
+            f'<div style="background:#FEF2F2; border:2px solid #DC2626; border-radius:10px; padding:14px 16px; margin:12px 0;">'
+            f'<div style="display:flex; align-items:center; gap:12px;">'
+            f'<span style="font-size:30px;">🚨</span>'
+            f'<div>'
+            f'<div style="font-size:16px; font-weight:800; color:#991B1B;">'
+            f'{analysis["verdict_title"]}'
+            f'</div>'
+            f'<div style="font-size:12.5px; color:#7F1D1D; margin-top:2px;">'
+            f'Do not send money, do not click links, and do not call numbers provided in the message.'
+            f'</div>'
+            f'</div>'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+        
+        # Reassuring Account Safety Check Box
+        st.markdown(
+            f'<div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:12.5px; color:#1E40AF;">'
+            f'🛡️ <b>Account Safety Check:</b> Your actual account for <b>{customer["name"]}</b> has <b>zero disconnections scheduled</b> and your current service is completely safe.'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+        
+        st.markdown("##### 🚨 **Detected Red Flags & Violations:**")
+        for flag in analysis["red_flags"]:
+            st.markdown(
+                f'<div style="background:#FFFFFF; border-left:4px solid #DC2626; border-radius:4px; padding:8px 12px; margin-bottom:8px; box-shadow:0 1px 2px rgba(0,0,0,0.05);">'
+                f'<div style="font-weight:700; font-size:13px; color:#DC2626;">● {flag["category"]} [{flag["severity"]}]</div>'
+                f'<div style="font-size:12px; color:#334155; margin-top:2px;">{flag["detail"]}</div>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+            
+        st.write("")
+        btn_rep1, btn_rep2 = st.columns([1.1, 0.9])
+        with btn_rep1:
+            if st.session_state.get("c5_fraud_reported", False):
+                st.markdown(
+                    '<div style="background:#ECFDF5; border:1.5px solid #10B981; border-radius:6px; padding:8px 12px; font-size:12px; color:#065F46; font-weight:700; text-align:center;">'
+                    '✓ Incident #FRD-2026-9041 Logged with Security'
+                    '</div>',
+                    unsafe_allow_html=True
+                )
+            else:
+                if st.button("🚩 Report to Fraud Defense Unit", key="btn_rep_fraud", use_container_width=True):
+                    st.session_state["c5_fraud_reported"] = True
+                    st.toast("Fraud Report #FRD-2026-9041 submitted to Corporate Security!", icon="✅")
+                    st.rerun()
+        with btn_rep2:
+            if st.button("📞 Call Official 24/7 CSR Line", key="btn_call_csr", use_container_width=True):
+                st.info("Official Customer Service: **1-800-464-7726** (Apex Customer Service)" if is_dual_fuel else "Official Customer Service: **1-800-344-4077** (Columbia Gas of Ohio)")
+    else:
+        st.markdown(
+            f'<div style="background:#DCFCE7; border:2px solid #16A34A; border-radius:10px; padding:14px 16px; margin:12px 0;">'
+            f'<div style="display:flex; align-items:center; gap:12px;">'
+            f'<span style="font-size:30px;">✅</span>'
+            f'<div>'
+            f'<div style="font-size:16px; font-weight:800; color:#14532D;">'
+            f'{analysis["verdict_title"]}'
+            f'</div>'
+            f'<div style="font-size:12.5px; color:#166534; margin-top:2px;">'
+            f'{analysis["real_status_summary"]}'
+            f'</div>'
+            f'</div>'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+        st.markdown(
+            '<div style="background:#FFFFFF; border-left:4px solid #16A34A; border-radius:4px; padding:10px 12px; margin-top:8px;">'
+            '<div style="font-weight:700; font-size:13px; color:#16A34A;">● Legitimate Channel Characteristics Verified</div>'
+            '<div style="font-size:12px; color:#334155; margin-top:2px;">'
+            'This message uses official utility sender identifiers and contains no third-party payment demands or suspicious link domains.'
+            '</div>'
+            '</div>',
+            unsafe_allow_html=True
+        )
+
+# -------------------------------------------------------------
     # 3. Consumer Security Promise Ribbon
     # -------------------------------------------------------------
     st.markdown("---")
