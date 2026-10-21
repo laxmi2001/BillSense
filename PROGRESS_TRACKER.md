@@ -7,11 +7,11 @@ This document tracks the implementation progress, architectural verification, an
 ## 🚀 Overall Status Summary
 
 - **Total Functional Concepts:** 5 / 5 Complete (100% Implemented & Integrated)
-- **Concept 3 (BillSense Proactive Early Warning & Bill Assistant):** ✅ Production-Ready (Streamlined 3 customer-focused tabs, Visual Monthly Spending Tracker progress bar, conversational Bill Assistant guide, and 1-Click Budget Billing & Statutory Assistance)
-- **Concept 4 (AccountHealth Guardian):** ✅ Complete (Health Scoring, 3-Tier Autonomous Cures, Drift Slider)
-- **Concept 5 (AccountShield & ScamBuster):** ✅ Complete (Live Security Audit, 1-Click Rollback, AI Imposter Shield)
-- **Concept 6 (SmartConnect Moving Concierge):** ✅ Complete (5-Stage Stepper, Gas Relight Checklist, Live Tech Map)
-- **Concept 7 (HomePulse Continuous Safety Hub):** ✅ Complete (22-Hr Leak Telemetry, Guided Odor Protocol, Dial OCR)
+- **Concept 1 (BillSense Proactive Early Warning & Bill Assistant):** ✅ Production-Ready (Streamlined 3 customer-focused tabs, Visual Monthly Spending Tracker progress bar, conversational Bill Assistant guide, and 1-Click Budget Billing & Statutory Assistance)
+- **Concept 2 (AccountHealth Guardian):** ✅ Complete (Health Scoring, 3-Tier Autonomous Cures, Drift Slider)
+- **Concept 3 (AccountShield & ScamBuster):** ✅ Complete (Live Security Audit, 1-Click Rollback, AI Imposter Shield)
+- **Concept 4 (SmartConnect Moving Concierge):** ✅ Complete (5-Stage Stepper, Gas Relight Checklist, Live Tech Map)
+- **Concept 5 (HomePulse Continuous Safety Hub):** ✅ Complete (22-Hr Leak Telemetry, Guided Odor Protocol, Dial OCR)
 - **In-Page Navigation Architecture:** ✅ Untitled UI In-Page Sticky Sidebar (Zero collapse glitches, seamless routing)
 - **Screen & Display Optimization:** ✅ 1640px Ultra-Wide Container with generous sidebar proportions
 - **Automated Master Test Coverage:** ✅ 100% PASS across all 5 concepts (`tests/test_all_concepts.py`)
@@ -23,11 +23,11 @@ This document tracks the implementation progress, architectural verification, an
 
 | Concept / Module | Primary Source Files | Status | Description & Operational Capabilities |
 | :--- | :--- | :---: | :--- |
-| **Concept 3: BillSense Proactive Copilot** | `src/forecaster.py`, `src/assistance_engine.py`, `src/copilot.py`, `src/ui_components.py` | ✅ Complete | Dynamic multi-threshold monitoring (Early: >45%, Mid: >25%, Late: >15%), real-time velocity threshold crossing, customer-configurable monthly spending caps, 30-day cumulative burn-rate trajectory chart, dual-fuel AMI telemetry correlation, interactive Plotly waterfall decomposition, peer benchmarking, multi-channel alert simulation, conversational Copilot, and 1-click statutory assistance enrollment (EAP, PIPP Plus, Budget Billing). |
-| **Concept 4: AccountHealth Guardian** | `src/account_health.py` | ✅ Complete | Proactive financial health scoring (0–100), automated 3-tier payment cure options (split payment, 14-day hold, relief hold) with instant credit score recovery ($58 \rightarrow 88$), 12-month interactive ledger, and Budget Billing Drift Recalibration slider. |
-| **Concept 5: AccountShield & ScamBuster** | `src/account_shield.py` | ✅ Complete | Real-time security audit timeline with Geo-IP mismatch alerts, "Not Me – 1-Click Rollback" webhook simulator, segregated 2-section responsive layout, and GenAI ScamBuster verification copilot with full-width instant verdict shield and fraud reporting. |
-| **Concept 6: SmartConnect Moving Concierge** | `src/moving_concierge.py` | ✅ Complete | 5-stage visual move activation stepper, interactive in-home gas relight safety checklist (18+ adult, pets, furnace clearance) with photo verification, and live technician ETA map with route slot reschedule/swap. |
-| **Concept 7: HomePulse Continuous Safety Hub** | `src/home_pulse.py` | ✅ Complete | 22-hour continuous AMI gas flow anomaly detector with 24-hr comparative rest visualizer (Yesterday on/off baseline vs. Today continuous burn), 3 plain-English safety KPI cards, 24-hr activity ribbon, guided odor diagnostic protocol with 24/7 hotline dispatch, GIS radar, and AI meter dial OCR simulator. |
+| **Concept 1: BillSense Proactive Copilot** | `src/forecaster.py`, `src/assistance_engine.py`, `src/copilot.py`, `src/ui_components.py` | ✅ Complete | Dynamic multi-threshold monitoring (Early: >45%, Mid: >25%, Late: >15%), real-time velocity threshold crossing, customer-configurable monthly spending caps, 30-day cumulative burn-rate trajectory chart, dual-fuel AMI telemetry correlation, interactive Plotly waterfall decomposition, peer benchmarking, multi-channel alert simulation, conversational Copilot, and 1-click statutory assistance enrollment (EAP, PIPP Plus, Budget Billing). |
+| **Concept 2: AccountHealth Guardian** | `src/account_health.py` | ✅ Complete | Proactive financial health scoring (0–100), automated 3-tier payment cure options (split payment, 14-day hold, relief hold) with instant credit score recovery ($58 \rightarrow 88$), 12-month interactive ledger, and Budget Billing Drift Recalibration slider. |
+| **Concept 3: AccountShield & ScamBuster** | `src/account_shield.py` | ✅ Complete | Real-time security audit timeline with Geo-IP mismatch alerts, "Not Me – 1-Click Rollback" webhook simulator, segregated 2-section responsive layout, and GenAI ScamBuster verification copilot with full-width instant verdict shield and fraud reporting. |
+| **Concept 4: SmartConnect Moving Concierge** | `src/moving_concierge.py` | ✅ Complete | 5-stage visual move activation stepper, interactive in-home gas relight safety checklist (18+ adult, pets, furnace clearance) with photo verification, and live technician ETA map with route slot reschedule/swap. |
+| **Concept 5: HomePulse Continuous Safety Hub** | `src/home_pulse.py` | ✅ Complete | 22-hour continuous AMI gas flow anomaly detector with 24-hr comparative rest visualizer (Yesterday on/off baseline vs. Today continuous burn), 3 plain-English safety KPI cards, 24-hr activity ribbon, guided odor diagnostic protocol with 24/7 hotline dispatch, GIS radar, and AI meter dial OCR simulator. |
 | **Suite Shared Foundation** | `src/suite_shared.py` | ✅ Complete | Shared multi-concept customer personas, dynamic payment ledger generator, security audit events, moving stages, and AMI gas leak telemetry injectors. |
 | **In-Page Untitled UI Sidebar & Layout** | `app.py` | ✅ Complete | Permanent in-page sticky navigation card (`st.columns([1.28, 3.72])`) replacing Streamlit off-canvas drawer. Features customer avatar badge, status indicator, active pills, collapsible AI engine, 24/7 emergency dispatch card, and extended bottom margin. |
 | **Overview-Scoped Account & Climate Banner** | `app.py` | ✅ Complete | Scoped the BillSense dual-card header (Account details + Temperature & Climate simulation popover) exclusively to the Overview section, keeping other service interfaces clean and uncluttered. |
@@ -39,17 +39,17 @@ This document tracks the implementation progress, architectural verification, an
 
 The application navigation is organized according to modern Untitled UI design standards:
 
-1. **⚡ BillSense** (Concept 3 – Proactive Energy & Bill Assistant):
+1. **⚡ BillSense** (Concept 1 – Proactive Energy & Bill Assistant):
    - Scoped Dual Header: Customer Account Overview Card + Temperature & Climate Simulation Popover
    - Account Switcher: Clean, intuitive customer account selector with active balance and service schedule
    - Sub-Tab 1: `📊 Bill Overview & Early Warning` (Plain-English high-bill warning, weather attribution explanation, visual spending progress tracker, simplified KPI cards, multichannel SMS/Email/Push simulation, collapsible advanced simulation controls and 30-day trajectory chart)
    - Sub-Tab 2: `💬 Bill Assistant` (Everyday conversational energy guide with natural suggestion chips, full chat history, simple English explanations)
    - Sub-Tab 3: `🤝 Payment Assistance & Budget Options` (Pre-screened statutory relief programs, 1-click enrollment, plain-English "Why Budget Billing Protects You" comparison card)
    - *(Note: Visual Bill Decomposition code preserved in codebase for technical audits, streamlined out of default customer view)*
-2. **💳 Account Health Guardian** (Concept 4 – Financial Health & Arrears Prevention)
-3. **🛡️ AccountShield & ScamBuster** (Concept 5 – Security Audit & Imposter Defense)
-4. **🚚 SmartConnect Moving Concierge** (Concept 6 – Move Concierge, In-Home Relight Safety & Live Tech GPS)
-5. **🔍 HomePulse Continuous Safety** (Concept 7 – Continuous Gas Leak Detection, Odor Protocol & Dial OCR)
+2. **💳 Account Health Guardian** (Concept 2 – Financial Health & Arrears Prevention)
+3. **🛡️ AccountShield & ScamBuster** (Concept 3 – Security Audit & Imposter Defense)
+4. **🚚 SmartConnect Moving Concierge** (Concept 4 – Move Concierge, In-Home Relight Safety & Live Tech GPS)
+5. **🔍 HomePulse Continuous Safety** (Concept 5 – Continuous Gas Leak Detection, Odor Protocol & Dial OCR)
 6. **🏢 Executive Operations Hub** *(Preserved in code via `render_executive_operations_section`, hidden from active navigation per specification)*
 
 ---
@@ -84,6 +84,7 @@ The application navigation is organized according to modern Untitled UI design s
 - [x] **HomePulse Plot Simplification & Collapsible Deep-Dive Dropdown:** Replaced confusing 72-bar engineering barcode plot with 3 high-impact safety KPI cards (Rest Time, Flow Intensity, Fuel Waste) and an intuitive 24-hour color-block activity ribbon (Fitbit/sleep tracker style) in the default consumer view. Encapsulated the side-by-side 24-hour comparative flow plot inside a collapsible dropdown expander (`📊 View Hourly Gas Flow Graph`), keeping the primary dashboard clean and uncluttered while allowing technical inspectors to expand detailed telemetry on demand.
 - [x] **Uniform Apex Brand Standardization:** Replaced all legacy instances of "Columbia Gas of Ohio" and "Columbia Gas" across source code, UI templates, assistance programs (`apex_gas_budget_plan`, `apex_warmchoice`), customer service channels, scam chips, technician profiles, and documentation with uniform **Apex Gas** / **Apex Natural Gas** branding.
 - [x] **Customer Simulation Calibration (4 Abnormal, 2 Normal):** Calibrated customer simulation archetypes and AMI telemetry generation so that exactly 4 accounts (`Marcus Vance` +32.0%, `Sarah Jenkins` +49.5%, `Elena Rodriguez` +50.1%, `Patricia Washington` +45.5%) experience abnormal bill shock (`is_alert=True`), while exactly 2 accounts (`David Miller` +3.9%, `Robert Chen` +2.6%) maintain stable, on-track winter bills (`is_alert=False`, `Normal Stability`) via high-efficiency thermal envelopes and smart thermostat setbacks.
+- [x] **Customer Roster Documentation & Concept Renumbering (1–5):** Documented all 6 pre-seeded demonstration customer profiles in `README.md` with 4 abnormal and 2 normal polar vortex variance breakdowns. Standardized concept numbering from 1 to 5 across README and documentation. Segregated private presenter notes and pitch guides to `presenter_notes/` (`.gitignore`) and streamlined executive dossier tables.
 
 ---
 
@@ -92,22 +93,22 @@ The application navigation is organized according to modern Untitled UI design s
 The project includes purpose-built documentation split specifically for the evaluation panel and presenter:
 
 - 🏛️ **Judges' Executive Evaluation Dossiers (Tracked in `docs/` for Judges):**
-  - Concept 3 (Apex BillSense): [`docs/BILLSENSE_JUDGES_DOSSIER.md`](docs/BILLSENSE_JUDGES_DOSSIER.md)
-  - Concept 4 (AccountHealth Guardian): [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md)
-  - Concept 5 (AccountShield & ScamBuster): [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md)
-  - Concept 6 (SmartConnect Moving Concierge): [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](docs/SMARTCONNECT_JUDGES_DOSSIER.md)
-  - Concept 7 (HomePulse Continuous Safety Hub): [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](docs/HOMEPULSE_JUDGES_DOSSIER.md)
+  - Concept 1 (Apex BillSense): [`docs/BILLSENSE_JUDGES_DOSSIER.md`](docs/BILLSENSE_JUDGES_DOSSIER.md)
+  - Concept 2 (AccountHealth Guardian): [`docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md`](docs/ACCOUNTHEALTH_JUDGES_DOSSIER.md)
+  - Concept 3 (AccountShield & ScamBuster): [`docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md`](docs/ACCOUNTSHIELD_JUDGES_DOSSIER.md)
+  - Concept 4 (SmartConnect Moving Concierge): [`docs/SMARTCONNECT_JUDGES_DOSSIER.md`](docs/SMARTCONNECT_JUDGES_DOSSIER.md)
+  - Concept 5 (HomePulse Continuous Safety Hub): [`docs/HOMEPULSE_JUDGES_DOSSIER.md`](docs/HOMEPULSE_JUDGES_DOSSIER.md)
 - 🎙️ **Presenter Notes & Playbooks (Private in `presenter_notes/` - Gitignored):**
-  - Concept 3 Presenter Cheat Sheet: [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md)
-  - Concept 3 Module Guide: [`presenter_notes/BILLSENSE_MODULE_GUIDE.md`](presenter_notes/BILLSENSE_MODULE_GUIDE.md)
-  - Concept 4 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md)
-  - Concept 4 Module Guide: [`presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md`](presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md)
-  - Concept 5 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md)
-  - Concept 5 Module Guide: [`presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md`](presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md)
-  - Concept 6 Presenter Cheat Sheet: [`presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md`](presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md)
-  - Concept 6 Module Guide: [`presenter_notes/SMARTCONNECT_MODULE_GUIDE.md`](presenter_notes/SMARTCONNECT_MODULE_GUIDE.md)
-  - Concept 7 Presenter Cheat Sheet: [`presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md)
-  - Concept 7 Module Guide: [`presenter_notes/HOMEPULSE_MODULE_GUIDE.md`](presenter_notes/HOMEPULSE_MODULE_GUIDE.md)
+  - Concept 1 Presenter Cheat Sheet: [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md)
+  - Concept 1 Module Guide: [`presenter_notes/BILLSENSE_MODULE_GUIDE.md`](presenter_notes/BILLSENSE_MODULE_GUIDE.md)
+  - Concept 2 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md)
+  - Concept 2 Module Guide: [`presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md`](presenter_notes/ACCOUNTHEALTH_MODULE_GUIDE.md)
+  - Concept 3 Presenter Cheat Sheet: [`presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTSHIELD_PRESENTER_CHEAT_SHEET.md)
+  - Concept 3 Module Guide: [`presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md`](presenter_notes/ACCOUNTSHIELD_MODULE_GUIDE.md)
+  - Concept 4 Presenter Cheat Sheet: [`presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md`](presenter_notes/SMARTCONNECT_PRESENTER_CHEAT_SHEET.md)
+  - Concept 4 Module Guide: [`presenter_notes/SMARTCONNECT_MODULE_GUIDE.md`](presenter_notes/SMARTCONNECT_MODULE_GUIDE.md)
+  - Concept 5 Presenter Cheat Sheet: [`presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/HOMEPULSE_PRESENTER_CHEAT_SHEET.md)
+  - Concept 5 Module Guide: [`presenter_notes/HOMEPULSE_MODULE_GUIDE.md`](presenter_notes/HOMEPULSE_MODULE_GUIDE.md)
 
 ---
 
