@@ -8,7 +8,7 @@ Evaluates customer eligibility for official programs:
 - WarmChoice / Weatherization Grants
 """
 
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 import random
 import numpy as np
 import pandas as pd
@@ -276,4 +276,65 @@ def simulate_enrollment(customer: Dict[str, Any], forecast: Dict[str, Any], prog
         "protection_status": "Active Shutoff Hold Applied • Zero Late Penalties",
         "next_billing_date": (pd.to_datetime("today") + pd.Timedelta(days=14)).strftime("%B %d, %Y"),
         "key_terms": selected_prog["key_benefits"]
+    }
+
+def evaluate_energy_rebates(customer: Dict[str, Any], forecast: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    """
+    Evaluates official energy efficiency equipment rebate programs for the customer's household.
+    Unlike income-qualified aid, rebates are universal (open to 100% of residential accounts),
+    providing immediate upfront cash back and permanent monthly bill reductions.
+    """
+    company_key = customer.get("company", "APEX")
+    territory = OPERATING_TERRITORIES.get(company_key, OPERATING_TERRITORIES["APEX"])
+    rebate_list = territory.get("official_energy_rebates", [])
+    
+    insulation = customer.get("insulation", "")
+    heating = customer.get("heating_type", "")
+    
+    results = []
+    for r in rebate_list:
+        rebate = dict(r)
+        rebate["is_eligible"] = True
+        rebate["badge"] = "Universal (All Households)"
+        rebate["badge_color"] = "#059669"
+        
+        # Tailored recommendation tag based on home archetype
+        if r["id"] == "high_eff_furnace_rebate" and ("80%" in heating or "Gravity" in heating):
+            rebate["recommendation_tag"] = "⭐ Highest Impact: Replaces Your Inefficient Heating System"
+        elif r["id"] == "attic_insulation_rebate" and ("Poor" in insulation or "1955" in insulation or "1968" in insulation):
+            rebate["recommendation_tag"] = "⭐ Top Recommendation: Solves Ceiling Heat Loss & Drafts"
+        elif r["id"] == "smart_thermostat_rebate":
+            rebate["recommendation_tag"] = "⚡ Instant Setup: 10-Minute DIY Smart Setback"
+        else:
+            rebate["recommendation_tag"] = "Pre-Approved for 1-Click Voucher"
+            
+        results.append(rebate)
+        
+    return results
+
+def simulate_rebate_claim(customer: Dict[str, Any], rebate_id: str) -> Dict[str, Any]:
+    """
+    Simulates a 1-click rebate voucher claim, issuing an official redemption certificate.
+    """
+    company_key = customer.get("company", "APEX")
+    company_name = "Apex Power & Gas" if company_key == "APEX" else "Apex Gas"
+    territory = OPERATING_TERRITORIES.get(company_key, OPERATING_TERRITORIES["APEX"])
+    rebate_list = territory.get("official_energy_rebates", [])
+    selected_rebate = next((r for r in rebate_list if r["id"] == rebate_id), rebate_list[0])
+    
+    voucher_code = f"RBT-{company_key[:3]}-2026-{np.random.randint(100000, 999999)}"
+    
+    return {
+        "status": "APPROVED",
+        "voucher_code": voucher_code,
+        "rebate_name": selected_rebate["name"],
+        "rebate_amount": selected_rebate["rebate_amount"],
+        "annual_savings": selected_rebate["annual_savings"],
+        "monthly_savings": selected_rebate.get("monthly_savings", round(selected_rebate["annual_savings"] / 12.0, 2)),
+        "company_name": company_name,
+        "customer_name": customer["name"],
+        "account_id": customer["id"],
+        "qualifying_models": selected_rebate["qualifying_models"],
+        "expiration_date": (pd.to_datetime("today") + pd.Timedelta(days=90)).strftime("%B %d, %Y"),
+        "redemption_method": "Instant online retail checkout barcode (Home Depot, Lowe's, Best Buy) or direct utility bill credit upon invoice upload."
     }

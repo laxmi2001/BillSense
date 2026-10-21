@@ -34,6 +34,7 @@ The **Apex 360 Customer Intelligence & Safety Platform** unifies **Concepts 1 th
    - Dynamic multi-threshold monitoring (Early: >45%, Mid: >25%, Late: >15%) and real-time velocity crossing detection.
    - Customer-configurable monthly spending caps with automated overage alerts.
    - Visual Monthly Spending Tracker progress bar alongside 30-day burn-rate trajectory Plotly charts.
+   - Universal Energy-Saving Equipment Rebates ($75 smart thermostat, $500 96%+ gas furnace, $600 attic insulation, $400 heat pump water heater).
    - Independent commodity decomposition for Apex Power & Gas dual-fuel (Gas Therms vs. Electric kWh) and Apex Gas single-meter (CCF).
    - Interactive Plotly visualizations (dual-axis telemetry, cost waterfall, neighborhood peer benchmarks).
    - Multichannel proactive notifications (SMS, Email, Mobile Push).
@@ -108,7 +109,7 @@ BillSense Copilot    AccountHealth       AccountShield       SmartConnect       
 ### Minute 1: Overview & Bill Shock Prevention (Concept 1: BillSense™)
 - **Problem:** Customers discover $200–$400 winter bill spikes 30 days after a cold snap when opening their monthly statement.
 - **Action:** Open **⚡ BillSense** $\rightarrow$ Sub-Tab 1: **📊 Bill Overview & Early Warning**.
-- **Demo:** Show Marcus Vance's **Severe Shock Warning Banner** on Day 16 ($329.99 projected vs. $249.94 baseline, +32.0% shock). Highlight proactive multichannel notifications (SMS, Email, Push) and weather root-cause attribution ($88\%$). Switch to Sub-Tab 3: **🤝 Payment Assistance & Budget Options** and click **Enroll in Budget Plan (1-Click)** to show instant confirmed relief (`NS-NIP-2026-XXXXXX`). Switch to Sarah Jenkins to demonstrate automatic Ohio PIPP Plus income-capped relief.
+- **Demo:** Show Marcus Vance's **Severe Shock Warning Banner** on Day 16 ($329.99 projected vs. $249.94 baseline, +32.0% shock). Highlight proactive multichannel notifications (SMS, Email, Push) and weather root-cause attribution ($88\%$). Switch to Sub-Tab 3: **🤝 Payment Assistance, Rebates & Budgeting** and click **Enroll in Budget Plan (1-Click)** to show instant confirmed relief (`NS-NIP-2026-XXXXXX`). Switch to Sarah Jenkins to demonstrate automatic Ohio PIPP Plus income-capped relief. Show Universal Equipment Rebates ($75 thermostat, $500 furnace) providing root-cause relief.
 
 ### Minute 2: Financial Health & Autonomous Cures (Concept 2: AccountHealth Guardian)
 - **Problem:** Late payments lead to credit damage, disconnect notices, and costly utility field shutoff dispatches.
@@ -129,6 +130,61 @@ BillSense Copilot    AccountHealth       AccountShield       SmartConnect       
 - **Problem:** Sub-dial natural gas leaks inside wall cavities or pilot failures go unnoticed until catastrophic.
 - **Action:** Click **🔍 HomePulse Continuous Safety** in the sidebar.
 - **Demo:** Point to the 3 safety KPI cards (**Rest Time: 0 hrs**, **Flow Intensity: High**, **Fuel Waste**) and the 24-hour color-block activity ribbon clearly flagging continuous flow. Expand the **📊 View Hourly Gas Flow Graph** to show the side-by-side comparative telemetry. Walk through the **Guided Odor Emergency Protocol** showing how customer safety questions immediately route to the 24/7 gas emergency hotline (`1-800-634-3524`). Conclude with the **AI Meter Dial OCR Reader** smartphone self-read simulator.
+
+---
+
+## ✨ Comprehensive Concept Capabilities
+
+### 📊 Concept 1: BillSense™ Proactive Copilot (`src/forecaster.py`, `src/copilot.py`, `src/assistance_engine.py`)
+- **Dynamic Multi-Threshold & Velocity Crossing Engine:** Evaluates daily AMI burn rate with staged thresholds (Early Cycle Days 1–9: $>45\%$, Mid-Cycle Days 10–20: $>25\%$, Late-Cycle Days 21–28: $>15\%$) to trigger alerts the moment surges occur rather than waiting for Day 16.
+- **Personal Monthly Budget Cap Setting:** Allows customers/operators to configure a custom monthly spending limit (e.g. $\$220.00$) with real-time breach detection and proactive mitigation pathways.
+- **Visual Monthly Spending Tracker:** Intuitive horizontal progress bar showing budget progression, projected month-end totals, and safe vs. surge territory at a glance.
+- **Universal Energy-Saving Equipment Rebates:** Pre-screened cash rebates ($75 smart thermostat, $500 96%+ gas furnace, $600 attic insulation, $400 heat pump water heater) open to 100% of residential households with instant 1-click voucher generation, permanently fixing root-cause consumption.
+- **30-Day Cumulative Trajectory Burn-Rate Chart:** Interactive Plotly visualization showing actual spend to date, projected month-end bill, historical baseline pace, personal budget cap line, and breach day callouts.
+- **Dual-Commodity Disaggregation:** Demonstrates independent gas heating surges vs. electric baseload for Apex Power & Gas, or gas distribution for Apex Gas.
+- **Interactive Plotly Visualizations:**
+  - Dual-axis consumption vs. ambient temperature with spline interpolation and danger bands ($<32^\circ\text{F}$ freeze, $>85^\circ\text{F}$ cooling).
+  - Cost driver waterfall decomposition (Baseline $\rightarrow$ Weather Surge $\rightarrow$ Baseload Variance $\rightarrow$ Projected Statement).
+- **Pluggable Multi-Model Copilot Engine with Live Model Visibility:**
+  - *Built-in Smart Assistant:* Zero-latency (0ms) deterministic rule & telemetry engine embedding diurnal cycling math and Indiana/Ohio statutory relief programs without external dependencies.
+  - *Local Ollama Daemon:* Seamless integration with local `llama3.2:3b` on port 11434 with dynamic model tag auto-discovery and graceful zero-downtime fallback.
+  - *OpenAI / Custom API Proxy:* Direct integration with `gpt-4o-mini` and custom enterprise endpoints with API key security.
+  - *Live Active Engine Status Pill:* Real-time badge above the chat box displaying active engine connectivity and port health (`Connected & Ready ●`).
+  - *Per-Message Model Signature Tags:* Every assistant response displays the exact model that generated it (e.g. `🦙 Generated by Local Ollama (llama3.2:3b)` or `⚡ Generated by Built-in Smart Assistant`).
+- **1-Click Official Assistance:** Pre-screens eligibility for Indiana (EAP, Apex Hardship) and Ohio (PIPP Plus, HEAP, WarmChoice) with instant confirmation certificates and disconnection moratorium holds.
+
+### 💳 Concept 2: AccountHealth Guardian (`src/account_health.py`)
+- **Real-Time Health Scoring (0–100):** Visual circular score meter evaluating on-time history, seasonal bill variance, and baseload trends.
+- **Interactive 3-Step Account Recovery Roadmap:** Dynamic, encouraging checklist guiding customers through reviewing account standing, selecting a relief plan, and aligning monthly budget installments.
+- **Empathetic Autonomous Payment Relief Plans:**
+  1. *Plan 1: Flexible 3-Month Split Arrangement* (50% upfront, remaining divided across subsequent cycles).
+  2. *Plan 2: 14-Day Payday Grace Extension* (Immediate freeze on late fees and shutoff actions until payday).
+  3. *Plan 3: Energy Assistance Hold* (60-day protective hold while state grants are evaluated).
+- **Dynamic Status Recovery:** Applying any relief plan restores account standing from At-Risk ($58/100$) to Protected ($88/100$) with instant agreement confirmation (`ARR-NI-2026-8819`).
+- **Intuitive Budget Billing Balancer:** Side-by-side settlement comparison cards showing Current Plan ($135/mo with $+\$96.00$ deficit) vs. Recommended Smart Balance ($143/mo with $\$0.00$ balanced true-up) with 1-click quick-adjustment pills ($143 Balanced, $135 Current, $150 Cushion).
+- **Advanced Telemetry Expander:** Collapsible 5-trace Plotly drift chart preserved for technical evaluators and regulatory review.
+- **6-Month Payment Ledger:** Itemized historical ledger with on-time badges, payment methods, and cycle descriptions.
+
+### 🛡️ Concept 3: AccountShield & ScamBuster (`src/account_shield.py`)
+- **Priority-Split Security Activity Log:** Separates high-priority unfamiliar banking changes from routine verified activity, instantly drawing focus to anomalous events (e.g. ACH edit from Dallas, TX).
+- **"Not Me – 1-Click Rollback":** Immediate automated kill-switch that cancels unauthorized bank account modifications, restores verified Chase Bank accounts, applies incident hold `SEC-HOLD-849210`, and dispatches security verification PINs.
+- **Tap-Friendly Scam Scenario Pills:** 1-click test pills (`🚨 1. Shutoff Threat (Zelle)`, `🎣 2. Fake Refund Link`, `✅ 3. Official Notice`) with zero text wrapping.
+- **Plain-English Customer Safety Verdict Card:** High-contrast threat banner, plain-language red flag explanations (peer-to-peer app bans, 14-day statutory written notice rules), and live account reality checks confirming zero disconnection orders on the customer's actual account.
+- **Instant Fraud Network Reporting:** 1-click reporting that logs incident confirmation (`#FRD-2026-9041`) directly into the regional utility fraud blocklist.
+
+### 🚚 Concept 4: SmartConnect Moving Concierge (`src/moving_concierge.py`)
+- **5-Stage Visual Move Activation Stepper:** Guides customers step-by-step through Service Selection $\rightarrow$ Address Validation $\rightarrow$ Safety Checklist $\rightarrow$ Appointment Scheduling $\rightarrow$ Live Tracking.
+- **In-Home Gas Relight Safety Checklist:** Interactive compliance verification (adult 18+ present, pets secured, unobstructed furnace and water heater path) with photo upload verification.
+- **Live Technician ETA Map:** Real-time route tracking with vehicle location, assigned technician credentials, 2-hour arrival windows, and instant reschedule/swap tools.
+
+### 🔍 Concept 5: HomePulse Continuous Safety Hub (`src/home_pulse.py`)
+- **22-Hour Continuous AMI Gas Flow Anomaly Detector:** Identifies micro-meter rotations during overnight low-use periods (1 AM–5 AM) to distinguish true heating cycling from dangerous continuous leaks.
+- **3 Plain-English Safety KPI Cards:** Immediate at-a-glance status on Rest Time (0 hrs = continuous leak), Flow Intensity (Burn Rate), and Fuel Waste.
+- **24-Hour Color-Block Activity Ribbon:** Fitbit/sleep-tracker style visual strip comparing Normal cycling blocks against Anomaly continuous red blocks.
+- **Collapsible Comparative Flow Expander:** Side-by-side 24-hr comparative flow plot accessible on demand via `📊 View Hourly Gas Flow Graph` dropdown.
+- **Guided Odor Emergency Protocol:** Interactive decision tree distinguishing sulfur/rotten-egg odors from whistling sounds or carbon monoxide symptoms, immediately surfacing direct 24/7 dispatch hotlines.
+- **Neighborhood Pipeline Modernization GIS Radar:** Interactive mapping of active cast iron / bare steel main replacements, scheduled contractor work, and meter upgrade projects.
+- **AI Meter Dial OCR Reader:** Smartphone camera self-read simulator converting analog clockwork meter dials into validated numerical index readings.
 
 ---
 
@@ -275,4 +331,4 @@ http://localhost:8501
 | **v2.0.0** | `src/`, `tests/` | **Multi-Concept Expansion (Concepts 2–5):** Built AccountHealth Guardian, AccountShield & ScamBuster, SmartConnect Moving Concierge, HomePulse Continuous Safety Hub, and master verification suite. |
 | **v2.1.0** | `app.py` | **Untitled UI Modern In-Page Sticky Sidebar:** Replaced collapsible drawer with permanent in-page sticky navigation card (`st.columns`), eliminating disappearing sidebar glitches. |
 | **v2.2.0** | `app.py`, `src/` | **Layout Polish & Column Exception Resolution:** Fluid `clamp()` responsive scaling, segregation of AccountShield into 2 clean sections, and full 1640px ultra-wide container support. |
-| **v2.3.0** | `src/`, `app.py`, `README.md` | **Customer Simulation & Branding Standardization:** Calibrated 6 customer archetypes to 4 abnormal bills and 2 normal bills; standardized uniform Apex branding across Dual-Fuel and Natural Gas operating divisions; upgraded HomePulse with 3 safety KPI cards, 24-hr activity ribbon, and collapsible flow chart; renumbered concepts to 1–5; and packaged presenter playbooks on dedicated branch. |
+| **v2.3.0** | `src/`, `app.py`, `README.md` | **Rebates & Simulation Calibration:** Integrated Universal Energy-Saving Equipment Rebates ($75 Smart Thermostat, $500 96%+ Gas Furnace, $600 Attic Insulation, $400 Heat Pump Water Heater) with 1-click certified vouchers; calibrated 6 customer archetypes to 4 abnormal and 2 normal bills; standardized uniform Apex branding; and packaged presenter playbooks on dedicated branch. |

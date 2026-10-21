@@ -89,6 +89,59 @@ OPERATING_TERRITORIES = {
                 "income_limit_pct_fpl": None,
                 "benefit_summary": "Immediate disconnection protection + 3-6 month installment repayment.",
                 "type": "Payment Agreement"
+            }        ],
+        "official_energy_rebates": [
+            {
+                "id": "smart_thermostat_rebate",
+                "name": "Smart Wi-Fi Thermostat Instant Rebate",
+                "rebate_amount": 75.00,
+                "annual_savings": 180.00,
+                "monthly_savings": 15.00,
+                "qualifying_models": "Google Nest, Ecobee Smart, Honeywell Home (Energy Star)",
+                "type": "Instant Retail / Bill Credit",
+                "description": "Instant $75 cash-back rebate on certified smart thermostats. Smart setback algorithms automatically adjust temperatures during sleep and away hours, reducing winter heating bills by 10%–15%.",
+                "eligibility_type": "Universal Residential (All Customers)",
+                "benefit_summary": "$75 upfront rebate + ~$180/yr ongoing energy savings.",
+                "action_label": "Claim $75 Thermostat Rebate"
+            },
+            {
+                "id": "high_eff_furnace_rebate",
+                "name": "High-Efficiency 96%+ Gas Furnace Rebate",
+                "rebate_amount": 500.00,
+                "annual_savings": 340.00,
+                "monthly_savings": 28.00,
+                "qualifying_models": ">=96% AFUE condensing gas furnaces installed by licensed contractors",
+                "type": "Direct Equipment Rebate Check",
+                "description": "Receive $500 direct cash rebate when replacing older standard 80% furnaces with high-efficiency 96%+ condensing systems, permanently lowering winter heating consumption.",
+                "eligibility_type": "Universal Residential Gas Customers",
+                "benefit_summary": "$500 direct cash-back check + ~$340/yr permanent gas savings.",
+                "action_label": "Claim $500 Furnace Rebate"
+            },
+            {
+                "id": "attic_insulation_rebate",
+                "name": "Home Weatherization & Attic Air Sealing Incentive",
+                "rebate_amount": 600.00,
+                "annual_savings": 260.00,
+                "monthly_savings": 22.00,
+                "qualifying_models": "Attic insulation upgraded to R-49+ with professional blower-door air sealing",
+                "type": "Energy Efficiency Grant",
+                "description": "Covers up to $600 towards professional attic air sealing and insulation to stop heated indoor air from escaping through ceiling bypasses during freezing cold snaps.",
+                "eligibility_type": "Universal Residential (Homeowners & Landlords)",
+                "benefit_summary": "$600 instant contractor discount + ~$260/yr heating bill reduction.",
+                "action_label": "Claim $600 Weatherization Incentive"
+            },
+            {
+                "id": "heat_pump_water_heater_rebate",
+                "name": "Hybrid Heat Pump Water Heater Rebate",
+                "rebate_amount": 400.00,
+                "annual_savings": 220.00,
+                "monthly_savings": 18.00,
+                "qualifying_models": "Energy Star hybrid heat pump water heaters (UEF >= 3.3)",
+                "type": "Direct Equipment Rebate",
+                "description": "Provides $400 cash back for upgrading traditional electric resistance tanks to hybrid electric heat pump technology, using up to 70% less electricity.",
+                "eligibility_type": "Universal Dual-Fuel / Electric Customers",
+                "benefit_summary": "$400 cash back + ~$220/yr electric savings.",
+                "action_label": "Claim $400 Water Heater Rebate"
             }
         ]
     },
@@ -147,6 +200,46 @@ OPERATING_TERRITORIES = {
                 "income_limit_pct_fpl": 200,
                 "benefit_summary": "100% free home weatherization & furnace upgrade to reduce ongoing gas consumption by up to 30%.",
                 "type": "Energy Efficiency Grant"
+            }        ],
+        "official_energy_rebates": [
+            {
+                "id": "smart_thermostat_rebate",
+                "name": "Smart Wi-Fi Thermostat Instant Rebate",
+                "rebate_amount": 75.00,
+                "annual_savings": 180.00,
+                "monthly_savings": 15.00,
+                "qualifying_models": "Google Nest, Ecobee, Honeywell Home (Energy Star certified)",
+                "type": "Instant Retail / Bill Credit",
+                "description": "Instant $75 cash-back rebate on certified smart thermostats. Automatically adjusts nighttime temperatures during sub-zero polar vortex events without sacrificing comfort.",
+                "eligibility_type": "Universal Residential (All Customers)",
+                "benefit_summary": "$75 upfront discount + ~$180/yr ongoing gas heating savings.",
+                "action_label": "Claim $75 Thermostat Rebate"
+            },
+            {
+                "id": "high_eff_furnace_rebate",
+                "name": "High-Efficiency 96%+ Gas Furnace Rebate",
+                "rebate_amount": 500.00,
+                "annual_savings": 340.00,
+                "monthly_savings": 28.00,
+                "qualifying_models": ">=96% AFUE condensing gas furnace installed by licensed trade ally",
+                "type": "Direct Equipment Rebate Check",
+                "description": "Cash rebate up to $500 for replacing an older standard furnace with a qualifying 96%+ AFUE condensing furnace, significantly reducing natural gas CCF consumption.",
+                "eligibility_type": "Universal Residential Gas Customers",
+                "benefit_summary": "$500 direct cash-back check + ~$340/yr gas reduction.",
+                "action_label": "Claim $500 Furnace Rebate"
+            },
+            {
+                "id": "attic_insulation_rebate",
+                "name": "Home Weatherization & Attic Air Sealing Incentive",
+                "rebate_amount": 600.00,
+                "annual_savings": 260.00,
+                "monthly_savings": 22.00,
+                "qualifying_models": "Attic insulation upgraded to R-49+ with professional air sealing",
+                "type": "Energy Efficiency Grant",
+                "description": "Covers up to $600 towards professional attic air sealing and insulation to eliminate thermal bypasses and structural heat loss throughout Ohio winters.",
+                "eligibility_type": "Universal Residential (Homeowners & Landlords)",
+                "benefit_summary": "$600 instant contractor discount + ~$260/yr lower bills.",
+                "action_label": "Claim $600 Weatherization Incentive"
             }
         ]
     }
