@@ -75,7 +75,7 @@ Follow this exact sequence while presenting your screen.
   - The verdict banner turns bright red: **`🚨 CONFIRMED UTILITY IMPERSONATION SCAM`**.
   - Red flag cards itemize the violations: *Illegal payment demand (Zelle / Vanilla Visa)* and *false urgency (45 minutes vs. statutory 14-day notice)*.
 * **What to say:**
-  > *"Look at ScamBuster's forensic breakdown: It catches the illegal payment rails—Apex Power & Gas and Columbia Gas NEVER accept Zelle or prepaid cards. And it proves from real utility records that Marcus's actual account has $0.00 in arrears and no disconnect order scheduled."*
+  > *"Look at ScamBuster's forensic breakdown: It catches the illegal payment rails—Apex Power & Gas and Apex Gas NEVER accept Zelle or prepaid cards. And it proves from real utility records that Marcus's actual account has $0.00 in arrears and no disconnect order scheduled."*
 
 #### B. Test Scenario 2: The Phishing Refund Scam
 * **What to do:** Click the second chip: **`🎣 Fake Overpayment Refund Link Phishing`**.
@@ -84,7 +84,7 @@ Follow this exact sequence while presenting your screen.
   - The banner instantly updates to: **`🎣 CONFIRMED PHISHING FRAUD`**.
   - Red flag flags the suspicious non-utility `.xyz` domain.
 * **What to say:**
-  > *"ScamBuster inspects the URL. Real utilities only use official domains (`apexenergy.com` or `columbiagasohio.com`). Apex Energy never issues refunds via third-party `.xyz` links."*
+  > *"ScamBuster inspects the URL. Real utilities only use official domains (`apexenergy.com` or `apexenergy.com`). Apex Energy never issues refunds via third-party `.xyz` links."*
 
 #### C. Test Scenario 3: The Legitimate Notification
 * **What to do:** Click the third chip: **`✅ Legitimate Official Utility Reminder`**.
@@ -117,7 +117,7 @@ Follow this exact sequence while presenting your screen.
   - Click **`🚩 Report to Corporate Fraud Unit`**:
     - *Toast confirms: `Fraud Report #FRD-2026-9041 submitted to Corporate Security!`*
   - Click **`📞 Call Official 24/7 CSR Line`**:
-    - *Displays official verified toll-free number: `1-800-555-APEX` (or `1-800-344-4077` for Columbia Gas).*
+    - *Displays official verified toll-free number: `1-800-555-APEX` (or `1-800-344-4077` for Apex Gas).*
 * **What to say:**
   > *"With one click, the customer dispatches a forensic fraud report directly to Apex Energy corporate security, helping the utility blacklist attacker phone numbers and protect the entire territory."*
 

@@ -1,6 +1,6 @@
 """
 BillSense - Dynamic Customer & 3-Month AMI Telemetry Generator
-Generates realistic dynamic customer accounts across Apex Power and Columbia Gas territories,
+Generates realistic dynamic customer accounts across Apex Power and Apex Gas territories,
 along with 3 months (90 days x 24 hours = 2,160 readings) of smart meter (AMI) telemetry.
 """
 
@@ -11,7 +11,7 @@ from typing import Dict, Any, List, Optional
 from src.config import OPERATING_TERRITORIES, get_fpl_annual
 from src.weather_service import generate_90day_temperature_series
 
-# Pre-seeded Diverse Customer Archetypes across Apex Power and Columbia Gas
+# Pre-seeded Diverse Customer Archetypes across Apex Power and Apex Gas
 BASE_CUSTOMER_SEEDS = [
     {
         "id": "CUST-IN-001",
@@ -74,7 +74,8 @@ BASE_CUSTOMER_SEEDS = [
         "annual_income": 78000,  # Middle income -> Budget Plan target
         "past_due": 0.0,
         "current_program": "Standard Monthly Billing",
-        "notes": "Working couple looking for monthly predictability via Budget Billing."
+        "target_bill_profile": "normal",
+        "notes": "Working couple with high-efficiency heating and smart thermostat setback; usage tracks steadily on budget."
     },
     {
         "id": "CUST-OH-004",
@@ -116,7 +117,8 @@ BASE_CUSTOMER_SEEDS = [
         "annual_income": 115000,
         "past_due": 0.0,
         "current_program": "Standard Monthly Billing",
-        "notes": "Modern high-efficiency home, curious about AMI time-series breakdown."
+        "target_bill_profile": "normal",
+        "notes": "Modern high-efficiency home with hybrid electric heat pump; usage remains stable on budget during winter months."
     },
     {
         "id": "CUST-OH-006",
@@ -272,7 +274,8 @@ def generate_customer_ami_telemetry(
             
             # Gas consumption (Therms or CCF)
             if "Gas" in customer["fuel_type"]:
-                h_gas = (base_gas_therm_per_hour * d_mult + (hour_hdd * 24.0 * heat_loss_factor * 8.0)) * noise
+                eff_hdd = (hour_hdd * 0.66) if (customer.get("target_bill_profile") == "normal" and d_idx >= 60) else hour_hdd
+                h_gas = (base_gas_therm_per_hour * d_mult + (eff_hdd * 24.0 * heat_loss_factor * 8.0)) * noise
                 h_gas = max(0.01, round(h_gas, 4))
             else:
                 h_gas = 0.0
@@ -291,7 +294,7 @@ def generate_customer_ami_telemetry(
             if company_key == "APEX":
                 h_gas_cost = h_gas * (rates["gas"]["delivery_charge_per_therm"] + rates["gas"]["commodity_gcr_per_therm"] + rates["gas"]["regulatory_rider_per_therm"])
                 h_elec_cost = h_elec * (rates["electric"]["delivery_charge_per_kwh"] + rates["electric"]["fuel_cost_per_kwh"] + rates["electric"]["regulatory_rider_per_kwh"]) if "Electric" in customer["fuel_type"] else 0.0
-            else:  # Columbia Gas
+            else:  # Apex Gas
                 h_gas_cost = h_gas * (rates["gas"]["delivery_charge_per_ccf"] + rates["gas"]["commodity_sco_per_ccf"] + rates["gas"]["regulatory_rider_per_ccf"] + rates["gas"]["excise_tax_per_ccf"])
                 h_elec_cost = 0.0
                 

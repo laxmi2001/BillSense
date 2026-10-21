@@ -79,7 +79,7 @@ def calculate_mid_cycle_forecast(
                 "taxes": round(tax, 2),
                 "total": round(total, 2)
             }
-        else:  # Columbia Gas of Ohio
+        else:  # Apex Gas
             r_gas = rates["gas"]
             fixed = r_gas["customer_charge"]
             delivery = gas_vol * r_gas["delivery_charge_per_ccf"]
@@ -375,7 +375,7 @@ def calculate_mid_cycle_forecast(
         conservation_tip = "Adjust your nighttime heating thermostat by 3°F to save up to $18 before the cycle closes."
         
     # Notification Payloads (Dynamic & Mode-Aware)
-    company_name_short = "Apex Power" if company_key == "APEX" else "Columbia Gas"
+    company_name_short = "Apex Power" if company_key == "APEX" else "Apex Gas"
     
     if budget_is_alert and custom_budget_cap is not None:
         sms_text = (

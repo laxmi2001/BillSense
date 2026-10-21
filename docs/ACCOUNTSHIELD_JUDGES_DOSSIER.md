@@ -2,7 +2,7 @@
 ## Zero-Trust Account Security Audit, 1-Click Rollback & GenAI Imposter Fraud Defense
 
 > **Competition / Review Track:** Energy AI Ideathon — Customer Experience & Digital Trust Transformation  
-> **Target Utilities:** Apex Power & Gas & Columbia Gas of Ohio  
+> **Target Utilities:** Apex Power & Gas & Apex Gas (Ohio)  
 > **System Classification:** Autonomous Account Takeover (ATO) Mitigation & Utility Imposter Threat Intelligence Engine  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Document Purpose:** Formal Evaluation Brief for Judges & Executive Leadership Panel
@@ -67,13 +67,13 @@ graph TD
 The ScamBuster engine analyzes incoming message payloads across five rigorous security vectors:
 
 1. **Unauthorized Payment Rails (`FORBIDDEN_PAYMENT_KEYWORDS`):**
-   - Utility Golden Rule: Regulated utilities (Apex Power & Gas & Columbia Gas) **never** demand payment via peer-to-peer apps (Zelle, Venmo, CashApp), wire services (Western Union, MoneyGram), cryptocurrency (Bitcoin), or prepaid cards (Vanilla Visa, GreenDot, retail gift cards).
+   - Utility Golden Rule: Regulated utilities (Apex Power & Gas & Apex Gas) **never** demand payment via peer-to-peer apps (Zelle, Venmo, CashApp), wire services (Western Union, MoneyGram), cryptocurrency (Bitcoin), or prepaid cards (Vanilla Visa, GreenDot, retail gift cards).
 2. **Coercive False Urgency (`SUSPICIOUS_URGENCY_KEYWORDS`):**
    - Flags predatory countdowns ("45 minutes", "immediate disconnect", "crew in area", "today"). State utility statutes (IURC / PUCO) legally require minimum 14-day written notices prior to any service termination.
 3. **Unlawful Disconnection & Extortion Threats (`DISCONNECTION_THREAT_KEYWORDS`):**
    - Identifies threats such as `"connection will be terminated"`, `"power will be cut"`, or `"meter removal"`. Any message coupling immediate payment demands with service termination without statutory docket citations is classified as extortion.
 4. **Phishing Domain & Regex URL Verification (`PHISHING_URL_PATTERNS`):**
-   - Inspects URL links, aggressively blocking malicious TLDs (`.xyz`, `.claim`, `.info`, `.top`) and verifying that links only point to official utility origins: `apexenergy.com`, `columbiagasohio.com`, or `utility.com`.
+   - Inspects URL links, aggressively blocking malicious TLDs (`.xyz`, `.claim`, `.info`, `.top`) and verifying that links only point to official utility origins: `apexenergy.com`, `apexenergy.com`, or `utility.com`.
 5. **Real-Time CIS Account State Verification:**
    - Cross-references the customer's actual utility account balance. If a scam SMS claims *"You owe $189.20 and crew is dispatched"*, ScamBuster cross-references the customer's real record, proving: *"Your actual balance is $0.00 with ZERO service actions scheduled."*
 

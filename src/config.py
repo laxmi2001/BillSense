@@ -1,7 +1,7 @@
 """
 BillSense - Configuration & Official Utility Metadata
 Contains operating company rates, branding, and assistance program guidelines
-for Apex Power & Gas (Indiana) and Columbia Gas (Ohio).
+for Apex Power & Gas (Indiana) and Apex Gas (Ohio).
 """
 
 from typing import Dict, Any
@@ -12,6 +12,7 @@ COLORS = {
     "brand_blue": "#004B87",
     "primary_blue": "#004B87",
     "columbia_blue": "#005A9C",
+    "apex_gas_blue": "#005A9C",
     "accent_cyan": "#00A3E0",
     "energy_green": "#28A745",
     "warning_amber": "#F59E0B",
@@ -92,7 +93,7 @@ OPERATING_TERRITORIES = {
         ]
     },
     "COLUMBIA_GAS": {
-        "company_name": "Columbia Gas of Ohio",
+        "company_name": "Apex Gas",
         "state": "OH",
         "primary_city": "Columbus, OH",
         "lat": 39.9612,
@@ -111,8 +112,8 @@ OPERATING_TERRITORIES = {
         },
         "official_assistance_programs": [
             {
-                "id": "columbia_budget_plan",
-                "name": "Columbia Gas Budget Payment Plan",
+                "id": "apex_gas_budget_plan",
+                "name": "Apex Gas Budget Payment Plan",
                 "description": "Calculates monthly payments based on past 12-month usage and projected gas prices, eliminating sharp seasonal heating spikes.",
                 "eligibility_type": "Universal (All Residential Customers)",
                 "income_limit_pct_fpl": None,
@@ -139,8 +140,8 @@ OPERATING_TERRITORIES = {
                 "type": "Government Grant"
             },
             {
-                "id": "columbia_warmchoice",
-                "name": "Columbia Gas WarmChoice Weatherization",
+                "id": "apex_warmchoice",
+                "name": "Apex WarmChoice Weatherization",
                 "description": "Free energy inspection, attic/wall insulation, air sealing, and high-efficiency furnace repairs or replacement at no cost.",
                 "eligibility_type": "Income-Qualified (<= 200% Federal Poverty Guidelines)",
                 "income_limit_pct_fpl": 200,

@@ -2,7 +2,7 @@
 
 > **Official Module Guide: Concept 6 – Autonomous Mover Lifecycle, Safety Checklist & Dynamic Route Optimization**  
 > **Prepared for:** Energy AI Ideathon Technical Review & Internal Reference  
-> **Territories:** Apex Power & Gas & Columbia Gas of Ohio  
+> **Territories:** Apex Power & Gas & Apex Gas (Ohio)  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Source Files:** [`src/moving_concierge.py`](src/moving_concierge.py) • [`src/suite_shared.py`](src/suite_shared.py) • [`app.py`](app.py)
 
@@ -25,7 +25,7 @@ src/moving_concierge.py
 │
 ├── 1. Visual Route & Geospatial Telemetry Helper
 │   └── create_technician_route_map(is_dual_fuel: bool) -> go.Figure
-│       ├── Dual-Territory Coordinates (Apex Power & Gas: Gary, IN vs. Columbia Gas: Columbus, OH)
+│       ├── Dual-Territory Coordinates (Apex Power & Gas: Gary, IN vs. Apex Gas: Columbus, OH)
 │       ├── Route Line Corridor Trace (Scatter mode="lines", #005A9C, dash="dot")
 │       ├── En-Route Prior Stops Marker Trace (Green for completed, Amber for active tech position)
 │       ├── Customer Residence Destination Marker Trace (Red Star #DC2626)

@@ -52,7 +52,7 @@ DISCONNECTION_THREAT_KEYWORDS = [
 
 PHISHING_URL_PATTERNS = [
     r"https?://[^\s/$.?#].[^\s]*\.(xyz|top|biz|info|claim|refund|online|site)",
-    r"https?://(?!www\.apexenergy\.com|apexenergy\.com|www\.columbiagasohio\.com|columbiagasohio\.com|www\.utility\.com)[^\s]+"
+    r"https?://(?!www\.apexenergy\.com|apexenergy\.com|www\.apexgas\.com|apexgas\.com|www\.utility\.com)[^\s]+"
 ]
 
 
@@ -125,7 +125,7 @@ def analyze_scam_payload(text: str, customer: Dict[str, Any]) -> Dict[str, Any]:
         red_flags.append({
             "category": "Phishing Domain Detected",
             "severity": "CRITICAL",
-            "detail": "Contains suspicious non-utility URL link. Official utility notices only link to 'apexenergy.com' or 'columbiagasohio.com'."
+            "detail": "Contains suspicious non-utility URL link. Official utility notices only link to 'apexenergy.com'."
         })
         
     # 6. Cross-reference real customer records
@@ -174,7 +174,7 @@ def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
     """
     Renders the complete Concept 5: AccountShield & ScamBuster view.
     """
-    company_name = "Apex Power & Gas" if is_dual_fuel else "Columbia Gas of Ohio"
+    company_name = "Apex Power & Gas" if is_dual_fuel else "Apex Gas"
     
     # Read rollback session state
     rollback_applied = st.session_state.get("c5_rollback_applied", False)
@@ -449,7 +449,7 @@ def render_account_shield_tab(customer: Dict[str, Any], is_dual_fuel: bool = Tru
                     st.rerun()
         with btn_rep2:
             if st.button("📞 Call Official 24/7 CSR Line", key="btn_call_csr", use_container_width=True):
-                st.info("Official Customer Service: **1-800-464-7726** (Apex Customer Service)" if is_dual_fuel else "Official Customer Service: **1-800-344-4077** (Columbia Gas of Ohio)")
+                st.info("Official Customer Service: **1-800-464-7726** (Apex Customer Service)" if is_dual_fuel else "Official Customer Service: **1-800-344-4077** (Apex Gas Customer Service)")
     else:
         st.markdown(
             f'<div style="background:#DCFCE7; border:2px solid #16A34A; border-radius:10px; padding:14px 16px; margin:12px 0;">'

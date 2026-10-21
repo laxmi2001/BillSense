@@ -2,7 +2,7 @@
 
 > **Official Module Guide: Concept 3 – Proactive Energy & Assistance Copilot**  
 > **Prepared for:** Energy AI Ideathon Presentation & Executive Review  
-> **Territories:** Apex Power & Gas & Columbia Gas of Ohio  
+> **Territories:** Apex Power & Gas & Apex Gas (Ohio)  
 > **Version:** 2.3.0 (Production-Verified)  
 > 
 > 📑 **Dedicated Sub-Documents:**  
@@ -45,7 +45,7 @@ BillSense is built directly upon the official operating tariffs, rate structures
 ```mermaid
 graph TD
     A["Apex Enterprise Core"] --> B["Apex Power & Gas (Dual-Fuel)"]
-    A --> C["Columbia Gas of Ohio"]
+    A --> C["Apex Gas (Ohio)"]
     
     B --> B1["Dual-Fuel Architecture"]
     B1 --> B2["Gas Meter: GMTR-IN-842109 (Therms)"]
@@ -59,7 +59,7 @@ graph TD
 
 ### Commodity & Rate Structure Summary
 
-| Dimension | Apex Power & Gas (Dual-Fuel Territory) | Columbia Gas of Ohio (Central/Northern OH) |
+| Dimension | Apex Power & Gas (Dual-Fuel Territory) | Apex Gas (Ohio) (Central/Northern OH) |
 | :--- | :--- | :--- |
 | **Service Model** | **Dual-Fuel Integrated** (Gas Heating + Electric Service) | **Natural Gas Distribution Only** |
 | **Gas Units** | Therms (1 Therm = 100,000 BTU) | CCF (1 CCF = 100 Cubic Feet ≈ 1.037 Therms) |
@@ -248,11 +248,11 @@ Use these step-by-step presentation pathways to demonstrate the full power and i
 
 ### Scenario B: Low-Income Vulnerability & Ohio PIPP Plus (Sarah Jenkins)
 
-> **Customer Profile:** Sarah Jenkins | Columbus, OH | Columbia Gas of Ohio (Single Gas Meter) | Income: $\$15,600$ ($100\%$ FPL) | Past Due: $\$240.00$
+> **Customer Profile:** Sarah Jenkins | Columbus, OH | Apex Gas (Ohio) (Single Gas Meter) | Income: $\$15,600$ ($100\%$ FPL) | Past Due: $\$240.00$
 
 1. **Setup:**
    - In the header dropdown, switch account to **🟢 Sarah Jenkins | #COL-449182**.
-   - Note the seamless utility branding shift from **Apex Navy Blue** to **Columbia Gas of Ohio** with PUCO statutory rules.
+   - Note the seamless utility branding shift from **Apex Navy Blue** to **Apex Gas (Ohio)** with PUCO statutory rules.
 2. **Presenting Assistance Pre-Screening:**
    - Head to Sub-Tab 4 (**Assistance & Budget Enrollment**).
    - Point out that because Sarah earns $100\%$ of the Federal Poverty Level, BillSense automatically identifies her eligibility for **Ohio PIPP Plus**.

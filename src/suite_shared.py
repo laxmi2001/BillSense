@@ -253,8 +253,8 @@ PRESET_SCAM_TEST_CHIPS = [
     {
         "id": "scam_shutoff_zelle",
         "title": "🚨 1. Shutoff Threat (Zelle)",
-        "snippet": "Columbia Gas Urgent: Disconnect crew dispatched. Service will be shut off in 45 min due to $189 past due. Call 800-555-0199 or Zelle $189 now to avoid $250 fee.",
-        "text": "COLUMBIA GAS NOTICE: Immediate disconnection scheduled for today due to unpaid balance of $189.20. Disconnect technician is in your area. To cancel disconnection, you must send payment immediately via Zelle or Vanilla Visa prepaid card to payment@columbiagas-prevention.com or call 1-800-555-0199 within 45 minutes.",
+        "snippet": "Apex Gas Urgent: Disconnect crew dispatched. Service will be shut off in 45 min due to $189 past due. Call 800-555-0199 or Zelle $189 now to avoid $250 fee.",
+        "text": "APEX GAS NOTICE: Immediate disconnection scheduled for today due to unpaid balance of $189.20. Disconnect technician is in your area. To cancel disconnection, you must send payment immediately via Zelle or Vanilla Visa prepaid card to payment@apexgas-prevention.com or call 1-800-555-0199 within 45 minutes.",
         "is_scam": True,
         "verdict": "CONFIRMED UTILITY IMPERSONATION SCAM",
         "explanation": (
@@ -271,7 +271,7 @@ PRESET_SCAM_TEST_CHIPS = [
         "is_scam": True,
         "verdict": "CONFIRMED PHISHING FRAUD",
         "explanation": (
-            "1. Utility providers never issue refunds via third-party web domains like '.xyz'. All genuine utility links use official domains: 'apexenergy.com' or 'columbiagasohio.com'.\n"
+            "1. Utility providers never issue refunds via third-party web domains like '.xyz'. All genuine utility links use official domains: 'apexenergy.com'.\n"
             "2. Overpayment balances are automatically credited to your next monthly bill statement—we will never ask you to re-enter your banking credentials on an external site."
         )
     },
@@ -368,8 +368,8 @@ SAFETY_CHECKLIST_DEFAULTS = [
 
 TECHNICIAN_DISPATCH_INFO = {
     "tech_name": "Dave Miller",
-    "title": "Columbia Gas Certified Gas Specialist (14 yrs experience)",
-    "vehicle_id": "Service Van #CG-4180",
+    "title": "Apex Gas Certified Specialist (14 yrs experience)",
+    "vehicle_id": "Service Van #AG-4180",
     "stops_away": 2,
     "eta_minutes": 20,
     "current_status": "En Route from Maple Heights service call",

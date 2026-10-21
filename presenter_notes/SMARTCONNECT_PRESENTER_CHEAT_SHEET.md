@@ -10,7 +10,7 @@
 
 ## ⚡ 1. The 30-Second Elevator Hook (Memorize This!)
 
-> *"Judges, moving is universally rated as one of life’s top three most stressful events. But for natural gas utilities like Apex Power & Gas and Columbia Gas, moving is a high-stakes physical safety operation—not a remote software switch. By law, a certified gas technician must physically enter your home to pressure-test the lines and relight your furnace.*  
+> *"Judges, moving is universally rated as one of life’s top three most stressful events. But for natural gas utilities like Apex Power & Gas and Apex Gas, moving is a high-stakes physical safety operation—not a remote software switch. By law, a certified gas technician must physically enter your home to pressure-test the lines and relight your furnace.*  
 > 
 > *The utility industry’s biggest operational failure point? **Aborted truck rolls**. The technician arrives, but no adult is home, pets are loose, or moving boxes block the basement furnace. That wasted visit costs Apex Energy **$145 every single time**, burning over $3.8 million a year.*  
 > 
@@ -75,14 +75,14 @@ Follow this exact sequence while sharing your screen.
 * **What to do on screen:**
   1. Direct attention to the right column: **🚐 Day-of-Service Live Technician ETA & Route Tracking**.
   2. Point out the technician dispatch card:  
-     **Dave Miller**, Columbia Gas Certified Gas Specialist (14 yrs experience), Service Van `#CG-4180` / `#TRK-408`.
+     **Dave Miller**, Apex Gas Certified Gas Specialist (14 yrs experience), Service Van `#CG-4180` / `#TRK-408`.
   3. Highlight the live telemetry: **Estimated Arrival: ~20 Minutes (2 stops away)**.
   4. Point out the interactive Plotly map:  
      - *Green marker:* Stop 1 (Broadmoor Ave / German Village – Completed)  
      - *Amber marker:* Stop 2 (Tech Current Location – 2 Stops Away)  
      - *Red star:* Destination (742 Evergreen Terrace – Your Residence)  
      - *Dotted blue line:* Live service route corridor.
-  5. *(Optional Power Move):* In the sidebar, toggle between **Apex Power & Gas** and **Columbia Gas** to show how the map dynamically shifts coordinates between Gary, Indiana and Columbus, Ohio!
+  5. *(Optional Power Move):* In the sidebar, toggle between **Apex Power & Gas** and **Apex Gas** to show how the map dynamically shifts coordinates between Gary, Indiana and Columbus, Ohio!
 * **What to say:**
   > *"Instead of the dread of a vague 4-hour utility arrival window—where the customer is trapped sitting on an empty floor—SmartConnect delivers Uber-like visibility.  
   > Marcus sees technician Dave Miller’s exact location, vehicle ID, contact phone, and a live 20-minute arrival countdown. He knows precisely when Dave is arriving."*

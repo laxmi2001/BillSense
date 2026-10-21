@@ -2,7 +2,7 @@
 ## Autonomous Financial Health Scoring, Self-Cure Payment Architecture & Budget True-Up Recalibration
 
 > **Competition / Review Track:** Energy AI Ideathon — Customer Experience & Financial Wellness Transformation  
-> **Target Utilities:** Apex Power & Gas & Columbia Gas of Ohio  
+> **Target Utilities:** Apex Power & Gas & Apex Gas (Ohio)  
 > **System Classification:** Autonomous Arrearage Mitigation & Credit-Restorative Payment Governance Engine  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Document Purpose:** Formal Evaluation Brief for Judges & Executive Leadership Panel

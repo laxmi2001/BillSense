@@ -122,7 +122,7 @@ def render_moving_concierge_tab(customer: Dict[str, Any], is_dual_fuel: bool = T
     """
     Renders the complete Concept 6: SmartConnect & Moving Concierge view.
     """
-    company_name = "Apex Power & Gas" if is_dual_fuel else "Columbia Gas of Ohio"
+    company_name = "Apex Power & Gas" if is_dual_fuel else "Apex Gas"
     
     # State values
     checklist_state = st.session_state.get("c6_checklist", {item["id"]: item["checked"] for item in SAFETY_CHECKLIST_DEFAULTS})
@@ -313,4 +313,4 @@ def render_moving_concierge_tab(customer: Dict[str, Any], is_dual_fuel: bool = T
                 st.rerun()
 
     st.markdown("---")
-    st.caption("SmartConnect™ Moving Concierge • Operating under Columbia Gas & Apex Power In-Home Safety Inspection Protocol.")
+    st.caption("SmartConnect™ Moving Concierge • Operating under Apex Power & Apex Gas In-Home Safety Inspection Protocol.")

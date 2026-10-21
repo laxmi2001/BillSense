@@ -1,6 +1,6 @@
 """
 Customer Intelligence Suite – Master Comprehensive Test Suite
-Validates Concepts 3, 4, 5, 6, and 7 across Apex Power and Columbia Gas territories.
+Validates Concepts 3, 4, 5, 6, and 7 across Apex Power and Apex Gas territories.
 """
 
 import sys

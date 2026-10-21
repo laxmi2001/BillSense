@@ -2,7 +2,7 @@
 
 > **Official Module Guide: Concept 4 – Financial Health Scoring & Autonomous Self-Cure Engine**  
 > **Prepared for:** Energy AI Ideathon Technical Review & Internal Reference  
-> **Territories:** Apex Power & Gas & Columbia Gas of Ohio  
+> **Territories:** Apex Power & Gas & Apex Gas (Ohio)  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Source Files:** [`src/account_health.py`](src/account_health.py) • [`src/suite_shared.py`](src/suite_shared.py)
 

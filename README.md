@@ -4,7 +4,7 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.35%2B-FF4B4B.svg)](https://streamlit.io/)
 [![Plotly](https://img.shields.io/badge/Plotly-5.20%2B-3F4F75.svg)](https://plotly.com/)
 [![Status](https://img.shields.io/badge/Status-Production--Ready%20Demo-success.svg)]()
-[![Territory](https://img.shields.io/badge/Territory-Apex%20%26%20Columbia%20Gas-004B87.svg)]()
+[![Territory](https://img.shields.io/badge/Territory-Apex%20Power%20%26%20Apex%20Gas-004B87.svg)]()
 [![Test Suite](https://img.shields.io/badge/Tests-100%25%20Passing-brightgreen.svg)]()
 
 > **Energy AI Ideathon Master Prototype**  
@@ -32,7 +32,7 @@ The **Apex 360 Customer Intelligence & Safety Platform** unifies **Concepts 3, 4
    - Dynamic multi-threshold monitoring (Early: >45%, Mid: >25%, Late: >15%) and real-time velocity crossing detection.
    - Customer-configurable monthly spending caps with automated overage alerts.
    - 30-day cumulative spend burn-rate trajectory Plotly chart with baseline and budget limit overlays.
-   - Independent commodity decomposition for Apex dual-fuel (Gas Therms vs. Electric kWh) and Columbia Gas single-meter (CCF).
+   - Independent commodity decomposition for Apex dual-fuel (Gas Therms vs. Electric kWh) and Apex Gas single-meter (CCF).
    - Interactive Plotly visualizations (dual-axis telemetry, cost waterfall, neighborhood peer benchmarks).
    - Multichannel proactive notifications (SMS, Email, Mobile Push).
    - Conversational AI Copilot with hourly diurnal leak verification.
@@ -91,7 +91,7 @@ BillSense Copilot    Financial Guardian  & ScamBuster        Moving Concierge   
 - **Dynamic Multi-Threshold & Velocity Crossing Engine:** Evaluates daily AMI burn rate with staged thresholds (Early Cycle Days 1–9: $>45\%$, Mid-Cycle Days 10–20: $>25\%$, Late-Cycle Days 21–28: $>15\%$) to trigger alerts the moment surges occur rather than waiting for Day 16.
 - **Personal Monthly Budget Cap Setting:** Allows customers/operators to configure a custom monthly spending limit (e.g. $\$220.00$) with real-time breach detection and proactive mitigation pathways.
 - **30-Day Cumulative Trajectory Burn-Rate Chart:** Interactive Plotly visualization showing actual spend to date, projected month-end bill, historical baseline pace, personal budget cap line, and breach day callouts.
-- **Dual-Commodity Disaggregation:** Demonstrates independent gas heating surges vs. electric baseload for Apex Power & Gas, or gas distribution for Columbia Gas.
+- **Dual-Commodity Disaggregation:** Demonstrates independent gas heating surges vs. electric baseload for Apex Power & Gas, or gas distribution for Apex Gas.
 - **Interactive Plotly Visualizations:**
   - Dual-axis consumption vs. ambient temperature with spline interpolation and danger bands ($<32^\circ\text{F}$ freeze, $>85^\circ\text{F}$ cooling).
   - Cost driver waterfall decomposition (Baseline $\rightarrow$ Weather Surge $\rightarrow$ Baseload Variance $\rightarrow$ Projected Statement).
@@ -350,4 +350,4 @@ BillSense/
 ---
 
 ## 📄 License & Attribution
-Developed for the **Energy AI Ideathon**. Designed specifically for Apex Energy operating companies (**Columbia Gas of Ohio** and **Apex Power & Gas**). All rights reserved.
+Developed for the **Energy AI Ideathon**. Designed specifically for Apex Energy operating companies (**Apex Gas (Ohio)** and **Apex Power & Gas**). All rights reserved.

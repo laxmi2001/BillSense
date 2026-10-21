@@ -1,7 +1,7 @@
 """
 BillSense – Proactive Bill Shock & Energy Assistance Copilot
 Energy Customer Intelligence Platform Prototype
-Operating Companies: Apex Power & Gas (Dual-Fuel) & Columbia Gas (Ohio)
+Operating Companies: Apex Power & Gas (Dual-Fuel) & Apex Gas (Ohio)
 """
 
 import streamlit as st
@@ -1145,7 +1145,7 @@ def render_synthesis_modal():
             new_comp = st.selectbox(
                 "Operating Utility Company:",
                 ["APEX", "COLUMBIA_GAS"],
-                format_func=lambda x: "Apex Power & Gas (Dual-Fuel Division)" if x == "APEX" else "Columbia Gas of Ohio (Natural Gas Only)"
+                format_func=lambda x: "Apex Power & Gas (Dual-Fuel Division)" if x == "APEX" else "Apex Gas (Natural Gas Division)"
             )
             new_city = "Gary, IN" if new_comp == "APEX" else "Columbus, OH"
             new_fuel = "Dual Fuel (Gas & Electric)" if new_comp == "APEX" else "Natural Gas Distribution"
@@ -1198,7 +1198,7 @@ def render_synthesis_modal():
 # Corporate Metadata & Operating Entity Resolution
 # -------------------------------------------------------------
 is_apex = (customer["company"] == "APEX")
-comp_short = "Apex Power" if is_apex else "Columbia Gas"
+comp_short = "Apex Power" if is_apex else "Apex Gas"
 comp_meta = OPERATING_TERRITORIES[customer["company"]]
 gas_hotline = "1-800-634-3524" if is_apex else "1-800-344-4077"
 
@@ -1300,13 +1300,13 @@ else:  # polar_vortex
 # Official Website & Customer Portal Header Structure
 # -------------------------------------------------------------
 is_apex = (customer["company"] == "APEX")
-comp_short = "Apex Power" if is_apex else "Columbia Gas"
+comp_short = "Apex Power" if is_apex else "Apex Gas"
 company_name = comp_meta["company_name"]
 parent_tag = "Apex Energy Solutions | Dual-Fuel Service Territory" if is_apex else "Central & Northern Ohio Territory"
 gas_hotline = "1-800-634-3524" if is_apex else "1-800-344-4077"
 elec_hotline_html = '<span style="color:#64748B;">|</span> <span class="portal-hotline">⚡ Power Outage: <strong>1-800-264-7726</strong></span>' if is_apex else ''
-outage_url = "https://www.apexenergy.com/outages" if is_apex else "https://www.columbiagasohio.com/outages"
-safety_url = "https://www.apexenergy.com/safety" if is_apex else "https://www.columbiagasohio.com/safety"
+outage_url = "https://www.apexenergy.com/outages"
+safety_url = "https://www.apexenergy.com/safety"
 logo_img_url = "https://nieus2prodazstg01.blob.core.windows.net/cdr-prod/images/librariesprovider3/design-elements/logos/portal-logo.png"
 
 # Meter badges HTML with portal styling
@@ -1354,7 +1354,7 @@ else:
         '<path d="M20 15 C21 19 24 21.5 24 24.5 C24 26.7 22.2 28.5 20 28.5 C17.8 28.5 16 26.7 16 24.5 C16 21.5 19 19 20 15 Z" fill="#00A3E0"/>'
         '</svg>'
         '<div>'
-        '<div style="font-size:19px; font-weight:800; color:#004B87; line-height:1.1; letter-spacing:-0.4px;">Columbia Gas<span style="font-size:12px; font-weight:600; color:#0072CE; margin-left:5px;">of Ohio</span></div>'
+        '<div style="font-size:19px; font-weight:800; color:#004B87; line-height:1.1; letter-spacing:-0.4px;">Apex Gas<span style="font-size:12px; font-weight:600; color:#0072CE; margin-left:5px;">of Ohio</span></div>'
         '<div style="font-size:10px; font-weight:600; color:#64748B; text-transform:uppercase; letter-spacing:0.8px;">Regulated Gas Utility</div>'
         '</div>'
         '</div>'
@@ -1415,7 +1415,7 @@ if st.session_state.get("show_synthesis_modal", False):
     render_synthesis_modal()
 
 # 3. Clean Full-Width Breadcrumbs Bar
-site_domain = "apexenergy.com" if is_apex else "columbiagasohio.com"
+site_domain = "apexenergy.com"
 nav_display_title = selected_nav.split(" ", 1)[-1] if " " in selected_nav else selected_nav
 st.markdown(f"""
 <div class="portal-breadcrumbs-container">
@@ -1735,7 +1735,7 @@ def render_overview_subtab_b(customer, forecast, telemetry):
         else:
             mode_code = "combined"
     else:
-        st.caption(f"Columbia Gas is a gas-only distribution utility. Telemetry represents Natural Gas Meter `{customer.get('gas_meter_id')}` in CCF.")
+        st.caption(f"Apex Gas is a gas-only distribution utility. Telemetry represents Natural Gas Meter `{customer.get('gas_meter_id')}` in CCF.")
         mode_code = "gas"
         
     # Dual-Axis Plotly Chart
@@ -1881,7 +1881,7 @@ def render_overview_subtab_c(customer, forecast, eligible_programs, copilot_back
 def render_overview_subtab_d(customer, forecast, eligible_programs):
     """Sub-tab d: Assistance and Budget Enrollment (Statutory Programs & Levelized Budgeting)"""
     st.markdown("### 🤝 1-Click Official Energy Assistance & Budgeting")
-    st.write("Official statutory programs for Apex Power (Indiana) and Columbia Gas (Ohio) evaluated in real-time.")
+    st.write("Official statutory programs for Apex Power (Indiana) and Apex Gas (Ohio) evaluated in real-time.")
     
     # Active Enrollment Banner if already enrolled
     if st.session_state.active_enrollment:
@@ -1974,7 +1974,7 @@ def render_executive_operations_section(customer, forecast):
         st.metric(
             label="Total Active AMI Meters Monitored",
             value="1,420,000",
-            delta="Apex Power + Columbia Gas"
+            delta="Apex Power + Apex Gas"
         )
     with kpi2:
         st.metric(
@@ -2005,7 +2005,7 @@ def render_executive_operations_section(customer, forecast):
         st.markdown("#### 🗺️ **Territory Variance Distribution**")
         df_territory = pd.DataFrame([
             {"Territory": "Apex Power & Gas", "Meters Monitored": 850000, "High Shock Flagged": 22400, "Deflection %": "34.1%", "EAP Grants Processed": "$2.8M"},
-            {"Territory": "Columbia Gas - Central Ohio", "Meters Monitored": 570000, "High Shock Flagged": 16050, "Deflection %": "30.5%", "PIPP Plus Enrollments": "4,120"}
+            {"Territory": "Apex Gas - Ohio", "Meters Monitored": 570000, "High Shock Flagged": 16050, "Deflection %": "30.5%", "PIPP Plus Enrollments": "4,120"}
         ])
         st.dataframe(df_territory, hide_index=True, use_container_width=True)
         
@@ -2173,7 +2173,7 @@ with layout_content_col:
 # -------------------------------------------------------------
 # Official Portal Footer
 # -------------------------------------------------------------
-footer_company = "Apex Power & Gas LLC" if is_apex else "Columbia Gas of Ohio, Inc."
+footer_company = "Apex Power & Gas LLC" if is_apex else "Apex Gas LLC"
 gas_emergency_phone = "1-800-634-3524" if is_apex else "1-800-344-4077"
 elec_emergency_phone = "1-800-264-7726 (1-800-2-POWER)" if is_apex else "N/A (Gas Distribution Territory)"
 service_territory = "Apex Dual-Fuel Territory" if is_apex else "Central & Northern Ohio"
@@ -2206,7 +2206,7 @@ st.markdown(f"""
                 <li><a href="#">Indiana EAP / LIHEAP Grants ($300-$650)</a></li>
                 <li><a href="#">Customer Hardship Fund (Crisis Shutoff Hold)</a></li>
                 <li><a href="#">Ohio PIPP Plus (5% Income Capped Gas)</a></li>
-                <li><a href="#">Columbia Gas WarmChoice Free Insulation</a></li>
+                <li><a href="#">Apex Gas WarmChoice Free Insulation</a></li>
                 <li><a href="#">Home Energy Assessment & Weatherization</a></li>
             </ul>
         </div>

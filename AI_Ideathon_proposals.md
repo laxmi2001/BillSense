@@ -1,6 +1,6 @@
 # Energy AI Ideathon: Proposal & Prototype Blueprint
 **Prepared for:** Energy AI Ideathon  
-**Target Operating Companies:** Columbia Gas (Gas Distribution) & Apex Power & Gas (Electric & Gas)  
+**Target Operating Companies:** Apex Gas (Gas Distribution) & Apex Power & Gas (Electric & Gas)  
 **Document Version:** 2.0  
 
 ---
@@ -72,7 +72,7 @@ A mobile-optimized **Multimodal Field Assistant** that combines Computer Vision 
 > **Tagline:** *"Predicting and preventing pipeline strikes before the excavator bucket ever touches the ground."*
 
 ### 1. Business Problem
-* **Third-Party Excavation Damage:** Contractors, municipal crews, and homeowners hitting underground gas distribution lines represent one of the single largest causes of gas leaks, fire hazards, and emergency service disruptions across Columbia Gas service territories (Ohio, Pennsylvania, Virginia, Kentucky, Maryland).
+* **Third-Party Excavation Damage:** Contractors, municipal crews, and homeowners hitting underground gas distribution lines represent one of the single largest causes of gas leaks, fire hazards, and emergency service disruptions across Apex Gas service territories (Ohio, Pennsylvania, Virginia, Kentucky, Maryland).
 * **Information Overload:** Utilities receive tens of thousands of "811 Call Before You Dig" locate tickets per month. Dispatching human locators or safety inspectors to oversee every single dig is cost-prohibitive, while relying purely on manual ticket reviews risks missing high-consequence excavation hazards.
 
 ### 2. Proposed AI Solution
@@ -240,7 +240,7 @@ A dedicated **Account Health & Payment Recovery Portal**:
 
 ### 1. Business Problem
 * **Account Takeover & Unauthorized Changes:** Cyber fraud targeting utility accounts has surged. Unauthorized actors change direct deposit / ACH banking information, divert paperless billing email notifications, or alter service addresses.
-* **Rampant Utility Impersonation Scams:** Scammers routinely call elderly and vulnerable Columbia Gas / Apex Power & Gas customers, claiming: *"Your gas will be shut off in 45 minutes unless you send $250 via Zelle, CashApp, or a prepaid Green Dot card."* Panic-stricken customers inundate call centers with frantic inquiries.
+* **Rampant Utility Impersonation Scams:** Scammers routinely call elderly and vulnerable Apex Gas / Apex Power & Gas customers, claiming: *"Your gas will be shut off in 45 minutes unless you send $250 via Zelle, CashApp, or a prepaid Green Dot card."* Panic-stricken customers inundate call centers with frantic inquiries.
 
 ### 2. Proposed AI Solution
 A transparent **Account Security Hub & Scam Verification Copilot**:
@@ -279,7 +279,7 @@ A transparent **Account Security Hub & Scam Verification Copilot**:
 * **Screen 2:** The "Not Me" Action:
   * User clicks "Not Me – Rollback". Modal instantly confirms: *"Bank account reverted to Chase ending in ...4102. Temporary security hold applied."*
 * **Screen 3:** ScamBuster Interactive Input:
-  * Demo user pastes a common scam text: *"Columbia Gas Urgent: Immediate shutoff scheduled today due to unpaid bill of $189. Call 800-555-0199 or pay via Zelle."*
+  * Demo user pastes a common scam text: *"Apex Gas Urgent: Immediate shutoff scheduled today due to unpaid bill of $189. Call 800-555-0199 or pay via Zelle."*
 * **Screen 4:** Instant AI Verification Result:
   * Big red shield: *"Confirmed Scam! Your actual Apex Energy balance is $0.00. No disconnection notice exists for your account. Apex Energy never demands instant payment via third-party transfer apps."*
 
@@ -290,7 +290,7 @@ A transparent **Account Security Hub & Scam Verification Copilot**:
 > **Tagline:** *"Eliminating the friction of moving with automated service transitions and real-time gas relight safety tracking."*
 
 ### 1. Business Problem
-* **Friction in Moving / Service Transfers:** Moving is one of the highest-friction moments in the customer lifecycle. For natural gas service (Columbia Gas), initiating service often requires an **in-home safety inspection and appliance relighting appointment**.
+* **Friction in Moving / Service Transfers:** Moving is one of the highest-friction moments in the customer lifecycle. For natural gas service (Apex Gas), initiating service often requires an **in-home safety inspection and appliance relighting appointment**.
 * **Wasted Truck Rolls & Missed Appointments:** Over 15–20% of gas turn-on appointments fail because the resident wasn't home, an adult 18+ was not present, pets were not secured, or basement access was blocked. Every failed truck roll costs the utility $120–$180.
 * **Landlord-Tenant Transition Headaches:** Moving between rented properties leads to confused bill responsibilities, overlapping accounts, and unrecorded meter reads.
 
@@ -298,7 +298,7 @@ A transparent **Account Security Hub & Scam Verification Copilot**:
 A dedicated **Move-In / Move-Out Tracking & Safety Concierge**:
 * **Visual Service Activation Stepper:** Similar to an order tracker (*Application Submitted ➔ Identity & Credit Verified ➔ Technician Appointment Booked ➔ Day-of-Service Live Tracking ➔ Gas Turned On & Certified*).
 * **AI Move-In Readiness Checklist:** The agent guides the customer through customized prep items:
-  * *"Columbia Gas Safety Rule: An adult age 18+ must be present inside the home."*
+  * *"Apex Gas Safety Rule: An adult age 18+ must be present inside the home."*
   * *"Basement water heater and furnace access must be clear of moving boxes."*
 * **Real-Time Technician ETA & Smart Reschedule:** Provides an accurate 30-minute arrival window on appointment day with a live map. If the moving truck is delayed, the customer can click to swap appointment slots with another neighbor on the technician's route.
 
@@ -333,7 +333,7 @@ A dedicated **Move-In / Move-Out Tracking & Safety Concierge**:
 * **Screen 2:** Interactive Safety Checklist:
   * Interactive checklist showing: "[X] Adult 18+ present", "[X] Pets secured", "[!] Basement access to furnace clear (Upload photo to verify)".
 * **Screen 3:** Live Technician Map:
-  * Shows technician "Dave (Columbia Gas Service Tech)" 2 stops away with an updated 20-minute arrival ETA.
+  * Shows technician "Dave (Apex Gas Service Tech)" 2 stops away with an updated 20-minute arrival ETA.
 * **Screen 4:** Dynamic Reschedule Widget:
   * Customer clicks: *"My movers are delayed until 2 PM."* AI immediately finds an open afternoon slot and re-routes the field tech without calling customer service.
 
@@ -351,7 +351,7 @@ A dedicated **Move-In / Move-Out Tracking & Safety Concierge**:
 ### 2. Proposed AI Solution
 A holistic **Home Safety & Neighborhood Operations Transparency Center**:
 * **Continuous Gas Flow Safety Monitor:** Utilizes smart meter (AMI) telemetry to spot non-stop gas flow patterns that deviate from normal cyclic furnace behavior. If continuous flow exceeds 18 hours, it alerts the customer with diagnostic steps (checking water heater overflow or space heaters) and offers an emergency priority safety dispatch.
-* **Neighborhood Pipeline Work Transparency Map:** Displays a live map of planned and active Columbia Gas / Apex Power & Gas infrastructure upgrades within a 1-mile radius:
+* **Neighborhood Pipeline Work Transparency Map:** Displays a live map of planned and active Apex Gas / Apex Power & Gas infrastructure upgrades within a 1-mile radius:
   * *"Active Project: Main modernization on Maple Ave. Your service will not be interrupted."*
 * **AI Computer Vision Meter Self-Read:** Customers can snap a photo of their gas or electric meter dials; an on-device OCR model reads the index dials instantly, verifies the reading against utility billing bounds, and eliminates estimated bill holds.
 
@@ -383,7 +383,7 @@ A holistic **Home Safety & Neighborhood Operations Transparency Center**:
 * **Screen 2:** Guided Diagnostic Assistant:
   * AI prompts: *"Do you smell gas? [Yes / No]. If NO, check if your water heater valve is stuck open. If YES, evacuate immediately and call 911."*
 * **Screen 3:** Neighborhood Pipeline Project Radar:
-  * Interactive map showing nearby Columbia Gas modernization projects, eliminating curiosity and concern about nearby utility trucks.
+  * Interactive map showing nearby Apex Gas modernization projects, eliminating curiosity and concern about nearby utility trucks.
 * **Screen 4:** Meter Photo Self-Read:
   * User uploads photo of gas meter dials. AI draws bounding boxes over each dial, transcribes reading *"0 4 8 2 1 MCF"*, and validates that the reading aligns with billing cycle parameters.
 
@@ -395,10 +395,10 @@ The matrix below evaluates all seven concepts across critical ideathon criteria 
 
 | # | Concept Name | Primary Business Pillar | Operating Company | Live Demo "Wow" Factor | Prototype Build Effort | Core Tech Stack | Primary Value Metric |
 | :---: | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| **1** | **FieldSense** | Field Operations & Safety | Columbia Gas & Apex Power & Gas | 🔥 **Exceptional** | 4 – 8 hrs | Streamlit, Vision LLM, RAG | Safety compliance, tribal knowledge retention |
-| **2** | **DigSafe AI** | Gas Pipeline Integrity | Columbia Gas | 🗺️ **High** | 4 – 6 hrs | Streamlit, Leaflet/Folium, XGBoost | Third-party strike prevention, capex avoidance |
-| **3** | **BillSense** | Customer Experience & Affordability | Columbia Gas & Apex Power & Gas | 💬 **High** | 3 – 5 hrs | Streamlit, Plotly, Time-series ML, LLM | Call center deflection, bill shock mitigation |
-| **4** | **AccountHealth Guardian** | Account Management & Collections | Columbia Gas & Apex Power & Gas | 💡 **High** | 3 – 5 hrs | Streamlit, Rules Engine, LLM Chat | Shutoff reduction, self-service payment cures |
-| **5** | **AccountShield & ScamBuster** | Cyber Security & Fraud Defense | Columbia Gas & Apex Power & Gas | 🛡️ **High** | 3 – 5 hrs | Streamlit, Event Log, LLM Verifier | Fraud deflection, scam verification |
-| **6** | **SmartConnect Moving Concierge** | Customer Onboarding & Field Logistics | Columbia Gas & Apex Power & Gas | 🚚 **Medium-High**| 4 – 6 hrs | Streamlit, Progress Stepper, Scheduler | Reduced missed appointments, seamless move-in |
-| **7** | **HomePulse Safety Hub** | Asset Safety & Public Transparency | Columbia Gas & Apex Power & Gas | 🔍 **High** | 4 – 6 hrs | Streamlit, AMI Time-Series, Vision OCR | Leak/anomaly detection, dispute elimination |
+| **1** | **FieldSense** | Field Operations & Safety | Apex Gas & Apex Power & Gas | 🔥 **Exceptional** | 4 – 8 hrs | Streamlit, Vision LLM, RAG | Safety compliance, tribal knowledge retention |
+| **2** | **DigSafe AI** | Gas Pipeline Integrity | Apex Gas | 🗺️ **High** | 4 – 6 hrs | Streamlit, Leaflet/Folium, XGBoost | Third-party strike prevention, capex avoidance |
+| **3** | **BillSense** | Customer Experience & Affordability | Apex Gas & Apex Power & Gas | 💬 **High** | 3 – 5 hrs | Streamlit, Plotly, Time-series ML, LLM | Call center deflection, bill shock mitigation |
+| **4** | **AccountHealth Guardian** | Account Management & Collections | Apex Gas & Apex Power & Gas | 💡 **High** | 3 – 5 hrs | Streamlit, Rules Engine, LLM Chat | Shutoff reduction, self-service payment cures |
+| **5** | **AccountShield & ScamBuster** | Cyber Security & Fraud Defense | Apex Gas & Apex Power & Gas | 🛡️ **High** | 3 – 5 hrs | Streamlit, Event Log, LLM Verifier | Fraud deflection, scam verification |
+| **6** | **SmartConnect Moving Concierge** | Customer Onboarding & Field Logistics | Apex Gas & Apex Power & Gas | 🚚 **Medium-High**| 4 – 6 hrs | Streamlit, Progress Stepper, Scheduler | Reduced missed appointments, seamless move-in |
+| **7** | **HomePulse Safety Hub** | Asset Safety & Public Transparency | Apex Gas & Apex Power & Gas | 🔍 **High** | 4 – 6 hrs | Streamlit, AMI Time-Series, Vision OCR | Leak/anomaly detection, dispute elimination |

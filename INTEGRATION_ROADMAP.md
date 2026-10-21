@@ -1,7 +1,7 @@
 # Apex Customer Intelligence Suite – Multi-Concept Integration Roadmap
 
 **Target Event:** Energy AI Ideathon  
-**Operating Companies:** Apex Power & Gas (Dual-Fuel) & Columbia Gas (Central/Northern Ohio)  
+**Operating Companies:** Apex Power & Gas (Dual-Fuel) & Apex Gas (Central/Northern Ohio)  
 **Document Status:** Active Implementation Blueprint  
 **Architecture Principle:** Strict Non-Invasive Extensibility (Zero Modification to Concept 3 Code)
 
@@ -28,7 +28,7 @@ These five concepts naturally coalesce into a unified **Apex 360 Customer Intell
 1. **Preservation of Concept 3:** Existing files (`app.py`, `src/assistance_engine.py`, `src/config.py`, `src/copilot.py`, `src/data_generator.py`, `src/forecaster.py`, `src/ui_components.py`, `src/weather_service.py`) will **remain 100% untouched**.
 2. **Independent Execution:** Running `streamlit run app.py` will continue to run the standalone Concept 3 application at all times without deviation.
 3. **Modular Subsystems:** Concepts 4–7 will be built as independent modules within `src/`, exposing clean rendering and calculation hooks.
-4. **Unified Platform Suite (`energy_suite.py`):** A master portal application that wraps all concepts into an authentic Apex Power & Gas/Columbia Gas enterprise header with shared persona state, responsive sub-navigation, and live theme locking.
+4. **Unified Platform Suite (`energy_suite.py`):** A master portal application that wraps all concepts into an authentic Apex Power & Gas/Apex Gas enterprise header with shared persona state, responsive sub-navigation, and live theme locking.
 
 ---
 
@@ -36,7 +36,7 @@ These five concepts naturally coalesce into a unified **Apex 360 Customer Intell
 
 ### Concept 4: Apex AccountHealth & Financial Guardian
 * **Business Pillar:** Collections, Delinquency Mitigation, Bad Debt Reduction & Shutoff Prevention.
-* **Target Personas:** Marcus Vance (Apex Power & Gas – past due $148.20, disconnect risk), Elena Rodriguez (Columbia Gas – past due $89.50).
+* **Target Personas:** Marcus Vance (Apex Power & Gas – past due $148.20, disconnect risk), Elena Rodriguez (Apex Gas – past due $89.50).
 * **Deliverable Module:** `src/account_health.py`
 * **Functional Scope:**
   - **Account Health Score Engine (0–100):** Weighted multi-factor algorithm factoring arrears balance, past-due aging, payment reliability history, and budget billing drift balance.
@@ -55,7 +55,7 @@ These five concepts naturally coalesce into a unified **Apex 360 Customer Intell
 
 ### Concept 5: Apex AccountShield & ScamBuster
 * **Business Pillar:** Cyber Security, Zero-Trust Identity & Utility Impersonation Defense.
-* **Target Personas:** Sarah Jenkins (Columbia Gas), Marcus Vance (Apex Power & Gas), and simulated vulnerable elderly customer archetypes.
+* **Target Personas:** Sarah Jenkins (Apex Gas), Marcus Vance (Apex Power & Gas), and simulated vulnerable elderly customer archetypes.
 * **Deliverable Module:** `src/account_shield.py`
 * **Functional Scope:**
   - **Live Account Activity & Audit Feed:** Chronological security timeline detailing account modifications (e.g., ACH direct debit banking changes, paperless email redirection, authorized contact edits, password resets).
@@ -73,7 +73,7 @@ These five concepts naturally coalesce into a unified **Apex 360 Customer Intell
 
 ### Concept 6: Apex SmartConnect & Moving Concierge
 * **Business Pillar:** Customer Onboarding, Turn-On Safety, Field Logistics & Truck Roll Efficiency.
-* **Target Personas:** New Resident Moving to Columbus, OH (Columbia Gas) or Gary, IN (Apex Power & Gas).
+* **Target Personas:** New Resident Moving to Columbus, OH (Apex Gas) or Gary, IN (Apex Power & Gas).
 * **Deliverable Module:** `src/moving_concierge.py`
 * **Functional Scope:**
   - **5-Stage Visual Service Activation Stepper:**
@@ -85,14 +85,14 @@ These five concepts naturally coalesce into a unified **Apex 360 Customer Intell
     - Simulated photo verification of furnace access with AI clearance confirmation.
     - Visual readiness progress bar: "85% Ready for Technician".
   - **Live Technician Tracking & Dynamic Route Reschedule:**
-    - Simulated territory map showing "Dave (Columbia Gas Service Technician)" 2 stops away with an updated 20-minute arrival ETA.
+    - Simulated territory map showing "Dave (Apex Gas Service Technician)" 2 stops away with an updated 20-minute arrival ETA.
     - Dynamic slot swap: If customer's moving truck is delayed, 1-click option to swap afternoon slots with a nearby neighbor on the technician's route without calling customer service.
 
 ---
 
 ### Concept 7: Apex HomePulse – Continuous Safety Anomaly & Infrastructure Hub
 * **Business Pillar:** Asset Safety, Life Safety Leak Detection & Neighborhood Infrastructure Transparency.
-* **Target Personas:** All residential smart-meter accounts across Apex Power & Gas and Columbia Gas.
+* **Target Personas:** All residential smart-meter accounts across Apex Power & Gas and Apex Gas.
 * **Deliverable Module:** `src/home_pulse.py`
 * **Functional Scope:**
   - **Continuous Gas Flow Safety Anomaly Detector:**
@@ -103,7 +103,7 @@ These five concepts naturally coalesce into a unified **Apex 360 Customer Intell
     - **IF YES (Emergency Protocol):** Full-screen red evacuation alert, guidance not to operate light switches or phones inside, direct 1-tap call to 24/7 gas emergency hotlines (1-800-634-3524 / 1-800-344-4077), and automatic priority field dispatch.
     - **IF NO (Appliance Malfunction Protocol):** Step-by-step diagnostic checklist for runaway space heaters or leaking water heater tanks with 1-click priority technician dispatch.
   - **Neighborhood Pipeline Work Transparency Radar:**
-    - Interactive map showing active and planned Columbia Gas / Apex Power & Gas gas main replacement and modernization projects within a 1-mile radius.
+    - Interactive map showing active and planned Apex Gas / Apex Power & Gas gas main replacement and modernization projects within a 1-mile radius.
     - Details: Project scope, contractor, schedule, and confirmation of zero customer service interruption to reduce community panic calls.
   - **AI Computer Vision Meter Dial OCR Self-Read:**
     - Simulated meter dial photo upload/selector with 4-dial and 5-dial index displays.
@@ -165,7 +165,7 @@ To ensure seamless multi-concept coherence:
 ### Phase 1: Shared State & Foundation Layer
 - [x] Create `src/suite_shared.py` providing shared data feeds, mock event logs, moving milestones, and leak telemetry.
 - [x] Ensure full backwards compatibility; verify `streamlit run app.py` continues to execute with zero warnings.
-- [x] Verified unit imports & data generators across Apex Power & Gas and Columbia Gas archetypes.
+- [x] Verified unit imports & data generators across Apex Power & Gas and Apex Gas archetypes.
 
 ### Phase 2: Concept 4 – AccountHealth & Financial Guardian
 - [x] Build `src/account_health.py`:
@@ -206,7 +206,7 @@ To ensure seamless multi-concept coherence:
 
 ### Phase 6: Unified Platform Suite & Final Validation
 - [x] Build `energy_suite.py` unifying Concepts 3, 4, 5, 6, and 7:
-  - [x] Unified executive header with Apex Energy / Apex Power & Gas / Columbia Gas branding.
+  - [x] Unified executive header with Apex Energy / Apex Power & Gas / Apex Gas branding.
   - [x] Global customer account switcher and weather scenario synchronization.
   - [x] Clean multi-concept navigation bar with instant responsiveness.
   - [x] Strict light theme lock, WCAG contrast compliance, and mobile responsive containers.

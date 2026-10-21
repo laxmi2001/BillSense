@@ -2,7 +2,7 @@
 ## 22-Hour Continuous Gas Flow Anomaly Detection, Guided Odor Triage, Infrastructure Transparency & AI Meter Dial OCR
 
 > **Competition / Review Track:** Energy AI Ideathon — Customer Safety, Grid Resiliency & Operational Excellence  
-> **Target Utilities:** Apex Power & Gas & Columbia Gas of Ohio (3.3M Customers)  
+> **Target Utilities:** Apex Power & Gas & Apex Gas (Ohio) (3.3M Customers)  
 > **System Classification:** Autonomous Natural Gas Safety Intelligence, Emergency Triage & Asset Transparency Engine  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Document Purpose:** Formal Evaluation Brief for Judges & Executive Leadership Panel
@@ -169,7 +169,7 @@ HomePulse adheres to federal and state utility mandates governing pipeline safet
 | **2. Technical Depth & Robustness** | **10 / 10** | High-performance Plotly interval bar charts, flatline noise-injection algorithms, dual-path state-driven triage trees, and 4-dial clockwork OCR plausibility logic. |
 | **3. Measurable ROI & Utility Economics** | **10 / 10** | Quantified **$4.39M annual enterprise impact** ($2.36M in avoided reread truck rolls + $922K in contact center call deflection + $1.1M in fuel waste recovery). |
 | **4. Operational Feasibility & Compliance** | **10 / 10** | 100% compliant with PHMSA Title 49 CFR Part 192, NFPA 54, IURC 170 IAC 5-1, and PUCO Chapter 4901:1-13 standards; direct enhancement of public safety. |
-| **5. Apex Energy Multi-Territory Readiness** | **10 / 10** | Seamlessly maps localized 24/7 hotlines, regulatory bodies, and emergency response teams for both Apex Power & Gas (Indiana) and Columbia Gas (Ohio). |
+| **5. Apex Energy Multi-Territory Readiness** | **10 / 10** | Seamlessly maps localized 24/7 hotlines, regulatory bodies, and emergency response teams for both Apex Power & Gas (Indiana) and Apex Gas (Ohio). |
 
 ---
 

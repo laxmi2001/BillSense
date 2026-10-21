@@ -2,7 +2,7 @@
 ## Frictionless Service Transfer, In-Home Relight Safety Compliance & Autonomous Dynamic Route Re-Scheduling
 
 > **Competition / Review Track:** Energy AI Ideathon — Customer Experience & Digital Utility Operations Transformation  
-> **Target Utilities:** Apex Power & Gas & Columbia Gas of Ohio  
+> **Target Utilities:** Apex Power & Gas & Apex Gas (Ohio)  
 > **System Classification:** Autonomous Mover Lifecycle Automation & Field Service Dispatch Optimization Engine  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Document Purpose:** Formal Evaluation Brief for Judges & Executive Leadership Panel
@@ -47,7 +47,7 @@ Move Request Filed ──▶ Vague 4-Hour Appointment Window ──▶ Moving Tr
 
 ```mermaid
 graph TD
-    A["Customer Relocation Request (Apex Power & Gas / Columbia Gas)"] --> B["SmartConnect™ Moving Concierge Core"]
+    A["Customer Relocation Request (Apex Power & Gas / Apex Gas)"] --> B["SmartConnect™ Moving Concierge Core"]
     
     B --> C["5-Stage Milestone State Engine"]
     C --> C1["Stage 1: Application Submitted"]
@@ -64,7 +64,7 @@ graph TD
     D4 --> D5["36-Inch Perimeter Clearance Validation"]
     
     B --> E["Workforce Management (WFM) & Telemetry Dispatch"]
-    E --> E1["GPS Fleet AVL Stream (Apex Gary / Columbia Gas Columbus)"]
+    E --> E1["GPS Fleet AVL Stream (Apex Gary / Apex Gas Columbus)"]
     E --> E2["Interactive Plotly Route Visualizer (Prior Stops, Current, Destination)"]
     E --> E3["Stops-Away & Minute-Precision ETA Engine"]
     
@@ -120,7 +120,7 @@ Apex SmartConnect™ Moving Concierge Interface
 └── Section 4: 🚐 Day-of-Service Live Technician ETA & Route Tracking (Right Column)
     ├── Technician Dispatch Card (Dave Miller, Certified Gas Specialist, Van #CG-4180 / #TRK-408)
     ├── Real-Time ETA Display (~20 Minutes / 2 Stops Away)
-    ├── Interactive Plotly Route Telemetry Map (Apex Gary, IN vs. Columbia Gas Columbus)
+    ├── Interactive Plotly Route Telemetry Map (Apex Gary, IN vs. Apex Gas Columbus)
     │   ├── Completed Prior Stops (Green)
     │   ├── Field Technician Real-Time Location (Amber)
     │   └── Customer Residence Destination (Red Star)
@@ -171,8 +171,8 @@ SmartConnect is strictly designed to fulfill all statutory requirements across A
 | **2. Technical Depth & Architecture** | **10 / 10** | Fully working interactive Streamlit application with dual-territory Plotly geospatial mapping (Gary, IN & Columbus, OH), multi-stage state machines, and pre-instantiated callback lifecycle stability. |
 | **3. Measurable ROI & Utility Economics** | **10 / 10** | Quantified **$4.00M annual bottom-line benefit** ($2.63M in avoided dry runs + $1.37M in contact center deflection) modeled on 180,000 annual moves. |
 | **4. Operational Feasibility & Safety** | **10 / 10** | 100% compliant with NFPA 54, OSHA 1910.36, Title 49 CFR Part 192, and state utility commission regulations; directly enhances field technician physical safety and access. |
-| **5. Cross-Operating Company Scalability** | **10 / 10** | Seamlessly adapts between dual-fuel electric/gas territory (Apex Power & Gas) and single-commodity gas distribution territory (Columbia Gas of Ohio) with dynamic geospatial routing. |
+| **5. Cross-Operating Company Scalability** | **10 / 10** | Seamlessly adapts between dual-fuel electric/gas territory (Apex Power & Gas) and single-commodity gas distribution territory (Apex Gas (Ohio)) with dynamic geospatial routing. |
 
 ---
 
-*Apex SmartConnect™ Moving Concierge • Operating under Columbia Gas & Apex Power & Gas In-Home Safety Inspection Protocol • Apex Customer Intelligence Suite v2.3.0*
+*Apex SmartConnect™ Moving Concierge • Operating under Apex Gas & Apex Power & Gas In-Home Safety Inspection Protocol • Apex Customer Intelligence Suite v2.3.0*

@@ -2,7 +2,7 @@
 
 > **Official Module Guide: Concept 7 – Continuous AMI Leak Detection, Emergency Odor Triage, GIS Radar & Meter OCR**  
 > **Prepared for:** Energy AI Ideathon Technical Review & Internal Reference  
-> **Territories:** Apex Power & Gas & Columbia Gas of Ohio  
+> **Territories:** Apex Power & Gas & Apex Gas (Ohio)  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Source Files:** [`src/home_pulse.py`](src/home_pulse.py) • [`src/suite_shared.py`](src/suite_shared.py) • [`app.py`](app.py)
 

@@ -33,7 +33,7 @@ def generate_smart_builtin_response(
     degrees-days, and assistance options with zero external API dependencies.
     """
     company_key = customer["company"]
-    company_name = "Apex Power & Gas" if company_key == "APEX" else "Columbia Gas of Ohio"
+    company_name = "Apex Power & Gas" if company_key == "APEX" else "Apex Gas"
     fuel_name = "natural gas heating" if "Gas" in customer["fuel_type"] else "electric cooling"
     
     q_lower = query.lower()

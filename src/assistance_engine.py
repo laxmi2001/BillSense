@@ -132,17 +132,17 @@ def evaluate_assistance_eligibility(customer: Dict[str, Any], forecast: Dict[str
         })
 
     # ----------------------------------------------------
-    # Columbia Gas of Ohio Programs
+    # Apex Gas Programs
     # ----------------------------------------------------
     else:
-        # 1. Columbia Gas Budget Payment Plan (Universal)
+        # 1. Apex Gas Budget Payment Plan (Universal)
         budget_installment = round(baseline_bill * 1.04, 2)
         immediate_savings = round(projected_bill - budget_installment, 2)
         results.append({
-            "id": "columbia_budget_plan",
-            "name": "Columbia Gas Budget Payment Plan",
+            "id": "apex_gas_budget_plan",
+            "name": "Apex Gas Budget Payment Plan",
             "type": "Budgeting",
-            "target_service": f"Columbia Gas Service Agreement ({customer.get('gas_sa_id', 'SA-GAS')})",
+            "target_service": f"Apex Gas Service Agreement ({customer.get('gas_sa_id', 'SA-GAS')})",
             "is_eligible": True,
             "badge": "Universal Pre-Approved",
             "badge_color": "#10B981",
@@ -150,7 +150,7 @@ def evaluate_assistance_eligibility(customer: Dict[str, Any], forecast: Dict[str
             "relief_amount": immediate_savings,
             "monthly_commitment": budget_installment,
             "description": "Averages your estimated annual natural gas usage into 12 equal monthly installments, shielding you from seasonal cold snaps.",
-            "statutory_rule": "Open to all residential Columbia Gas customers.",
+            "statutory_rule": "Open to all residential Apex Gas customers.",
             "action_label": "Enroll in Budget Plan (1-Click)",
             "key_benefits": [
                 f"Eliminates the ${projected_bill:.2f} winter peak in favor of ${budget_installment:.2f}/mo.",
@@ -169,7 +169,7 @@ def evaluate_assistance_eligibility(customer: Dict[str, Any], forecast: Dict[str
             "id": "ohio_pipp_plus",
             "name": "Ohio PIPP Plus (PUCO Regulated)",
             "type": "Statutory Income-Capped Plan",
-            "target_service": f"Columbia Gas Service Agreement ({customer.get('gas_sa_id', 'SA-GAS')})",
+            "target_service": f"Apex Gas Service Agreement ({customer.get('gas_sa_id', 'SA-GAS')})",
             "is_eligible": is_pipp_eligible,
             "badge": "⭐ Recommended Program" if is_pipp_eligible else "Income Exceeded (>175% FPL)",
             "badge_color": "#10B981" if is_pipp_eligible else "#6B7280",
@@ -193,14 +193,14 @@ def evaluate_assistance_eligibility(customer: Dict[str, Any], forecast: Dict[str
             "id": "ohio_heap",
             "name": "Ohio HEAP & Emergency Winter Crisis Grant",
             "type": "Direct Government Grant",
-            "target_service": f"Columbia Gas Heating Contract ({customer.get('gas_sa_id', 'SA-GAS')})",
+            "target_service": f"Apex Gas Heating Contract ({customer.get('gas_sa_id', 'SA-GAS')})",
             "is_eligible": is_heap_eligible,
             "badge": "State Heating Grant" if is_heap_eligible else "Income Exceeded",
             "badge_color": "#10B981" if is_heap_eligible else "#6B7280",
             "headline": f"${heap_grant:.0f} Direct Account Credit",
             "relief_amount": heap_grant if is_heap_eligible else 0.0,
             "monthly_commitment": 0.0,
-            "description": "State of Ohio Department of Development HEAP program providing non-repayable energy credits directly to Columbia Gas accounts.",
+            "description": "State of Ohio Department of Development HEAP program providing non-repayable energy credits directly to Apex Gas accounts.",
             "statutory_rule": "Income at or below 175% FPL.",
             "action_label": "Pre-Authorize HEAP Transfer",
             "key_benefits": [
@@ -210,11 +210,11 @@ def evaluate_assistance_eligibility(customer: Dict[str, Any], forecast: Dict[str
             ]
         })
         
-        # 4. Columbia Gas WarmChoice Weatherization
+        # 4. Apex WarmChoice Weatherization
         is_warmchoice_eligible = (fpl_pct <= 200.0)
         results.append({
-            "id": "columbia_warmchoice",
-            "name": "Columbia Gas WarmChoice® Weatherization",
+            "id": "apex_warmchoice",
+            "name": "Apex WarmChoice® Weatherization",
             "type": "Energy Efficiency Capital Grant",
             "target_service": "Home Weatherization & Furnace Equipment Grant",
             "is_eligible": is_warmchoice_eligible,
@@ -223,7 +223,7 @@ def evaluate_assistance_eligibility(customer: Dict[str, Any], forecast: Dict[str
             "headline": "Free Attic Insulation, Air Sealing & Furnace Tune-Up",
             "relief_amount": 320.0,  # Estimated annual savings
             "monthly_commitment": 0.0,
-            "description": "Full home energy audit and weatherization improvements provided at zero cost by licensed Columbia Gas contractor partners.",
+            "description": "Full home energy audit and weatherization improvements provided at zero cost by licensed Apex Gas contractor partners.",
             "statutory_rule": "Available to homeowner and tenant households at or below 200% FPL.",
             "action_label": "Schedule Free WarmChoice Inspection",
             "key_benefits": [
@@ -241,7 +241,7 @@ def simulate_enrollment(customer: Dict[str, Any], forecast: Dict[str, Any], prog
     and updated account financial parameters.
     """
     company_key = customer["company"]
-    company_name = "Apex Power & Gas" if company_key == "APEX" else "Columbia Gas of Ohio"
+    company_name = "Apex Power & Gas" if company_key == "APEX" else "Apex Gas"
     
     programs = evaluate_assistance_eligibility(customer, forecast)
     selected_prog = next((p for p in programs if p["id"] == program_id), programs[0])

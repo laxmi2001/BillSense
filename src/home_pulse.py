@@ -14,6 +14,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 from src.config import COLORS
 from src.data_generator import generate_customer_ami_telemetry
@@ -32,73 +33,98 @@ def create_continuous_flow_chart(
     has_anomaly: bool = True
 ) -> go.Figure:
     """
-    Renders comparative hourly gas consumption chart:
-    Normal Diurnal Cyclical usage vs. Continuous Uninterrupted Gas Burn (22 hours).
+    Renders side-by-side comparative 24-hour gas flow chart (Idea 2 & 3 integration):
+    Yesterday (Healthy on/off diurnal cycles dipping to zero rest) vs.
+    Today (22-hour continuous non-stop burn without rest).
     """
-    # Generate 90-day base telemetry
-    telemetry = generate_customer_ami_telemetry(customer, scenario_id="polar_vortex")
-    df_hourly = telemetry["hourly_df"].iloc[-72:].copy().reset_index(drop=True) # Last 72 hours
+    hours_24 = [f"{h:02d}:00" for h in range(24)]
     
-    vol_col = "gas_usage_ccf" if "gas_usage_ccf" in df_hourly.columns else "gas_volume"
-    
+    # Yesterday: Realistic healthy on/off heating cycles dipping to zero rest
+    yest_flow = []
+    for h in range(24):
+        if h in [0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 21, 22]:
+            yest_flow.append(round(0.36 + 0.12 * np.sin(h / 3.0), 2))
+        else:
+            yest_flow.append(0.0) # Rest periods at zero flow
+            
+    # Today: Either 22-hour continuous flatline burn or normal cycling
+    today_flow = []
     if has_anomaly:
-        df_hourly = inject_continuous_flow_anomaly(df_hourly, duration_hours=22, continuous_rate_ccf=0.38)
+        for h in range(24):
+            if h < 2:
+                today_flow.append(0.0 if h == 1 else 0.32)
+            else:
+                today_flow.append(round(0.38 + np.random.normal(0, 0.012), 2))
     else:
-        df_hourly["is_continuous_anomaly"] = False
+        for h in range(24):
+            if h in [0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 21, 22]:
+                today_flow.append(round(0.34 + 0.11 * np.sin(h / 3.0), 2))
+            else:
+                today_flow.append(0.0)
 
-    fig = go.Figure()
+    # Subplot titles
+    yest_title = "<b>Yesterday (Healthy Baseline)</b><br><span style='font-size:11px; color:#059669;'>✓ 12.0 Hours Resting at Zero Flow</span>"
+    if has_anomaly:
+        today_title = "<b>Today (Safety Alert Active)</b><br><span style='font-size:11px; color:#DC2626;'>🚨 0 Minutes Rest • 22h Non-Stop Burn</span>"
+    else:
+        today_title = "<b>Today (Normal Cycling)</b><br><span style='font-size:11px; color:#059669;'>✓ Standard On/Off Cooldown Cycles</span>"
 
-    # Normal cyclical usage
-    normal_mask = ~df_hourly["is_continuous_anomaly"]
-    if normal_mask.any():
-        fig.add_trace(go.Bar(
-            x=df_hourly.loc[normal_mask, "timestamp"],
-            y=df_hourly.loc[normal_mask, vol_col],
-            name="Normal Cyclic Gas Usage (Furnace)",
-            marker=dict(color="#005A9C"),
-            opacity=0.8,
-            hovertemplate="<b>%{x}</b><br>Normal Flow: <b>%{y:.2f} CCF</b><extra></extra>"
-        ))
+    fig = make_subplots(
+        rows=1, cols=2,
+        subplot_titles=(yest_title, today_title),
+        horizontal_spacing=0.10
+    )
 
-    # Continuous flatline anomaly usage
-    anomaly_mask = df_hourly["is_continuous_anomaly"]
-    if anomaly_mask.any():
-        fig.add_trace(go.Bar(
-            x=df_hourly.loc[anomaly_mask, "timestamp"],
-            y=df_hourly.loc[anomaly_mask, vol_col],
-            name="⚠️ Continuous Flow Anomaly (22 Hours)",
-            marker=dict(color="#DC2626"),
-            opacity=0.9,
-            hovertemplate="<b>%{x}</b><br>⚠️ Continuous Non-Stop Burn: <b>%{y:.2f} CCF</b><extra></extra>"
-        ))
+    # Left: Yesterday
+    fig.add_trace(
+        go.Bar(
+            x=hours_24,
+            y=yest_flow,
+            name="Normal On/Off",
+            marker_color=["#0284C7" if v > 0 else "#10B981" for v in yest_flow],
+            hovertemplate="Yesterday %{x}<br>Flow: <b>%{y:.2f} CCF/h</b><extra></extra>",
+            showlegend=False
+        ),
+        row=1, col=1
+    )
 
-        # Horizontal warning benchmark line
-        avg_leak = df_hourly.loc[anomaly_mask, vol_col].mean()
+    # Right: Today
+    if has_anomaly:
+        today_colors = ["#0284C7" if i == 0 and v > 0 else ("#10B981" if v == 0 else "#DC2626") for i, v in enumerate(today_flow)]
+    else:
+        today_colors = ["#0284C7" if v > 0 else "#10B981" for v in today_flow]
+
+    fig.add_trace(
+        go.Bar(
+            x=hours_24,
+            y=today_flow,
+            name="Today Flow",
+            marker_color=today_colors,
+            hovertemplate="Today %{x}<br>Flow: <b>%{y:.2f} CCF/h</b><extra></extra>",
+            showlegend=False
+        ),
+        row=1, col=2
+    )
+
+    if has_anomaly:
         fig.add_hline(
-            y=avg_leak,
+            y=0.38,
             line_dash="dash",
             line_color="#B91C1C",
-            annotation_text=f"Continuous Burn Baseline (~{avg_leak:.2f} CCF/hr)",
+            annotation_text="Continuous Burn Baseline (~0.38 CCF/h)",
             annotation_position="top left",
-            annotation_font=dict(color="#B91C1C", size=11)
+            annotation_font=dict(color="#B91C1C", size=9.5),
+            row=1, col=2
         )
 
     fig.update_layout(
-        height=300,
-        margin=dict(l=40, r=30, t=30, b=40),
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="left",
-            x=0,
-            font=dict(size=11)
-        ),
-        xaxis=dict(title=None, showgrid=False, tickformat="%b %d %I %p"),
-        yaxis=dict(title="Gas Volume (CCF / Hour)", showgrid=True, gridcolor="#E2E8F0"),
+        height=240,
+        margin=dict(l=35, r=20, t=55, b=25),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)"
     )
+    fig.update_xaxes(tickmode="array", tickvals=["00:00", "06:00", "12:00", "18:00", "23:00"], showgrid=False)
+    fig.update_yaxes(title_text="Gas Flow (CCF/h)", gridcolor="#E2E8F0", showgrid=True, range=[0, 0.65])
     return fig
 
 
@@ -110,7 +136,7 @@ def render_home_pulse_tab(customer: Dict[str, Any], is_dual_fuel: bool = True) -
     """
     Renders the complete Concept 7: HomePulse Continuous Safety Hub view.
     """
-    comp_name = "Apex Power & Gas" if is_dual_fuel else "Columbia Gas of Ohio"
+    comp_name = "Apex Power & Gas" if is_dual_fuel else "Apex Gas"
     gas_hotline = "1-800-634-3524" if is_dual_fuel else "1-800-344-4077"
     
     # State values
@@ -161,13 +187,136 @@ def render_home_pulse_tab(customer: Dict[str, Any], is_dual_fuel: bool = True) -
     col_chart, col_triage = st.columns([7, 5])
     
     with col_chart:
-        st.markdown("#### 📈 **72-Hour Smart Meter Gas Flow Analysis**")
-        st.caption("AMI hourly intervals showing transition from healthy on/off cycling to abnormal continuous burn.")
+        st.markdown("#### 📈 **24-Hour Comparative Flow & Rest Analysis**")
+        st.caption("Side-by-side smart meter gas telemetry comparing normal cyclical rest intervals against continuous burn.")
         
+        # 1. Plain-English Safety KPI Summary Pills (Idea 3)
+        if leak_active:
+            st.markdown("""
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:12px;">
+                <div style="background:#FEF2F2; border:1.5px solid #FCA5A5; border-radius:8px; padding:10px 12px; text-align:center;">
+                    <div style="font-size:11px; font-weight:700; color:#991B1B; text-transform:uppercase;">Appliance Rest Time</div>
+                    <div style="font-size:18px; font-weight:800; color:#DC2626; margin:2px 0;">0 Minutes</div>
+                    <div style="font-size:10.5px; color:#7F1D1D;">Normal: 12–16 hrs/day</div>
+                </div>
+                <div style="background:#FFFBEB; border:1.5px solid #FCD34D; border-radius:8px; padding:10px 12px; text-align:center;">
+                    <div style="font-size:11px; font-weight:700; color:#92400E; text-transform:uppercase;">Continuous Burn Rate</div>
+                    <div style="font-size:18px; font-weight:800; color:#B45309; margin:2px 0;">Low Flame (~0.38)</div>
+                    <div style="font-size:10.5px; color:#78350F;">~1 burner left active</div>
+                </div>
+                <div style="background:#FEF2F2; border:1.5px solid #FCA5A5; border-radius:8px; padding:10px 12px; text-align:center;">
+                    <div style="font-size:11px; font-weight:700; color:#991B1B; text-transform:uppercase;">Estimated Fuel Waste</div>
+                    <div style="font-size:18px; font-weight:800; color:#DC2626; margin:2px 0;">+$18.40 / Day</div>
+                    <div style="font-size:10.5px; color:#7F1D1D;">Accumulating bill shock</div>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+        else:
+            st.markdown("""
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:12px;">
+                <div style="background:#F0FDF4; border:1.5px solid #86EFAC; border-radius:8px; padding:10px 12px; text-align:center;">
+                    <div style="font-size:11px; font-weight:700; color:#166534; text-transform:uppercase;">Appliance Rest Time</div>
+                    <div style="font-size:18px; font-weight:800; color:#15803D; margin:2px 0;">14.5 Hours</div>
+                    <div style="font-size:10.5px; color:#14532D;">✓ Optimal Zero-Flow Rest</div>
+                </div>
+                <div style="background:#F0FDF4; border:1.5px solid #86EFAC; border-radius:8px; padding:10px 12px; text-align:center;">
+                    <div style="font-size:11px; font-weight:700; color:#166534; text-transform:uppercase;">Cycling Pattern</div>
+                    <div style="font-size:18px; font-weight:800; color:#15803D; margin:2px 0;">Normal Cycles</div>
+                    <div style="font-size:10.5px; color:#14532D;">✓ On/Off Cooldowns Active</div>
+                </div>
+                <div style="background:#F0FDF4; border:1.5px solid #86EFAC; border-radius:8px; padding:10px 12px; text-align:center;">
+                    <div style="font-size:11px; font-weight:700; color:#166534; text-transform:uppercase;">Fuel Waste</div>
+                    <div style="font-size:18px; font-weight:800; color:#15803D; margin:2px 0;">$0.00 Waste</div>
+                    <div style="font-size:10.5px; color:#14532D;">✓ Efficient Heat Retention</div>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        # 2. 24-Hour Visual Activity Ribbon (Idea 3)
+        if leak_active:
+            ribbon_blocks = []
+            ribbon_blocks.append('<div style="background:#0284C7; border-radius:3px; height:20px;" title="Hour 00:00: Normal Heating"></div>')
+            ribbon_blocks.append('<div style="background:#10B981; border-radius:3px; height:20px;" title="Hour 01:00: Cooldown Resting (0 Flow)"></div>')
+            for h in range(2, 24):
+                ribbon_blocks.append(f'<div style="background:#DC2626; border-radius:3px; height:20px;" title="Hour {h:02d}:00: ⚠️ Continuous Burn (~0.38 CCF/h)"></div>')
+            blocks_html = "".join(ribbon_blocks)
+            
+            st.markdown(f"""
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px; margin-top:8px; margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:11px; font-weight:700; color:#334155;">TODAY 24-HOUR ACTIVITY RIBBON:</span>
+                    <span style="font-size:10.5px; font-weight:800; color:#DC2626;">🚨 22 CONSECUTIVE WARNING BLOCKS</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(24, 1fr); gap:3px;">
+                    {blocks_html}
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#94A3B8; margin-top:4px;">
+                    <span>Yesterday 2 PM</span>
+                    <span>Yesterday 8 PM</span>
+                    <span>Today 2 AM</span>
+                    <span>Today 8 AM</span>
+                    <span style="font-weight:700; color:#DC2626;">Now</span>
+                </div>
+                <div style="display:flex; justify-content:center; gap:14px; font-size:10.5px; margin-top:6px; padding-top:6px; border-top:1px solid #F1F5F9; color:#475569;">
+                    <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; background:#10B981; border-radius:2px; display:inline-block;"></span> Resting at 0 (Safe)</span>
+                    <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; background:#0284C7; border-radius:2px; display:inline-block;"></span> Heating Cycle (Normal)</span>
+                    <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; background:#DC2626; border-radius:2px; display:inline-block;"></span> ⚠️ Runaway Non-Stop Flow</span>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+        else:
+            ribbon_blocks = []
+            for h in range(24):
+                if h in [0, 1, 4, 5, 8, 9, 12, 13, 16, 17, 21, 22]:
+                    ribbon_blocks.append(f'<div style="background:#0284C7; border-radius:3px; height:20px;" title="Hour {h:02d}:00: Normal Heating"></div>')
+                else:
+                    ribbon_blocks.append(f'<div style="background:#10B981; border-radius:3px; height:20px;" title="Hour {h:02d}:00: Cooldown Resting (0 Flow)"></div>')
+            blocks_html = "".join(ribbon_blocks)
+            
+            st.markdown(f"""
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px; margin-top:8px; margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:11px; font-weight:700; color:#334155;">TODAY 24-HOUR ACTIVITY RIBBON:</span>
+                    <span style="font-size:10.5px; font-weight:800; color:#15803D;">✓ ALL 24 HOURS IN HEALTHY RHYTHM</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(24, 1fr); gap:3px;">
+                    {blocks_html}
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#94A3B8; margin-top:4px;">
+                    <span>12:00 AM</span>
+                    <span>06:00 AM</span>
+                    <span>12:00 PM</span>
+                    <span>06:00 PM</span>
+                    <span style="font-weight:700; color:#15803D;">Now</span>
+                </div>
+                <div style="display:flex; justify-content:center; gap:14px; font-size:10.5px; margin-top:6px; padding-top:6px; border-top:1px solid #F1F5F9; color:#475569;">
+                    <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; background:#10B981; border-radius:2px; display:inline-block;"></span> Resting at 0 (Safe)</span>
+                    <span style="display:flex; align-items:center; gap:4px;"><span style="width:8px; height:8px; background:#0284C7; border-radius:2px; display:inline-block;"></span> Heating Cycle (Normal)</span>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+
+        # 3. Educational Context Cards
+        st.markdown("""
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:12px;">
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:8px 12px; font-size:11px; color:#334155;">
+                <b style="color:#059669;">✓ Why Healthy Gas Dips to Zero:</b><br>
+                When indoor rooms reach thermostat temperature, the gas valve shuts completely (0 flow) until cooling down.
+            </div>
+            <div style="background:#FEF2F2; border:1px solid #FECACA; border-radius:8px; padding:8px 12px; font-size:11px; color:#7F1D1D;">
+                <b style="color:#DC2626;">⚠️ Why Flatline Is an Alert:</b><br>
+                22 hours without rest indicates continuous fuel escape (stuck water heater valve, space heater, or line micro-leak).
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        # 4. Optional Deep Dive Expander: Side-by-Side Hourly Comparison Graph (Idea 2)
         fig_flow = create_continuous_flow_chart(customer, has_anomaly=leak_active)
-        st.plotly_chart(fig_flow, use_container_width=True, config={"displayModeBar": False})
+        with st.expander("📊 View Hourly Gas Flow Graph (Yesterday vs. Today Comparison)", expanded=False):
+            st.caption("Visualizes 24-hour smart meter intervals comparing normal cyclical rest intervals against continuous non-stop burn.")
+            st.plotly_chart(fig_flow, use_container_width=True, config={"displayModeBar": False})
         
-        # Toggle anomaly button for demo presentations
+        # 5. Toggle anomaly button for demo presentations
         if leak_active:
             if st.button("↺ Reset Demo: Simulate Normal Flow", key="btn_reset_leak", use_container_width=True):
                 st.session_state["c7_continuous_leak_active"] = False

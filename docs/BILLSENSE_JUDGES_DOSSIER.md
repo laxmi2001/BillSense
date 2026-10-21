@@ -2,7 +2,7 @@
 ## AI-Powered Mid-Cycle Energy Intelligence & Autonomous Proactive Assistance
 
 > **Competition / Review Track:** Energy AI Ideathon — Customer Experience & Operational Transformation  
-> **Target Utilities:** Apex Power & Gas & Columbia Gas of Ohio  
+> **Target Utilities:** Apex Power & Gas & Apex Gas (Ohio)  
 > **System Classification:** Real-Time AMI Telemetry Forecasting & Statutory Relief Matching Engine  
 > **Version:** 2.3.0 (Production-Verified)  
 > **Document Purpose:** Formal Evaluation Brief for Judges & Executive Leadership Panel
@@ -94,11 +94,11 @@ This allows the system to inform the customer precisely: *"Weather accounts for 
 
 ---
 
-## 🗺️ Dual-Commodity Operating Alignment: Apex Power & Gas & Columbia Gas
+## 🗺️ Dual-Commodity Operating Alignment: Apex Power & Gas & Apex Gas
 
 BillSense is built directly upon the real-world operating tariffs and regulatory structures of Apex Energy’s two operating territories:
 
-| Parameter | Apex Power & Gas | Columbia Gas of Ohio |
+| Parameter | Apex Power & Gas | Apex Gas (Ohio) |
 | :--- | :--- | :--- |
 | **Operating Model** | **Dual-Fuel Integrated Utility** | **Single-Commodity Natural Gas Distribution** |
 | **Commodity Streams** | Natural Gas (Therms) + Electric Power (kWh) | Natural Gas Distribution Only (CCF) |

@@ -1,7 +1,7 @@
 """
 Customer Intelligence & Safety Platform (Executive Suite)
 Energy Customer Intelligence Platform Prototype
-Operating Companies: Apex Power & Gas (Dual-Fuel) & Columbia Gas (Ohio)
+Operating Companies: Apex Power & Gas (Dual-Fuel) & Apex Gas (Ohio)
 
 Unified platform executive runner presenting Concepts 3, 4, 5, 6, and 7.
 """
@@ -58,7 +58,7 @@ st.markdown("""
 # -------------------------------------------------------------
 st.markdown("""
 <div style="background-color:#002D54; color:#FFFFFF; padding:8px 22px; font-size:13px; font-weight:600; display:flex; justify-content:space-between; align-items:center; border-radius:6px; margin-bottom:12px;">
-    <span>⚡ <b>Customer Intelligence & Safety Suite</b> • Serving Apex Power & Gas (Indiana) & Columbia Gas (Ohio)</span>
+    <span>⚡ <b>Customer Intelligence & Safety Suite</b> • Serving Apex Power & Gas (Indiana) & Apex Gas (Ohio)</span>
     <span>🚨 <b>24/7 Gas Emergency:</b> 1-800-634-3524 (IN) | 1-800-344-4077 (OH) &nbsp;|&nbsp; <b>Call 811</b> Before You Dig</span>
 </div>
 """, unsafe_allow_html=True)
@@ -101,7 +101,7 @@ is_apex = (customer["company"] == "APEX")
 st.markdown(f"""
 <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:10px 16px; margin:10px 0 16px 0; display:flex; flex-wrap:wrap; gap:22px; font-size:13px;">
     <div><b>Customer:</b> <span style="color:#004B87;">{customer['name']}</span></div>
-    <div><b>Operating Territory:</b> <span>{'Apex Dual-Fuel (Apex Power & Gas)' if is_apex else 'Central Ohio (Columbia Gas)'}</span></div>
+    <div><b>Operating Territory:</b> <span>{'Apex Dual-Fuel (Apex Power & Gas)' if is_apex else 'Apex Natural Gas (Ohio)'}</span></div>
     <div><b>Service Address:</b> <span>{customer['city']} {customer['zip']}</span></div>
     <div><b>Past-Due Balance:</b> <span style="color:{'#DC2626' if customer['past_due'] > 0 else '#059669'}; font-weight:700;">${customer['past_due']:.2f}</span></div>
     <div><b>Household Income:</b> <span>${customer['annual_income']:,}/yr (Size: {customer['household_size']})</span></div>
@@ -174,7 +174,7 @@ with s_tab6:
     
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        st.metric("Total Meters Monitored", "1,420,000", "Apex Power & Columbia Gas")
+        st.metric("Total Meters Monitored", "1,420,000", "Apex Power & Apex Gas")
     with k2:
         st.metric("Inbound Call Deflection", "32.4%", "12,450 Calls Deflected")
     with k3:
@@ -223,4 +223,4 @@ with s_tab6:
 # Footer
 # -------------------------------------------------------------
 st.markdown("---")
-st.caption("Customer Intelligence & Safety Platform • Operating Companies: Apex Power & Columbia Gas.")
+st.caption("Customer Intelligence & Safety Platform • Operating Companies: Apex Power & Apex Gas.")

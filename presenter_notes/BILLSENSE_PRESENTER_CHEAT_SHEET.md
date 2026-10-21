@@ -110,12 +110,12 @@ Follow this exact sequence while presenting your screen.
 
 ### Step 7: The Solution – Statutory Relief & Ohio PIPP Plus (Sub-Tab 4)
 * **What to do on screen:**
-  1. Switch top account to **🟢 Sarah Jenkins | #COL-449182 (Columbia Gas of Ohio)**.
+  1. Switch top account to **🟢 Sarah Jenkins | #COL-449182 (Apex Gas (Ohio))**.
   2. Click **Sub-Tab 4: 🤝 Assistance & Budget Enrollment**.
   3. Point out the **Ohio PIPP Plus Relief Card** and click **"Enroll in Ohio PIPP Plus"**.
   4. *Watch the balloons celebrate enrollment and the Moratorium Certificate appear.*
 * **What to say:**
-  > *"Now look at Sarah Jenkins in Columbus, Ohio. Sarah is a low-income customer earning $15,600 a year. Notice how the system automatically adapts to Columbia Gas of Ohio under PUCO regulations.  
+  > *"Now look at Sarah Jenkins in Columbus, Ohio. Sarah is a low-income customer earning $15,600 a year. Notice how the system automatically adapts to Apex Gas (Ohio) under PUCO regulations.  
   > Instead of sending Sarah a threatening collection notice, BillSense pre-qualifies her for **Ohio PIPP Plus**. It caps her gas bill at exactly 5% of her monthly income—reducing her bill from $185 to just **$65 a month**, while freezing her past-due debt and issuing an instant statutory disconnection moratorium certificate.  
   > We solved the bill shock, captured state assistance, and protected a vulnerable family—with zero call center friction."*
 
