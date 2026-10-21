@@ -968,6 +968,8 @@ st.markdown("""
 # -------------------------------------------------------------
 if "active_enrollment" not in st.session_state:
     st.session_state.active_enrollment = None
+if "active_rebate_claim" not in st.session_state:
+    st.session_state.active_rebate_claim = None
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 if "custom_customers" not in st.session_state:
@@ -1637,20 +1639,52 @@ with tab4:
     st.write("Official statutory programs for Apex Power (Indiana) and Apex Gas (Ohio) evaluated in real-time.")
     
     # Active Enrollment Banner if already enrolled
-    if st.session_state.active_enrollment:
+    if st.session_state.get("active_enrollment"):
         enr = st.session_state.active_enrollment
         st.success(f"""
-        ### 🎉 Enrollment Verified & Active!
+        ### 🎉 Assistance Plan Enrollment Verified & Active!
         - **Program:** {enr['program_name']}
         - **Confirmation #:** <span class='program-code-tag'>{enr['confirmation_number']}</span>
         - **New Amount Due:** **${enr['new_due_amount']:.2f}** (Immediate Relief: **${enr['immediate_savings']:.2f}**)
         - **Status:** <span class='program-code-tag'>{enr['protection_status']}</span>
         - **Next Bill Date:** {enr['next_billing_date']}
         """)
-        if st.button("Reset / Explore Other Plans"):
+        if st.button("Reset / Explore Other Assistance Plans", key="pure_btn_reset_enr"):
             st.session_state.active_enrollment = None
             st.rerun()
-            
+
+    if st.session_state.get("active_rebate_claim"):
+        claim = st.session_state.active_rebate_claim
+        st.markdown(f"""
+        <div style="background:#ECFDF5; border:2px solid #10B981; border-radius:12px; padding:18px 20px; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <div style="font-size:18px; font-weight:800; color:#065F46;">🎉 Official Energy Rebate Voucher Approved & Generated!</div>
+                    <div style="font-size:13.5px; color:#047857; margin-top:3px;">
+                        Voucher Code: <b style="letter-spacing:0.5px;">{claim['voucher_code']}</b> • Issued to <b>{claim['customer_name']}</b> (Account #{claim['account_id']})
+                    </div>
+                </div>
+                <div style="background:#10B981; color:white; padding:4px 12px; border-radius:20px; font-weight:700; font-size:12.5px;">
+                    Status: {claim['status']}
+                </div>
+            </div>
+            <hr style="margin:12px 0; border:none; border-top:1px solid #A7F3D0;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:12px; font-size:13.5px;">
+                <div><b>Qualifying Upgrade:</b><br><span style="color:#0F172A;">{claim['rebate_name']}</span></div>
+                <div><b>Instant Cash Back:</b><br><span style="color:#059669; font-weight:800; font-size:18px;">${claim['rebate_amount']:.2f}</span></div>
+                <div><b>Permanent Bill Savings:</b><br><span style="color:#059669; font-weight:700;">~${claim['annual_savings']:.2f}/year</span> (~${claim['monthly_savings']:.2f}/mo)</div>
+                <div><b>Valid Through:</b><br><span style="color:#0F172A;">{claim['expiration_date']} (90 Days)</span></div>
+            </div>
+            <div style="font-size:12.5px; color:#1F2937; background:#FFFFFF; border:1px solid #A7F3D0; border-radius:6px; padding:10px 12px; margin-bottom:10px;">
+                🏷️ <b>Qualifying Equipment:</b> {claim['qualifying_models']}<br>
+                🛒 <b>Redemption Instructions:</b> {claim['redemption_method']}
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+        if st.button("Close Voucher / View Other Rebates", key="pure_btn_close_rebate"):
+            st.session_state.active_rebate_claim = None
+            st.rerun()
+
     st.markdown("#### **Pre-Screened Official Programs for this Household:**")
     
     for prog in eligible_programs:
@@ -1676,6 +1710,44 @@ with tab4:
                         st.rerun()
                 else:
                     st.button("Income Guidelines Exceeded", disabled=True, key=f"btn_dis_{prog['id']}", use_container_width=True)
+
+    # Official Energy Efficiency Equipment Rebates (Universal)
+    st.markdown("#### 🌱 Energy-Saving Equipment Rebates (Available to All Households)")
+    
+    st.markdown("""
+    <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:10px; padding:14px 18px; margin-bottom:14px;">
+        <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="font-size:26px; line-height:1;">💡</span>
+            <div>
+                <div style="font-weight:700; color:#14532D; font-size:14.5px;">Why Utility Equipment Rebates Benefit Your Household:</div>
+                <div style="color:#166534; font-size:13px; line-height:1.5; margin-top:3px;">
+                    While assistance programs help pay your current month's statement, <b>equipment rebates fix the physical root cause of high energy bills</b>. 
+                    Apex pays you direct cash back for upgrading to certified energy-saving equipment—giving you an immediate cash refund plus permanent savings of <b>$180 to $340 every year</b>. 
+                    <b>Available to 100% of residential households with zero income restrictions.</b>
+                </div>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    rebates = evaluate_energy_rebates(customer, forecast)
+    for r in rebates:
+        with st.container(border=True):
+            r_info, r_action = st.columns([3, 1])
+            with r_info:
+                st.markdown(f"<h4 style='color:#065F46; font-weight:700; margin-top:0;'>{r['name']} <span class='badge' style='background-color:{r['badge_color']}; color:white;'>{r['badge']}</span></h4>", unsafe_allow_html=True)
+                st.markdown(f"<span class='program-code-tag' style='background:#DCFCE7; color:#166534; border-color:#BBF7D0;'>{r['recommendation_tag']}</span>", unsafe_allow_html=True)
+                st.markdown(f"<div style='color:#334155; margin:8px 0;'>{r['description']}</div>", unsafe_allow_html=True)
+                st.markdown(f"🏷️ **Qualifying Equipment:** <span class='program-code-tag'>{r['qualifying_models']}</span>", unsafe_allow_html=True)
+                st.caption(f"**Ongoing Value:** Lowers future winter heating bills by approximately ~${r['annual_savings']:.0f}/year (~${r['monthly_savings']:.0f}/month).")
+            with r_action:
+                st.markdown("<strong style='color:#475569;'>Direct Cash Rebate:</strong>", unsafe_allow_html=True)
+                st.markdown(f"<h3 style='color:#059669; font-size:24px; font-weight:800; margin:2px 0 2px 0;'>${r['rebate_amount']:.2f}</h3>", unsafe_allow_html=True)
+                st.caption(f"Saves ~${r['annual_savings']:.0f}/year permanently")
+                if st.button(r["action_label"], key=f"pure_btn_rbt_{r['id']}", use_container_width=True):
+                    st.session_state.active_rebate_claim = simulate_rebate_claim(customer, r["id"])
+                    st.balloons()
+                    st.rerun()
 
     # Annual Budget Comparison Chart
     st.markdown("#### 📅 12-Month Cashflow Smoothing: Levelized Budget Plan")
