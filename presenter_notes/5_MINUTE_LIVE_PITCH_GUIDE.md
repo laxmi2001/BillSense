@@ -2,6 +2,8 @@
 
 This guide provides a timed, high-impact demonstration flow for the **Apex BillSense & 360 Customer Intelligence Platform** covering all 5 core concepts.
 
+> 📽️ **Companion Slide Deck:** Use [../BillSense_Executive_Presentation.pptx](../BillSense_Executive_Presentation.pptx) or [BillSense_Executive_Presentation.pptx](BillSense_Executive_Presentation.pptx) for executive visual aids.
+
 ---
 
 ### Minute 1: Overview & Bill Shock Prevention (Concept 1: BillSense™)

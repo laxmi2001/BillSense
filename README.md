@@ -15,6 +15,7 @@
 
 ## ⚡ Quick-Access Presenter Tooling
 
+- 📽️ **Executive Slide Deck (16:9 Widescreen PPTX):** [BillSense_Executive_Presentation.pptx](BillSense_Executive_Presentation.pptx)
 - ⏱️ **Master 5-Minute Live Pitch Script:** [`presenter_notes/5_MINUTE_LIVE_PITCH_GUIDE.md`](presenter_notes/5_MINUTE_LIVE_PITCH_GUIDE.md)
 - 📊 **Concept 1 (BillSense) Cue Cards:** [`presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md`](presenter_notes/BILLSENSE_PRESENTER_CHEAT_SHEET.md)
 - 💳 **Concept 2 (AccountHealth) Cue Cards:** [`presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md`](presenter_notes/ACCOUNTHEALTH_PRESENTER_CHEAT_SHEET.md)
